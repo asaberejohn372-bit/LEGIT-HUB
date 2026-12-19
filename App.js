@@ -270,20 +270,6 @@ const handleLogout = async () => {
   }
 };
  
-  try {
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
-      password,
-    });
-
-    if (error) throw error;
-
-    setScreen("home");
-    showAuthMessage("Login successful!", "success");
-  } catch (error) {
-    showAuthMessage(error.message || "Login failed.");
-  }
-};
   // STAGE 9: PREPARE FLEXIBLE SELECTION FIELDS
   const prepareAiSelections = () => {
     const count = Number(aiSelectionCount);
