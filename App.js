@@ -151,7 +151,8 @@ export default function App() {
     setAuthMessageType(type);
   };
 
-  const handleSignUp = () => {
+  
+  const handleSignUp = async () => {
     setAuthMessage("");
     setAuthMessageType("");
 
@@ -177,13 +178,29 @@ export default function App() {
       return;
     }
 
-    showAuthMessage(
-      "Your form is valid! Real account registration will be activated when authentication is connected.",
-      "success"
-    );
+    try {
+      const { error } = await supabase.auth.signUp({
+        email: email.trim().toLowerCase(),
+        password,
+        options: {
+          data: {
+            username: fullName.trim(),
+          },
+        },
+      });
+
+      if (error) throw error;
+
+      showAuthMessage(
+        "Account registration successful! Check your email if confirmation is required.",
+        "success"
+      );
+    } catch (error) {
+      showAuthMessage(error.message || "Account registration failed.");
+    }
   };
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     setAuthMessage("");
     setAuthMessageType("");
 
@@ -199,10 +216,18 @@ export default function App() {
       return;
     }
 
-    showAuthMessage(
-      "Your login details have been entered. Real login will be activated when authentication is connected.",
-      "success"
-    );
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
+      });
+
+      if (error) throw error;
+
+      showAuthMessage("Login successful!", "success");
+    } catch (error) {
+      showAuthMessage(error.message || "Login failed.");
+    }
   };
 
   // STAGE 9: PREPARE FLEXIBLE SELECTION FIELDS
