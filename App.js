@@ -231,7 +231,29 @@ export default function App() {
       showAuthMessage(error.message || "Login failed.");
     }
   };
+const handleLogin = async () => {
+  setAuthMessage("");
+  setAuthMessageType("");
 
+  if (!email.trim() || !password) {
+    showAuthMessage("Please enter your email and password.");
+    return;
+  }
+
+  try {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
+
+    if (error) throw error;
+
+    setScreen("home");
+    showAuthMessage("Login successful!", "success");
+  } catch (error) {
+    showAuthMessage(error.message || "Login failed.");
+  }
+};
   // STAGE 9: PREPARE FLEXIBLE SELECTION FIELDS
   const prepareAiSelections = () => {
     const count = Number(aiSelectionCount);
