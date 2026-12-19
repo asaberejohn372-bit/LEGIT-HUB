@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "./lib/supabase";
 
 import {
@@ -18,6 +18,28 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [screen, setScreen] = useState("home");
+  useEffect(() => {
+  let mounted = true;
+
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    if (mounted && session) {
+      setScreen("home");
+    }
+  });
+
+  const { data: { subscription } } =
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (session) {
+        setScreen("home");
+      }
+    });
+
+  return () => {
+    mounted = false;
+    subscription.unsubscribe();
+  };
+}, []);
+  
   const [selectedDate, setSelectedDate] = useState("Today");
 
   const [email, setEmail] = useState("");
@@ -211,6 +233,43 @@ const handleLogin = async () => {
     return;
   }
 
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(email.trim())) {
+    showAuthMessage("Please enter a valid email address.");
+    return;
+  }
+
+  try {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
+
+    if (error) throw error;
+
+    setScreen("home");
+    showAuthMessage("Login successful!", "success");
+  } catch (error) {
+    showAuthMessage(error.message || "Login failed.");
+  }
+};
+
+const handleLogout = async () => {
+  try {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) throw error;
+
+    setEmail("");
+    setPassword("");
+    setScreen("login");
+    showAuthMessage("You have logged out successfully.", "success");
+  } catch (error) {
+    showAuthMessage(error.message || "Logout failed.");
+  }
+};
+ 
   try {
     const { error } = await supabase.auth.signInWithPassword({
       email: email.trim().toLowerCase(),
@@ -336,36 +395,48 @@ const handleLogin = async () => {
           <Text style={styles.menuIcon}>{menuOpen ? "✕" : "☰"}</Text>
         </TouchableOpacity>
       </View>
+{/* SIDE MENU */}
+{menuOpen && (
+  <View style={styles.menu}>
+    <Text style={styles.menuHeading}>LEGIT HUB MENU</Text>
 
-      {/* SIDE MENU */}
-      {menuOpen && (
-        <View style={styles.menu}>
-          <Text style={styles.menuHeading}>LEGIT HUB MENU</Text>
+    {menuItems.map((item) => (
+      <TouchableOpacity
+        key={item}
+        style={styles.menuItem}
+        onPress={() => handleMenu(item)}
+      >
+        <Text style={styles.menuLink}>{item}</Text>
+        <Text style={styles.arrow}>›</Text>
+      </TouchableOpacity>
+    ))}
 
-          {menuItems.map((item) => (
-            <TouchableOpacity
-              key={item}
-              style={styles.menuItem}
-              onPress={() => handleMenu(item)}
-            >
-              <Text style={styles.menuLink}>{item}</Text>
-              <Text style={styles.arrow}>›</Text>
-            </TouchableOpacity>
-          ))}
+    <View style={styles.divider} />
 
-          <View style={styles.divider} />
+    <TouchableOpacity
+      style={styles.modeButton}
+      onPress={() => setDarkMode(!darkMode)}
+    >
+      <Text style={styles.menuLink}>
+        {darkMode ? "☀  White Mode" : "☾  Dark Mode"}
+      </Text>
+    </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.modeButton}
-            onPress={() => setDarkMode(!darkMode)}
-          >
-            <Text style={styles.menuLink}>
-              {darkMode ? "☀  White Mode" : "☾  Dark Mode"}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      )}
+    <View style={styles.divider} />
 
+    <TouchableOpacity
+      style={styles.menuItem}
+      onPress={() => {
+        setMenuOpen(false);
+        handleLogout();
+      }}
+    >
+      <Text style={styles.menuLink}>Logout</Text>
+      <Text style={styles.arrow}>›</Text>
+    </TouchableOpacity>
+  </View>
+)}
+   
       {/* HOME */}
       {screen === "home" && (
         <ScrollView
