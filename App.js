@@ -18,14 +18,46 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [screen, setScreen] = useState("home");
+  const [username, setUsername] = useState("");
   useEffect(() => {
   let mounted = true;
 
-  supabase.auth.getSession().then(({ data: { session } }) => {
+  const loadSession = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+
     if (mounted && session) {
       setScreen("home");
+      setUsername(
+        session.user.user_metadata?.username ||
+        session.user.email?.split("@")[0] ||
+        "User"
+      );
     }
-  });
+  };
+
+  loadSession();
+
+  const { data: { subscription } } =
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+
+      if (session) {
+        setScreen("home");
+        setUsername(
+          session.user.user_metadata?.username ||
+          session.user.email?.split("@")[0] ||
+          "User"
+        );
+      } else {
+        setUsername("");
+      }
+    });
+
+  return () => {
+    mounted = false;
+    subscription.unsubscribe();
+  };
+}, []);
 
   const { data: { subscription } } =
     supabase.auth.onAuthStateChange((event, session) => {
@@ -385,7 +417,11 @@ const handleLogout = async () => {
 {menuOpen && (
   <View style={styles.menu}>
     <Text style={styles.menuHeading}>LEGIT HUB MENU</Text>
-
+{username !== "" && (
+  <Text style={styles.menuUsername}>
+    Welcome, {username}!
+  </Text>
+)}
     {menuItems.map((item) => (
       <TouchableOpacity
         key={item}
@@ -1792,6 +1828,13 @@ const createStyles = (theme) =>
       letterSpacing: 2,
       marginBottom: 25,
       marginTop: 10,
+    },
+        menuUsername: {
+      color: theme.text,
+      fontSize: 15,
+      fontWeight: "bold",
+      marginBottom: 15,
+      marginTop: -12,
     },
     menuItem: {
       paddingVertical: 19,
