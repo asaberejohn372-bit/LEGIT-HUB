@@ -202,35 +202,6 @@ export default function App() {
     }
   };
 
-  const handleLogin = async () => {
-    setAuthMessage("");
-    setAuthMessageType("");
-
-    if (!email.trim() || !password) {
-      showAuthMessage("Please enter your email and password.");
-      return;
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email.trim())) {
-      showAuthMessage("Please enter a valid email address.");
-      return;
-    }
-
-    try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
-      });
-
-      if (error) throw error;
-
-      showAuthMessage("Login successful!", "success");
-    } catch (error) {
-      showAuthMessage(error.message || "Login failed.");
-    }
-  };
 const handleLogin = async () => {
   setAuthMessage("");
   setAuthMessageType("");
