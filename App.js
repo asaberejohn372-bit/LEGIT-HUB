@@ -19,7 +19,8 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [screen, setScreen] = useState("home");
   const [username, setUsername] = useState("");
-  useEffect(() => {
+
+useEffect(() => {
   let mounted = true;
 
   const loadSession = async () => {
@@ -58,6 +59,7 @@ export default function App() {
     subscription.unsubscribe();
   };
 }, []);
+
 
   const { data: { subscription } } =
     supabase.auth.onAuthStateChange((event, session) => {
