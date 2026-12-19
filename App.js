@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {
+import { supabase } from "./lib/supabase";
   View,
   Text,
   TouchableOpacity,
