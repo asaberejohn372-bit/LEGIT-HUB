@@ -293,7 +293,7 @@ const handleLogout = async () => {
 };
 
 const handleAdminLogin = async () => {
-  alert("ADMIN LOGIN BUTTON WORKS");
+  showAuthMessage("Checking admin login...", "success");
   setAuthMessage("");
   setAuthMessageType("");
 
