@@ -651,55 +651,6 @@ const handleAdminLogin = async () => {
     }
   };
   
-  // SAVE PLAN SELECTIONS TO SUPABASE
-  const savePlanSelections = async (planId, selections) => {
-    if (!planId) {
-      throw new Error("Save the plan before saving its selections.");
-    }
-
-    if (!Array.isArray(selections) || selections.length < 1 || selections.length > 45) {
-      throw new Error("A plan must contain between 1 and 45 selections.");
-    }
-
-    const formattedSelections = selections.map((item, index) => {
-      const odds = Number(item.odds);
-
-      if (!item.match?.trim() || !item.prediction?.trim()) {
-        throw new Error(
-          `Selection ${index + 1}: match and prediction are required.`
-        );
-      }
-
-      if (!Number.isFinite(odds) || odds <= 1) {
-        throw new Error(
-          `Selection ${index + 1}: enter valid odds greater than 1.`
-        );
-      }
-
-      return {
-        match_name: item.match.trim(),
-        market: item.market?.trim() || "",
-        prediction: item.prediction.trim(),
-        selection_odds: odds,
-        confidence: item.confidence?.trim() || "",
-        analysis: item.analysis?.trim() || "",
-        sort_order: index + 1,
-      };
-    });
-
-    const { data, error } = await supabase.rpc(
-      "admin_save_plan_selections",
-      {
-        p_plan_id: planId,
-        p_selections: formattedSelections,
-      }
-    );
-
-    if (error) throw error;
-
-    return data;
-  };
-
   // SAVE AND PUBLISH COMPLETE PLAN SECURELY
   const saveAndPublishPlan = async () => {
     const selectionsToSave =
