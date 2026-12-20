@@ -566,6 +566,130 @@ const handleAdminLogin = async () => {
       setPlansLoading(false);
     }
   };
+  
+  // SAVE PLAN SELECTIONS TO SUPABASE
+  const savePlanSelections = async (planId, selections) => {
+    if (!planId) {
+      throw new Error("Save the plan before saving its selections.");
+    }
+
+    if (!Array.isArray(selections) || selections.length < 1 || selections.length > 45) {
+      throw new Error("A plan must contain between 1 and 45 selections.");
+    }
+
+    const formattedSelections = selections.map((item, index) => {
+      const odds = Number(item.odds);
+
+      if (!item.match?.trim() || !item.prediction?.trim()) {
+        throw new Error(
+          `Selection ${index + 1}: match and prediction are required.`
+        );
+      }
+
+      if (!Number.isFinite(odds) || odds <= 1) {
+        throw new Error(
+          `Selection ${index + 1}: enter valid odds greater than 1.`
+        );
+      }
+
+      return {
+        match_name: item.match.trim(),
+        market: item.market?.trim() || "",
+        prediction: item.prediction.trim(),
+        selection_odds: odds,
+        confidence: item.confidence?.trim() || "",
+        analysis: item.analysis?.trim() || "",
+        sort_order: index + 1,
+      };
+    });
+
+    const { data, error } = await supabase.rpc(
+      "admin_save_plan_selections",
+      {
+        p_plan_id: planId,
+        p_selections: formattedSelections,
+      }
+    );
+
+    if (error) throw error;
+
+    return data;
+  };
+
+  // SAVE AND PUBLISH COMPLETE PLAN
+  const saveAndPublishPlan = async () => {
+    const selectionsToSave =
+      reviewSelections.length > 0
+        ? reviewSelections
+        : aiSelections;
+
+    if (!planTitle.trim()) {
+      setPlansMessage("Enter a plan title.");
+      setPlansMessageType("error");
+      return;
+    }
+
+    if (
+      !Array.isArray(selectionsToSave) ||
+      selectionsToSave.length < 1 ||
+      selectionsToSave.length > 45
+    ) {
+      setPlansMessage("Add between 1 and 45 selections.");
+      setPlansMessageType("error");
+      return;
+    }
+
+    if (!bookingCode.trim()) {
+      setPlansMessage("Enter the booking code before publishing.");
+      setPlansMessageType("error");
+      return;
+    }
+
+    setPlansLoading(true);
+    setPlansMessage("");
+
+    try {
+      const type = reviewPlanType.toLowerCase();
+      const price = type === "free" ? 0 : Number(planPrice);
+
+      if (type === "paid" && (!Number.isFinite(price) || price <= 0)) {
+        throw new Error("Enter a valid paid plan price.");
+      }
+
+      const { data: planId, error } = await supabase.rpc(
+        "admin_save_plan",
+        {
+          p_plan_id: selectedPlanId,
+          p_title: planTitle.trim(),
+          p_plan_type: type,
+          p_price: price,
+          p_currency: "GHS",
+          p_booking_code: bookingCode.trim(),
+          p_status: "published",
+        }
+      );
+
+      if (error) throw error;
+
+      await savePlanSelections(planId, selectionsToSave);
+
+      setSelectedPlanId(planId);
+      setPlanStatus("published");
+
+      setPlansMessage("Plan and selections published successfully!");
+      setPlansMessageType("success");
+
+      await loadPlans();
+      await loadStatistics();
+    } catch (error) {
+      setPlansMessage(
+        error.message || "Unable to publish the plan."
+      );
+      setPlansMessageType("error");
+    } finally {
+      setPlansLoading(false);
+    }
+  };
 
   // LOAD A PLAN FOR EDITING
   const editPlan = async (plan) => {
