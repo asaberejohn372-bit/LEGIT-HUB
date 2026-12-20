@@ -38,21 +38,21 @@ useEffect(() => {
 
   loadSession();
 
-  const { data: { subscription } } =
-    supabase.auth.onAuthStateChange((event, session) => {
-      if (!mounted) return;
+ const { data: { subscription } } =
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (!mounted) return;
 
-      if (session) {
-        setScreen("home");
-        setUsername(
-          session.user.user_metadata?.username ||
-          session.user.email?.split("@")[0] ||
-          "User"
-        );
-      } else {
-        setUsername("");
-      }
-    });
+    if (session) {
+      setUsername(
+        session.user.user_metadata?.username ||
+        session.user.email?.split("@")[0] ||
+        "User"
+      );
+    } else {
+      setUsername("");
+      setIsAdmin(false);
+    }
+  }); 
 
   return () => {
     mounted = false;
