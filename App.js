@@ -683,6 +683,7 @@ const handleAdminLogin = async () => {
 
     return data;
   };
+  
   // SAVE AND PUBLISH COMPLETE PLAN SECURELY
   const saveAndPublishPlan = async () => {
     const selectionsToSave =
@@ -738,30 +739,6 @@ const handleAdminLogin = async () => {
           p_selections: selectionsToSave,
         }
       );
-
-      if (error) throw error;
-
-      setSelectedPlanId(data);
-      setPlanStatus("published");
-
-      setPlansMessage(
-        "Plan and all selections published successfully!"
-      );
-      setPlansMessageType("success");
-
-      await loadPlans();
-      await loadStatistics();
-
-    } catch (error) {
-      setPlansMessage(
-        error.message || "Unable to publish the plan."
-      );
-      setPlansMessageType("error");
-
-    } finally {
-      setPlansLoading(false);
-    }
-  };
 
       if (error) throw error;
 
