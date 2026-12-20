@@ -310,6 +310,7 @@ const handleAdminLogin = async () => {
     });
 
     if (error) throw error;
+    showAuthMessage("Login successful. Checking admin permissions...", "success");
 
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
