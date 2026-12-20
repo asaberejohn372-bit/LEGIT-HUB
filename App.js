@@ -602,9 +602,8 @@ const handleAdminLogin = async () => {
         error.message || "Unable to open this plan."
       );
     } finally {
-      setPublicPlanLoading(false);
-    }
-  };
+       setPlansLoading(false)
+    
   // SAVE OR UPDATE A PLAN
   const savePlan = async () => {
     if (!planTitle.trim()) {
@@ -650,62 +649,6 @@ const handleAdminLogin = async () => {
       setPlansLoading(false);
     }
   };
-  
-  // SAVE AND PUBLISH COMPLETE PLAN SECURELY
-  const saveAndPublishPlan = async () => {
-    const selectionsToSave =
-      reviewSelections.length > 0
-        ? reviewSelections
-        : aiSelections;
-
-    if (!planTitle.trim()) {
-      setPlansMessage("Enter a plan title.");
-      setPlansMessageType("error");
-      return;
-    }
-
-    if (
-      !Array.isArray(selectionsToSave) ||
-      selectionsToSave.length < 1 ||
-      selectionsToSave.length > 45
-    ) {
-      setPlansMessage("Add between 1 and 45 selections.");
-      setPlansMessageType("error");
-      return;
-    }
-
-    if (!bookingCode.trim()) {
-      setPlansMessage("Enter the booking code.");
-      setPlansMessageType("error");
-      return;
-    }
-
-    setPlansLoading(true);
-    setPlansMessage("");
-
-    try {
-      const type = reviewPlanType.toLowerCase();
-      const price = type === "free" ? 0 : Number(planPrice);
-
-      if (
-        type === "paid" &&
-        (!Number.isFinite(price) || price <= 0)
-      ) {
-        throw new Error("Enter a valid paid plan price.");
-      }
-
-      const { data, error } = await supabase.rpc(
-        "admin_publish_plan",
-        {
-          p_plan_id: selectedPlanId,
-          p_title: planTitle.trim(),
-          p_plan_type: type,
-          p_price: price,
-          p_currency: "GHS",
-          p_booking_code: bookingCode.trim(),
-          p_selections: selectionsToSave,
-        }
-      );
 
       if (error) throw error;
 
