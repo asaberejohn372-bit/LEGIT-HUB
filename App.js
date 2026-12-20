@@ -2450,15 +2450,15 @@ const handleAdminLogin = async () => {
           <Text style={styles.reviewEyebrow}>LEGIT HUB ADMIN</Text>
           <Text style={styles.reviewTitle}>STATISTICS</Text>
           <Text style={styles.reviewSubtitle}>
-            Monitor plans, payments and website performance.
+            Monitor your real plan activity and website performance.
           </Text>
 
           <View style={styles.previewBanner}>
             <Text style={styles.previewBannerText}>
-              STATISTICS PREVIEW
+              LIVE DATABASE STATISTICS
             </Text>
             <Text style={styles.previewBannerSubtext}>
-              Live figures will appear when the backend is connected.
+              Figures are retrieved from your Supabase database.
             </Text>
           </View>
 
@@ -2466,14 +2466,18 @@ const handleAdminLogin = async () => {
 
           <View style={styles.statsGrid}>
             {[
-              ["0", "TOTAL PUBLISHED PLANS"],
-              ["0", "FREE PLANS"],
-              ["0", "PAID PLANS"],
-              ["0", "TOTAL UNLOCKS"],
+              [statistics.totalPlans, "TOTAL PLANS"],
+              [statistics.freePlans, "FREE PLANS"],
+              [statistics.paidPlans, "PAID PLANS"],
+              [statistics.totalUnlocks, "TOTAL UNLOCKS"],
             ].map(([number, label]) => (
               <View key={label} style={styles.statsCard}>
-                <Text style={styles.statsNumber}>{number}</Text>
-                <Text style={styles.statsLabel}>{label}</Text>
+                <Text style={styles.statsNumber}>
+                  {number}
+                </Text>
+                <Text style={styles.statsLabel}>
+                  {label}
+                </Text>
               </View>
             ))}
           </View>
@@ -2481,22 +2485,17 @@ const handleAdminLogin = async () => {
           <Text style={styles.sectionHeading}>PAYMENT PERFORMANCE</Text>
 
           <View style={styles.statsLargeCard}>
-            <Text style={styles.statsCardTitle}>TOTAL REVENUE</Text>
-            <Text style={styles.statsRevenue}>GH₵0.00</Text>
-            <Text style={styles.statsDescription}>
-              Revenue from verified successful payments.
+            <Text style={styles.statsCardTitle}>
+              PAYMENT REPORTS
             </Text>
-          </View>
-
-          <View style={styles.statsGrid}>
-            <View style={styles.statsCard}>
-              <Text style={styles.statsNumber}>0</Text>
-              <Text style={styles.statsLabel}>SUCCESSFUL PAYMENTS</Text>
-            </View>
-            <View style={styles.statsCard}>
-              <Text style={styles.statsNumber}>0</Text>
-              <Text style={styles.statsLabel}>FAILED PAYMENTS</Text>
-            </View>
+            <Text style={styles.statsDescription}>
+              Verified payment totals, revenue, successful payments and
+              failed payments will appear here after secure payment
+              verification is connected.
+            </Text>
+            <Text style={styles.automationStatus}>
+              PAYMENT VERIFICATION: NOT CONNECTED
+            </Text>
           </View>
 
           <Text style={styles.sectionHeading}>PAYMENT METHODS</Text>
@@ -2504,42 +2503,91 @@ const handleAdminLogin = async () => {
           <View style={styles.statsLargeCard}>
             <View style={styles.paymentRow}>
               <Text style={styles.paymentName}>PAYSTACK</Text>
-              <Text style={styles.paymentValue}>GH₵0.00</Text>
+              <Text style={styles.paymentValue}>NOT CONNECTED</Text>
             </View>
+
             <View style={styles.statsDivider} />
+
             <View style={styles.paymentRow}>
               <Text style={styles.paymentName}>FLUTTERWAVE</Text>
-              <Text style={styles.paymentValue}>GH₵0.00</Text>
+              <Text style={styles.paymentValue}>NOT CONNECTED</Text>
             </View>
+
             <Text style={styles.statsDescription}>
-              Payment method totals will update after successful transactions
-              are verified.
+              Payment method reports will update when both payment
+              integrations are securely configured.
             </Text>
           </View>
 
-          <Text style={styles.sectionHeading}>POPULAR PLANS</Text>
+          <Text style={styles.sectionHeading}>PLAN ACTIVITY</Text>
 
           <View style={styles.statsLargeCard}>
-            <Text style={styles.emptyPlanIcon}>▥</Text>
-            <Text style={styles.emptyPlanTitle}>
-              NO STATISTICS AVAILABLE
+            <Text style={styles.statsCardTitle}>
+              CURRENT PLAN TOTALS
             </Text>
-            <Text style={styles.emptyPlanText}>
-              Your most popular plans will appear here after people begin
-              unlocking published plans.
-            </Text>
+
+            <View style={styles.paymentRow}>
+              <Text style={styles.paymentName}>ALL PLANS</Text>
+              <Text style={styles.paymentValue}>
+                {statistics.totalPlans}
+              </Text>
+            </View>
+
+            <View style={styles.statsDivider} />
+
+            <View style={styles.paymentRow}>
+              <Text style={styles.paymentName}>FREE PLANS</Text>
+              <Text style={styles.paymentValue}>
+                {statistics.freePlans}
+              </Text>
+            </View>
+
+            <View style={styles.statsDivider} />
+
+            <View style={styles.paymentRow}>
+              <Text style={styles.paymentName}>PAID PLANS</Text>
+              <Text style={styles.paymentValue}>
+                {statistics.paidPlans}
+              </Text>
+            </View>
+
+            <View style={styles.statsDivider} />
+
+            <View style={styles.paymentRow}>
+              <Text style={styles.paymentName}>TOTAL UNLOCKS</Text>
+              <Text style={styles.paymentValue}>
+                {statistics.totalUnlocks}
+              </Text>
+            </View>
           </View>
+
+          <TouchableOpacity
+            style={styles.generatorButton}
+            onPress={async () => {
+              await loadStatistics();
+            }}
+          >
+            <Text style={styles.generatorButtonText}>
+              ↻ REFRESH STATISTICS
+            </Text>
+          </TouchableOpacity>
+
+          {!!plansMessage && (
+            <Text style={styles.connectionDescription}>
+              {plansMessage}
+            </Text>
+          )}
 
           <View style={styles.automationCard}>
             <Text style={styles.automationTitle}>
-              STATISTICS CONNECTION
+              DATABASE CONNECTION
             </Text>
             <Text style={styles.automationText}>
-              Live plan activity, payment records and revenue reports require
-              the backend and payment integrations.
+              Plan and unlock figures are retrieved from Supabase.
+              Payment reports and revenue require verified transactions.
             </Text>
             <Text style={styles.automationStatus}>
-              BACKEND: NOT CONNECTED YET
+              SUPABASE: CONNECTED IN APP
             </Text>
           </View>
 
