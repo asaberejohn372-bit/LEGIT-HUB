@@ -119,6 +119,12 @@ export default function App() {
   
   // DATABASE PLAN MANAGEMENT STATE
   const [plans, setPlans] = useState([]);
+    // PUBLIC PLANS
+  const [publicPlans, setPublicPlans] = useState([]);
+  const [expandedPlanId, setExpandedPlanId] = useState(null);
+  const [publicPlanDetails, setPublicPlanDetails] = useState(null);
+  const [publicPlanLoading, setPublicPlanLoading] = useState(false);
+  const [publicPlanMessage, setPublicPlanMessage] = useState("");
   const [plansLoading, setPlansLoading] = useState(false);
   const [plansMessage, setPlansMessage] = useState("");
   const [plansMessageType, setPlansMessageType] = useState("error");
@@ -533,7 +539,56 @@ const handleAdminLogin = async () => {
       setPlansLoading(false);
     }
   };
+    // LOAD PUBLISHED PLANS FOR THE HOME SCREEN
+  const loadPublicPlans = async () => {
+    setPublicPlanLoading(true);
+    setPublicPlanMessage("");
 
+    try {
+      const { data, error } = await supabase
+        .from("plans")
+        .select("id, title, plan_type, price, currency, status, created_at")
+        .eq("status", "published")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      setPublicPlans(data || []);
+    } catch (error) {
+      setPublicPlanMessage(
+        error.message || "Unable to load available plans."
+      );
+    } finally {
+      setPublicPlanLoading(false);
+    }
+  };
+  
+  // OPEN A PLAN AND LOAD ITS DETAILS
+  const openPublicPlan = async (plan) => {
+    setExpandedPlanId(plan.id);
+    setPublicPlanDetails(null);
+    setPublicPlanMessage("");
+    setPublicPlanLoading(true);
+
+    try {
+      const { data, error } = await supabase.rpc(
+        "get_plan_access",
+        {
+          p_plan_id: plan.id,
+        }
+      );
+
+      if (error) throw error;
+
+      setPublicPlanDetails(data);
+    } catch (error) {
+      setPublicPlanMessage(
+        error.message || "Unable to open this plan."
+      );
+    } finally {
+      setPublicPlanLoading(false);
+    }
+  };
   // SAVE OR UPDATE A PLAN
   const savePlan = async () => {
     if (!planTitle.trim()) {
