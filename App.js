@@ -116,6 +116,29 @@ export default function App() {
   const [aiMessage, setAiMessage] = useState("");
   const [aiMessageType, setAiMessageType] = useState("");
   const [aiPrepared, setAiPrepared] = useState(false);
+  
+  // DATABASE PLAN MANAGEMENT STATE
+  const [plans, setPlans] = useState([]);
+  const [plansLoading, setPlansLoading] = useState(false);
+  const [plansMessage, setPlansMessage] = useState("");
+  const [plansMessageType, setPlansMessageType] = useState("error");
+
+  const [selectedPlanId, setSelectedPlanId] = useState(null);
+  const [planTitle, setPlanTitle] = useState("");
+  const [planPrice, setPlanPrice] = useState("0");
+  const [planCurrency, setPlanCurrency] = useState("GHS");
+  const [planStatus, setPlanStatus] = useState("pending");
+
+  const [planSelections, setPlanSelections] = useState([]);
+  const [reviewSelections, setReviewSelections] = useState([]);
+
+  const [planAccess, setPlanAccess] = useState(null);
+  const [statistics, setStatistics] = useState({
+    totalPlans: 0,
+    freePlans: 0,
+    paidPlans: 0,
+    totalUnlocks: 0,
+  });
 
   const theme = darkMode
     ? {
@@ -475,6 +498,163 @@ const handleAdminLogin = async () => {
   };
 
   const filters = ["All", "Free", "Paid"];
+  
+  // LOAD PLANS FROM SUPABASE
+  const loadPlans = async () => {
+    setPlansLoading(true);
+    setPlansMessage("");
+
+    try {
+      const { data, error } = await supabase
+        .from("plans")
+        .select("id, title, plan_type, price, currency, status, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      setPlans(data || []);
+    } catch (error) {
+      setPlansMessage(error.message || "Unable to load plans.");
+      setPlansMessageType("error");
+    } finally {
+      setPlansLoading(false);
+    }
+  };
+
+  // SAVE OR UPDATE A PLAN
+  const savePlan = async () => {
+    if (!planTitle.trim()) {
+      setPlansMessage("Enter a plan title.");
+      setPlansMessageType("error");
+      return;
+    }
+
+    const type = reviewPlanType.toLowerCase();
+    const price = type === "free" ? 0 : Number(planPrice);
+
+    if (type === "paid" && (!Number.isFinite(price) || price <= 0)) {
+      setPlansMessage("Enter a valid paid plan price.");
+      setPlansMessageType("error");
+      return;
+    }
+
+    setPlansLoading(true);
+    setPlansMessage("");
+
+    try {
+      const { data, error } = await supabase.rpc("admin_save_plan", {
+        p_plan_id: selectedPlanId,
+        p_title: planTitle.trim(),
+        p_plan_type: type,
+        p_price: price,
+        p_currency: "GHS",
+        p_booking_code: bookingCode.trim() || null,
+        p_status: planStatus,
+      });
+
+      if (error) throw error;
+
+      setSelectedPlanId(data);
+      setPlansMessage("Plan saved successfully.");
+      setPlansMessageType("success");
+
+      await loadPlans();
+    } catch (error) {
+      setPlansMessage(error.message || "Unable to save plan.");
+      setPlansMessageType("error");
+    } finally {
+      setPlansLoading(false);
+    }
+  };
+
+  // LOAD A PLAN FOR EDITING
+  const editPlan = async (plan) => {
+    setSelectedPlanId(plan.id);
+    setPlanTitle(plan.title || "");
+    setPlanPrice(String(plan.price ?? 0));
+    setPlanCurrency(plan.currency || "GHS");
+    setPlanStatus(plan.status || "pending");
+
+    setReviewPlanType(
+      plan.plan_type === "free" ? "Free" : "Paid"
+    );
+
+    try {
+      const { data, error } = await supabase.rpc("get_plan_access", {
+        p_plan_id: plan.id,
+      });
+
+      if (error) throw error;
+
+      setBookingCode(data?.booking_code || "");
+      setPlanAccess(data);
+    } catch (error) {
+      setPlansMessage(error.message || "Unable to load plan details.");
+      setPlansMessageType("error");
+    }
+
+    setScreen("managePlans");
+  };
+
+  // START A NEW PLAN
+  const resetPlanForm = () => {
+    setSelectedPlanId(null);
+    setPlanTitle("");
+    setPlanPrice("0");
+    setPlanCurrency("GHS");
+    setPlanStatus("pending");
+    setBookingCode("");
+    setPlanSelections([]);
+    setReviewPlanType("Paid");
+  };
+
+  // LOAD REAL DATABASE STATISTICS
+  const loadStatistics = async () => {
+    try {
+      const [
+        totalResult,
+        freeResult,
+        paidResult,
+        unlockResult,
+      ] = await Promise.all([
+        supabase.from("plans").select("id", {
+          count: "exact",
+          head: true,
+        }),
+        supabase.from("plans").select("id", {
+          count: "exact",
+          head: true,
+        }).eq("plan_type", "free"),
+        supabase.from("plans").select("id", {
+          count: "exact",
+          head: true,
+        }).eq("plan_type", "paid"),
+        supabase.from("plan_unlocks").select("id", {
+          count: "exact",
+          head: true,
+        }),
+      ]);
+
+      const failed = [
+        totalResult,
+        freeResult,
+        paidResult,
+        unlockResult,
+      ].find((result) => result.error);
+
+      if (failed) throw failed.error;
+
+      setStatistics({
+        totalPlans: totalResult.count || 0,
+        freePlans: freeResult.count || 0,
+        paidPlans: paidResult.count || 0,
+        totalUnlocks: unlockResult.count || 0,
+      });
+    } catch (error) {
+      setPlansMessage(error.message || "Unable to load statistics.");
+      setPlansMessageType("error");
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
