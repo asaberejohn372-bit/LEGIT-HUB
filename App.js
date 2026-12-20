@@ -317,6 +317,8 @@ const handleAdminLogin = async () => {
       .select("is_admin")
       .eq("id", data.user.id)
       .single();
+    
+    showAuthMessage("Admin permission check completed.", "success");
 
     if (profileError) throw profileError;
 
