@@ -124,6 +124,7 @@ export default function App() {
   const [publicPlans, setPublicPlans] = useState([]);
   const [expandedPlanId, setExpandedPlanId] = useState(null);
   const [publicPlanDetails, setPublicPlanDetails] = useState(null);
+  const [publicPlanDetailsById, setPublicPlanDetailsById] = useState({});
   const [publicPlanLoading, setPublicPlanLoading] = useState(false);
   const [publicPlanMessage, setPublicPlanMessage] = useState("");
   const [plansLoading, setPlansLoading] = useState(false);
@@ -540,30 +541,47 @@ const handleAdminLogin = async () => {
       setPlansLoading(false);
     }
   };
-    // LOAD PUBLISHED PLANS FOR THE HOME SCREEN
-  const loadPublicPlans = async () => {
-    setPublicPlanLoading(true);
-    setPublicPlanMessage("");
+  // LOAD PUBLISHED PLANS AND THEIR MATCHES
+const loadPublicPlans = async () => {
+  setPublicPlanLoading(true);
+  setPublicPlanMessage("");
 
-    try {
-      const { data, error } = await supabase
-        .from("plans")
-        .select("id, title, plan_type, price, currency, status, created_at")
-        .eq("status", "published")
-        .order("created_at", { ascending: false });
+  try {
+    const { data, error } = await supabase
+      .from("plans")
+      .select("id, title, plan_type, price, currency, status, created_at")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
 
-      if (error) throw error;
+    if (error) throw error;
 
-      setPublicPlans(data || []);
-    } catch (error) {
-      setPublicPlanMessage(
-        error.message || "Unable to load available plans."
-      );
-    } finally {
-      setPublicPlanLoading(false);
-    }
-  };
-  
+    const plansList = data || [];
+    setPublicPlans(plansList);
+
+    const details = {};
+
+    await Promise.all(
+      plansList.map(async (plan) => {
+        const { data: planData, error: planError } =
+          await supabase.rpc("get_plan_access", {
+            p_plan_id: plan.id,
+          });
+
+        if (planError) throw planError;
+
+        details[plan.id] = planData;
+      })
+    );
+
+    setPublicPlanDetailsById(details);
+  } catch (error) {
+    setPublicPlanMessage(
+      error.message || "Unable to load available plans."
+    );
+  } finally {
+    setPublicPlanLoading(false);
+  }
+};
   // OPEN A PLAN AND LOAD ITS DETAILS
   const openPublicPlan = async (plan) => {
     setExpandedPlanId(plan.id);
@@ -919,379 +937,225 @@ const handleAdminLogin = async () => {
             </Text>
           </View>
 
-          {/* PLAN SECTION */}
-          <View style={styles.homeDateSection}>
-            <Text style={styles.homeSectionHeading}>
-              EXPLORE MATCH PLANS
-            </Text>
-            <Text style={{ color: "#AAB4C8", marginTop: 6 }}>
-              Browse all currently published plans.
-            </Text>
-          </View>
-
-          {publicPlanMessage !== "" && (
-            <View style={styles.homeEmptyPlan}>
-              <Text style={{ color: "#FF7777" }}>
-                {publicPlanMessage}
-              </Text>
-            </View>
-          )}
-
-          {publicPlanLoading && !expandedPlanId && (
-            <View style={styles.homeEmptyPlan}>
-              <Text style={{ color: "#FFFFFF" }}>
-                Loading available plans...
-              </Text>
-            </View>
-          )}
-
-          {/* FREE PLANS */}
-          <View style={styles.homePlanSection}>
-            <View style={styles.homePlanHeadingRow}>
-              <View style={styles.freePlanIndicator} />
-              <Text style={styles.freePlanHeading}>FREE PLANS</Text>
-            </View>
-
-            {publicPlans.filter(
-              (plan) => plan.plan_type === "free"
-            ).length === 0 ? (
-              <View style={styles.homeEmptyPlan}>
-                <Text style={styles.homeEmptyIcon}>▤</Text>
-                <Text style={styles.homeEmptyTitle}>
-                  NO FREE PLANS AVAILABLE
-                </Text>
-                <Text style={styles.homeEmptyDescription}>
-                  Published free plans will appear here.
-                </Text>
-              </View>
-            ) : (
-              publicPlans
-                .filter((plan) => plan.plan_type === "free")
-                .map((plan) => (
-                  <View
-                    key={plan.id}
-                    style={{
-                      backgroundColor: "#111827",
-                      borderWidth: 1,
-                      borderColor: "#168BFF",
-                      borderRadius: 12,
-                      padding: 16,
-                      marginBottom: 14,
-                    }}
-                  >
-                    <Text style={{
-                      color: "#FFFFFF",
-                      fontSize: 17,
-                      fontWeight: "bold",
-                    }}>
-                      {plan.title}
-                    </Text>
-
-                    <Text style={{
-                      color: "#35D07F",
-                      fontWeight: "bold",
-                      marginTop: 8,
-                    }}>
-                      FREE PLAN
-                    </Text>
-
-                    <TouchableOpacity
-                      onPress={() =>
-                        expandedPlanId === plan.id
-                          ? setExpandedPlanId(null)
-                          : openPublicPlan(plan)
-                      }
-                      style={{
-                        backgroundColor: "#20B76B",
-                        padding: 13,
-                        borderRadius: 8,
-                        marginTop: 14,
-                        alignItems: "center",
-                      }}
-                    >
-                      <Text style={{
-                        color: "#000000",
-                        fontWeight: "bold",
-                      }}>
-                        {expandedPlanId === plan.id
-                          ? "CLOSE PLAN"
-                          : "VIEW FREE PLAN"}
-                      </Text>
-                    </TouchableOpacity>
-
-                    {expandedPlanId === plan.id && (
-                      <View style={{
-                        marginTop: 16,
-                        borderTopWidth: 1,
-                        borderTopColor: "#34445C",
-                        paddingTop: 14,
-                      }}>
-                        {publicPlanLoading ? (
-                          <Text style={{ color: "#FFFFFF" }}>
-                            Loading plan details...
-                          </Text>
-                        ) : publicPlanDetails?.locked ? (
-                          <Text style={{ color: "#FF7777" }}>
-                            This plan is currently locked.
-                          </Text>
-                        ) : publicPlanDetails ? (
-                          <>
-                            <Text style={{
-                              color: "#35D07F",
-                              fontWeight: "bold",
-                              marginBottom: 8,
-                            }}>
-                              BOOKING CODE
-                            </Text>
-
-                            <Text style={{
-                              color: "#FFFFFF",
-                              fontSize: 16,
-                              fontWeight: "bold",
-                              marginBottom: 16,
-                            }}>
-                              {publicPlanDetails.booking_code || "No booking code available"}
-                            </Text>
-                              
-<TouchableOpacity
-  onPress={() =>
-    copyPlanBookingCode(publicPlanDetails.booking_code)
-  }
-  style={{
-    backgroundColor: "#20B76B",
-    padding: 13,
-    borderRadius: 8,
-    alignItems: "center",
-    marginBottom: 16,
-  }}
->
-  <Text style={{ color: "#000000", fontWeight: "bold" }}>
-    COPY BOOKING CODE
+{/* PLAN SECTION */}
+<View style={styles.homeDateSection}>
+  <Text style={styles.homeSectionHeading}>
+    EXPLORE MATCH PLANS
   </Text>
-</TouchableOpacity>
-
-                            {(publicPlanDetails.selections || []).map(
-                              (selection, index) => (
-                                <View
-                                  key={selection.id || index}
-                                  style={{
-                                    backgroundColor: "#1B2638",
-                                    padding: 12,
-                                    borderRadius: 8,
-                                    marginBottom: 9,
-                                  }}
-                                >
-                                  <Text style={{ color: "#FFFFFF", fontWeight: "bold" }}>
-                                    {index + 1}. {selection.match_name}
-                                  </Text>
-                                  <Text style={{ color: "#AAB4C8", marginTop: 5 }}>
-                                    Market: {selection.market || "N/A"}
-                                  </Text>
-                                  <Text style={{ color: "#FFFFFF", marginTop: 4 }}>
-                                    Prediction: {selection.prediction}
-                                  </Text>
-                                  <Text style={{ color: "#35D07F", marginTop: 4 }}>
-                                    Odds: {selection.selection_odds}
-                                  </Text>
-                                  <Text style={{ color: "#AAB4C8", marginTop: 4 }}>
-                                    Status: {selection.match_status || "Pending"}
-                                  </Text>
-                                </View>
-                              )
-                            )}
-                          </>
-                        ) : (
-                          <Text style={{ color: "#FF7777" }}>
-                            {publicPlanMessage || "Unable to load plan details."}
-                          </Text>
-                        )}
-                      </View>
-                    )}
-                  </View>
-                ))
-            )}
-          </View>
-
-          {/* PAID PLANS */}
-          <View style={styles.homePlanSection}>
-            <View style={styles.homePlanHeadingRow}>
-              <View style={styles.paidPlanIndicator} />
-              <Text style={styles.paidPlanHeading}>PAID PLANS</Text>
-            </View>
-
-            {publicPlans.filter(
-              (plan) => plan.plan_type === "paid"
-            ).length === 0 ? (
-              <View style={styles.homeEmptyPlan}>
-                <Text style={styles.homeEmptyIcon}>✦</Text>
-                <Text style={styles.homeEmptyTitle}>
-                  NO PAID PLANS AVAILABLE
-                </Text>
-                <Text style={styles.homeEmptyDescription}>
-                  Published paid plans will appear here.
-                </Text>
-              </View>
-            ) : (
-              publicPlans
-                .filter((plan) => plan.plan_type === "paid")
-                .map((plan) => (
-                  <View
-                    key={plan.id}
-                    style={{
-                      backgroundColor: "#111827",
-                      borderWidth: 1,
-                      borderColor: "#168BFF",
-                      borderRadius: 12,
-                      padding: 16,
-                      marginBottom: 14,
-                    }}
-                  >
-                    <Text style={{
-                      color: "#FFFFFF",
-                      fontSize: 17,
-                      fontWeight: "bold",
-                    }}>
-                      {plan.title}
-                    </Text>
-
-                    <Text style={{
-                      color: "#FFD166",
-                      fontWeight: "bold",
-                      marginTop: 8,
-                    }}>
-                      GH₵{Number(plan.price).toFixed(2)}
-                    </Text>
-
-                    <TouchableOpacity
-                      onPress={() =>
-                        expandedPlanId === plan.id
-                          ? setExpandedPlanId(null)
-                          : openPublicPlan(plan)
-                      }
-                      style={{
-                        backgroundColor: "#20B76B",
-                        padding: 13,
-                        borderRadius: 8,
-                        marginTop: 14,
-                        alignItems: "center",
-                      }}
-                    >
-                      <Text style={{
-                        color: "#000000",
-                        fontWeight: "bold",
-                      }}>
-                        {expandedPlanId === plan.id
-                          ? "CLOSE PLAN"
-                          : "VIEW PAID PLAN"}
-                      </Text>
-                    </TouchableOpacity>
-
-                    {expandedPlanId === plan.id && (
-                      <View style={{
-                        marginTop: 16,
-                        borderTopWidth: 1,
-                        borderTopColor: "#34445C",
-                        paddingTop: 14,
-                      }}>
-                        {publicPlanLoading ? (
-                          <Text style={{ color: "#FFFFFF" }}>
-                            Loading plan details...
-                          </Text>
-                        ) : publicPlanDetails?.locked ? (
-                          <>
-                            <Text style={{ color: "#FFD166", fontWeight: "bold" }}>
-                              THIS IS A PAID PLAN
-                            </Text>
-                            <Text style={{
-                              color: "#AAB4C8",
-                              marginTop: 8,
-                            }}>
-                              Unlock access to view the selections and booking code.
-                            </Text>
-                            <Text style={{
-                              color: "#FFB36B",
-                              marginTop: 10,
-                            }}>
-                              Secure payment and automatic unlocking are not connected yet.
-                            </Text>
-                          </>
-                        ) : publicPlanDetails ? (
-                          <>
-                            <Text style={{
-                              color: "#35D07F",
-                              fontWeight: "bold",
-                              marginBottom: 8,
-                            }}>
-                              BOOKING CODE
-                            </Text>
-
-                            <Text style={{
-                              color: "#FFFFFF",
-                              fontSize: 16,
-                              fontWeight: "bold",
-                              marginBottom: 16,
-                            }}>
-                              {publicPlanDetails.booking_code || "No booking code available"}
-                            </Text>
-                          <TouchableOpacity
-  onPress={() =>
-    copyPlanBookingCode(publicPlanDetails.booking_code)
-  }
-  style={{
-    backgroundColor: "#20B76B",
-    padding: 13,
-    borderRadius: 8,
-    alignItems: "center",
-    marginBottom: 16,
-  }}
->
-  <Text style={{ color: "#000000", fontWeight: "bold" }}>
-    COPY BOOKING CODE
+  <Text style={{ color: "#AAB4C8", marginTop: 6 }}>
+    Browse all currently published plans.
   </Text>
-</TouchableOpacity>
+</View>
 
-                            {(publicPlanDetails.selections || []).map(
-                              (selection, index) => (
-                                <View
-                                  key={selection.id || index}
-                                  style={{
-                                    backgroundColor: "#1B2638",
-                                    padding: 12,
-                                    borderRadius: 8,
-                                    marginBottom: 9,
-                                  }}
-                                >
-                                  <Text style={{ color: "#FFFFFF", fontWeight: "bold" }}>
-                                    {index + 1}. {selection.match_name}
-                                  </Text>
-                                  <Text style={{ color: "#AAB4C8", marginTop: 5 }}>
-                                    Market: {selection.market || "N/A"}
-                                  </Text>
-                                  <Text style={{ color: "#FFFFFF", marginTop: 4 }}>
-                                    Prediction: {selection.prediction}
-                                  </Text>
-                                  <Text style={{ color: "#35D07F", marginTop: 4 }}>
-                                    Odds: {selection.selection_odds}
-                                  </Text>
-                                  <Text style={{ color: "#AAB4C8", marginTop: 4 }}>
-                                    Status: {selection.match_status || "Pending"}
-                                  </Text>
-                                </View>
-                              )
-                            )}
-                          </>
-                        ) : (
-                          <Text style={{ color: "#FF7777" }}>
-                            {publicPlanMessage || "Unable to load plan details."}
-                          </Text>
-                        )}
-                      </View>
-                    )}
-                  </View>
-                ))
-            )}
+{publicPlanMessage !== "" && (
+  <View style={styles.homeEmptyPlan}>
+    <Text style={{ color: "#FF7777" }}>
+      {publicPlanMessage}
+    </Text>
+  </View>
+)}
+
+{publicPlanLoading && (
+  <View style={styles.homeEmptyPlan}>
+    <Text style={{ color: "#FFFFFF" }}>
+      Loading available plans...
+    </Text>
+  </View>
+)}
+
+{!publicPlanLoading && publicPlans.length === 0 && (
+  <View style={styles.homeEmptyPlan}>
+    <Text style={styles.homeEmptyTitle}>
+      NO PLANS AVAILABLE
+    </Text>
+    <Text style={styles.homeEmptyDescription}>
+      Published plans will appear here.
+    </Text>
+  </View>
+)}
+
+{publicPlans.map((plan) => {
+  const details = publicPlanDetailsById[plan.id];
+  const selections = details?.selections || [];
+  const isFree = plan.plan_type === "free";
+  const bookingCode = details?.booking_code;
+
+  return (
+    <View
+      key={plan.id}
+      style={{
+        backgroundColor: "#111827",
+        borderWidth: 1,
+        borderColor: "#168BFF",
+        borderRadius: 12,
+        padding: 15,
+        marginBottom: 16,
+      }}
+    >
+      {/* PLAN TITLE */}
+      <View
+        style={{
+          backgroundColor: "#087BDF",
+          padding: 12,
+          borderRadius: 8,
+          marginBottom: 14,
+        }}
+      >
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontSize: 17,
+            fontWeight: "bold",
+            textAlign: "center",
+          }}
+        >
+          {plan.title}
+        </Text>
+      </View>
+
+      {/* PLAN TYPE */}
+      <Text
+        style={{
+          color: isFree ? "#35D07F" : "#FFD166",
+          fontWeight: "bold",
+          marginBottom: 12,
+        }}
+      >
+        {isFree
+          ? "FREE PLAN"
+          : `PAID PLAN · GH₵${Number(plan.price).toFixed(2)}`}
+      </Text>
+
+      {/* ALL MATCHES */}
+      {selections.map((selection, index) => (
+        <View
+          key={selection.id || index}
+          style={{
+            backgroundColor: "#1B2638",
+            padding: 12,
+            borderRadius: 8,
+            marginBottom: 9,
+          }}
+        >
+          {/* MATCH ON ONE LINE */}
+          <Text
+            numberOfLines={1}
+            style={{
+              color: "#FFFFFF",
+              fontWeight: "bold",
+              fontSize: 14,
+            }}
+          >
+            {selection.home_team && selection.away_team
+              ? `${selection.home_team} vs ${selection.away_team}`
+              : selection.match_name}
+          </Text>
+
+          {/* SELECTED PICK */}
+          <Text
+            style={{
+              color: "#35B7FF",
+              marginTop: 7,
+              fontWeight: "600",
+            }}
+          >
+            {selection.prediction}
+          </Text>
+
+          {/* ODDS AND MATCH STATUS */}
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              marginTop: 9,
+            }}
+          >
+            <Text style={{ color: "#FFD166", fontSize: 12 }}>
+              Odds: {selection.selection_odds}
+            </Text>
+
+            <Text style={{ color: "#AAB4C8", fontSize: 12 }}>
+              {selection.match_status || "Pending"}
+            </Text>
           </View>
+        </View>
+      ))}
 
+      {/* BOOKING CODE BUTTON */}
+      {isFree ? (
+        <TouchableOpacity
+          onPress={() => copyPlanBookingCode(bookingCode)}
+          disabled={!bookingCode}
+          style={{
+            backgroundColor: "#20B76B",
+            padding: 12,
+            borderRadius: 8,
+            alignItems: "center",
+            marginTop: 8,
+            opacity: bookingCode ? 1 : 0.6,
+          }}
+        >
+          <Text
+            style={{
+              color: "#000000",
+              fontWeight: "bold",
+              fontSize: 13,
+            }}
+          >
+            copy booking code
+          </Text>
+        </TouchableOpacity>
+      ) : bookingCode ? (
+        <TouchableOpacity
+          onPress={() => copyPlanBookingCode(bookingCode)}
+          style={{
+            backgroundColor: "#20B76B",
+            padding: 12,
+            borderRadius: 8,
+            alignItems: "center",
+            marginTop: 8,
+          }}
+        >
+          <Text
+            style={{
+              color: "#000000",
+              fontWeight: "bold",
+              fontSize: 13,
+            }}
+          >
+            copy booking code
+          </Text>
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity
+          onPress={() =>
+            setPublicPlanMessage(
+              "Secure payment is not connected yet. Subscription will be available soon."
+            )
+          }
+          style={{
+            backgroundColor: "#087BDF",
+            padding: 12,
+            borderRadius: 8,
+            alignItems: "center",
+            marginTop: 8,
+          }}
+        >
+          <Text
+            style={{
+              color: "#FFFFFF",
+              fontWeight: "bold",
+              fontSize: 13,
+            }}
+          >
+            tap to subscribe bookings
+          </Text>
+        </TouchableOpacity>
+      )}
+    </View>
+  );
+})}
+          
           {/* REFRESH PLANS */}
           <TouchableOpacity
             onPress={loadPublicPlans}
