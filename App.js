@@ -578,6 +578,21 @@ const handleAdminLogin = async () => {
           p_plan_id: plan.id,
         }
       );
+      
+        // COPY PLAN BOOKING CODE
+  const copyPlanBookingCode = async (code) => {
+    if (!code || !code.trim()) {
+      setPublicPlanMessage("No booking code is available.");
+      return;
+    }
+
+    try {
+      await Clipboard.setStringAsync(code.trim());
+      setPublicPlanMessage("Booking code copied successfully!");
+    } catch (error) {
+      setPublicPlanMessage("Unable to copy booking code.");
+    }
+  };
 
       if (error) throw error;
 
@@ -1085,6 +1100,23 @@ const handleAdminLogin = async () => {
                             }}>
                               {publicPlanDetails.booking_code || "No booking code available"}
                             </Text>
+                              
+<TouchableOpacity
+  onPress={() =>
+    copyPlanBookingCode(publicPlanDetails.booking_code)
+  }
+  style={{
+    backgroundColor: "#20B76B",
+    padding: 13,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 16,
+  }}
+>
+  <Text style={{ color: "#000000", fontWeight: "bold" }}>
+    COPY BOOKING CODE
+  </Text>
+</TouchableOpacity>
 
                             {(publicPlanDetails.selections || []).map(
                               (selection, index) => (
@@ -1249,6 +1281,22 @@ const handleAdminLogin = async () => {
                             }}>
                               {publicPlanDetails.booking_code || "No booking code available"}
                             </Text>
+                          <TouchableOpacity
+  onPress={() =>
+    copyPlanBookingCode(publicPlanDetails.booking_code)
+  }
+  style={{
+    backgroundColor: "#20B76B",
+    padding: 13,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 16,
+  }}
+>
+  <Text style={{ color: "#000000", fontWeight: "bold" }}>
+    COPY BOOKING CODE
+  </Text>
+</TouchableOpacity>
 
                             {(publicPlanDetails.selections || []).map(
                               (selection, index) => (
