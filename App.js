@@ -895,6 +895,17 @@ const handleAdminLogin = async () => {
               Authorized administration access
             </Text>
 
+            {authMessage !== "" && (
+  <Text style={{
+    color: authMessageType === "success" ? "#00C853" : "#FF4444",
+    textAlign: "center",
+    marginBottom: 15,
+    fontWeight: "bold",
+  }}>
+    {authMessage}
+  </Text>
+)}
+
             <View style={styles.inputGroup}>
               <Text style={styles.inputLabel}>EMAIL OR USERNAME</Text>
               <TextInput
