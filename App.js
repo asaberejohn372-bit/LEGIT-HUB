@@ -321,6 +321,11 @@ const handleAdminLogin = async () => {
     showAuthMessage("Admin permission check completed.", "success");
 
     if (profileError) throw profileError;
+    
+    showAuthMessage(
+  "Admin status: " + String(profile?.is_admin),
+  "success"
+);
 
     if (profile?.is_admin !== true) {
       await supabase.auth.signOut();
