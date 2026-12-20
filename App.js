@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+
+import React, { useState, useEffect } from "react";
 import { supabase } from "./lib/supabase";
 
 import {
@@ -15,50 +16,81 @@ import {
 } from "react-native";
 
 export default function App() {
+  // MAIN APP STATE
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [screen, setScreen] = useState("home");
   const [username, setUsername] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
 
-useEffect(() => {
-  let mounted = true;
+  // RESTORE LOGIN SESSION AND ADMIN STATUS
+  useEffect(() => {
+    let mounted = true;
 
-  const loadSession = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const loadUserSession = async (session) => {
+      if (!mounted) return;
 
-    if (mounted && session) {
-      setScreen("home");
+      if (!session) {
+        setUsername("");
+        setIsAdmin(false);
+        return;
+      }
+
+      const user = session.user;
+
       setUsername(
-        session.user.user_metadata?.username ||
-        session.user.email?.split("@")[0] ||
+        user.user_metadata?.username ||
+        user.email?.split("@")[0] ||
         "User"
       );
-    }
-  };
 
-  loadSession();
+      try {
+        const { data: profile, error } = await supabase
+          .from("profiles")
+          .select("is_admin")
+          .eq("id", user.id)
+          .single();
 
- const { data: { subscription } } =
-  supabase.auth.onAuthStateChange((event, session) => {
-    if (!mounted) return;
+        if (!mounted) return;
 
-    if (session) {
-      setUsername(
-        session.user.user_metadata?.username ||
-        session.user.email?.split("@")[0] ||
-        "User"
-      );
-    } else {
-      setUsername("");
-      setIsAdmin(false);
-    }
-  }); 
+        if (error) {
+          setIsAdmin(false);
+          return;
+        }
 
-  return () => {
-    mounted = false;
-    subscription.unsubscribe();
-  };
-}, []);
+        setIsAdmin(profile?.is_admin === true);
+      } catch (error) {
+        if (mounted) setIsAdmin(false);
+      }
+    };
+
+    const restoreSession = async () => {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (!mounted) return;
+
+      if (error) {
+        setUsername("");
+        setIsAdmin(false);
+        return;
+      }
+
+      await loadUserSession(data.session);
+    };
+
+    restoreSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      Promise.resolve().then(() => loadUserSession(session));
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   const [selectedDate, setSelectedDate] = useState("Today");
 
@@ -291,7 +323,6 @@ const handleLogout = async () => {
     showAuthMessage(error.message || "Logout failed.");
   }
 };
-
 const handleAdminLogin = async () => {
   setAuthMessage("");
   setAuthMessageType("");
