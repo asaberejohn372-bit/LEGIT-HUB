@@ -499,6 +499,19 @@ const handleAdminLogin = async () => {
 
   const filters = ["All", "Free", "Paid"];
   
+    // AUTOMATICALLY LOAD ADMIN DATA
+  useEffect(() => {
+    if (!isAdmin) return;
+
+    if (screen === "managePlans" || screen === "reviewPlans") {
+      loadPlans();
+    }
+
+    if (screen === "statistics") {
+      loadStatistics();
+    }
+  }, [screen, isAdmin]);
+  
   // LOAD PLANS FROM SUPABASE
   const loadPlans = async () => {
     setPlansLoading(true);
@@ -615,8 +628,7 @@ const handleAdminLogin = async () => {
 
     return data;
   };
-
-  // SAVE AND PUBLISH COMPLETE PLAN
+  // SAVE AND PUBLISH COMPLETE PLAN SECURELY
   const saveAndPublishPlan = async () => {
     const selectionsToSave =
       reviewSelections.length > 0
@@ -640,7 +652,7 @@ const handleAdminLogin = async () => {
     }
 
     if (!bookingCode.trim()) {
-      setPlansMessage("Enter the booking code before publishing.");
+      setPlansMessage("Enter the booking code.");
       setPlansMessageType("error");
       return;
     }
@@ -652,12 +664,15 @@ const handleAdminLogin = async () => {
       const type = reviewPlanType.toLowerCase();
       const price = type === "free" ? 0 : Number(planPrice);
 
-      if (type === "paid" && (!Number.isFinite(price) || price <= 0)) {
+      if (
+        type === "paid" &&
+        (!Number.isFinite(price) || price <= 0)
+      ) {
         throw new Error("Enter a valid paid plan price.");
       }
 
-      const { data: planId, error } = await supabase.rpc(
-        "admin_save_plan",
+      const { data, error } = await supabase.rpc(
+        "admin_publish_plan",
         {
           p_plan_id: selectedPlanId,
           p_title: planTitle.trim(),
@@ -665,9 +680,33 @@ const handleAdminLogin = async () => {
           p_price: price,
           p_currency: "GHS",
           p_booking_code: bookingCode.trim(),
-          p_status: "published",
+          p_selections: selectionsToSave,
         }
       );
+
+      if (error) throw error;
+
+      setSelectedPlanId(data);
+      setPlanStatus("published");
+
+      setPlansMessage(
+        "Plan and all selections published successfully!"
+      );
+      setPlansMessageType("success");
+
+      await loadPlans();
+      await loadStatistics();
+
+    } catch (error) {
+      setPlansMessage(
+        error.message || "Unable to publish the plan."
+      );
+      setPlansMessageType("error");
+
+    } finally {
+      setPlansLoading(false);
+    }
+  };
 
       if (error) throw error;
 
@@ -691,7 +730,7 @@ const handleAdminLogin = async () => {
     }
   };
 
-  // LOAD A PLAN FOR EDITING
+ // LOAD A PLAN FOR EDITING
   const editPlan = async (plan) => {
     setSelectedPlanId(plan.id);
     setPlanTitle(plan.title || "");
@@ -720,6 +759,7 @@ const handleAdminLogin = async () => {
     setScreen("managePlans");
   };
 
+ 
   // START A NEW PLAN
   const resetPlanForm = () => {
     setSelectedPlanId(null);
@@ -1726,34 +1766,182 @@ const handleAdminLogin = async () => {
           <Text style={styles.reviewEyebrow}>LEGIT HUB ADMIN</Text>
           <Text style={styles.reviewTitle}>MANAGE PLANS</Text>
           <Text style={styles.reviewSubtitle}>
-            Organize your published plans and monitor their match progress.
+            Create, edit, save and publish your football plans.
           </Text>
 
+          {/* PLAN COUNTS */}
           <View style={styles.planCountRow}>
             <View style={styles.planCountCard}>
-              <Text style={styles.planCountNumber}>0</Text>
+              <Text style={styles.planCountNumber}>{plans.length}</Text>
               <Text style={styles.planCountLabel}>ALL PLANS</Text>
             </View>
+
             <View style={styles.planCountCard}>
-              <Text style={styles.planCountNumber}>0</Text>
+              <Text style={styles.planCountNumber}>
+                {plans.filter((p) => p.plan_type === "free").length}
+              </Text>
               <Text style={styles.planCountLabel}>FREE PLANS</Text>
             </View>
+
             <View style={styles.planCountCard}>
-              <Text style={styles.planCountNumber}>0</Text>
+              <Text style={styles.planCountNumber}>
+                {plans.filter((p) => p.plan_type === "paid").length}
+              </Text>
               <Text style={styles.planCountLabel}>PAID PLANS</Text>
             </View>
           </View>
 
+          {/* PLAN FORM */}
+          <View style={styles.automationCard}>
+            <Text style={styles.automationTitle}>
+              {selectedPlanId ? "EDIT PLAN" : "CREATE NEW PLAN"}
+            </Text>
+
+            <Text style={styles.fieldLabel}>PLAN TITLE</Text>
+            <TextInput
+              style={styles.reviewInput}
+              placeholder="Enter plan title"
+              placeholderTextColor={theme.muted}
+              value={planTitle}
+              onChangeText={setPlanTitle}
+            />
+
+            <Text style={styles.fieldLabel}>PLAN TYPE</Text>
+            <View style={styles.filterRow}>
+              {["Free", "Paid"].map((type) => (
+                <TouchableOpacity
+                  key={type}
+                  style={[
+                    styles.filterButton,
+                    reviewPlanType === type && styles.filterSelected,
+                  ]}
+                  onPress={() => {
+                    setReviewPlanType(type);
+                    if (type === "Free") setPlanPrice("0");
+                  }}
+                >
+                  <Text
+                    style={[
+                      styles.filterText,
+                      reviewPlanType === type &&
+                        styles.filterSelectedText,
+                    ]}
+                  >
+                    {type.toUpperCase()}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            {reviewPlanType === "Paid" && (
+              <>
+                <Text style={styles.fieldLabel}>PLAN PRICE (GHS)</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter price in GHS"
+                  placeholderTextColor={theme.muted}
+                  keyboardType="decimal-pad"
+                  value={planPrice}
+                  onChangeText={setPlanPrice}
+                />
+              </>
+            )}
+
+            <Text style={styles.fieldLabel}>SPOTYBET BOOKING CODE</Text>
+            <TextInput
+              style={styles.reviewInput}
+              placeholder="Enter booking code"
+              placeholderTextColor={theme.muted}
+              value={bookingCode}
+              onChangeText={setBookingCode}
+              autoCapitalize="characters"
+            />
+
+            <Text style={styles.fieldLabel}>PLAN STATUS</Text>
+            <View style={styles.filterRow}>
+              {["pending", "approved", "rejected"].map((status) => (
+                <TouchableOpacity
+                  key={status}
+                  style={[
+                    styles.filterButton,
+                    planStatus === status && styles.filterSelected,
+                  ]}
+                  onPress={() => setPlanStatus(status)}
+                >
+                  <Text
+                    style={[
+                      styles.filterText,
+                      planStatus === status &&
+                        styles.filterSelectedText,
+                    ]}
+                  >
+                    {status.toUpperCase()}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <TouchableOpacity
+              style={styles.generatorButton}
+              onPress={savePlan}
+              disabled={plansLoading}
+            >
+              <Text style={styles.generatorButtonText}>
+                {plansLoading ? "SAVING..." : "SAVE PLAN DETAILS"}
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.reviewBackButton}
+              onPress={() => setScreen("aiGenerator")}
+            >
+              <Text style={styles.reviewBackText}>
+                OPEN AI GENERATOR →
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.generatorButton}
+              onPress={() => setScreen("reviewPlans")}
+            >
+              <Text style={styles.generatorButtonText}>
+                REVIEW & PUBLISH PLAN →
+              </Text>
+            </TouchableOpacity>
+
+            {selectedPlanId && (
+              <TouchableOpacity
+                style={styles.reviewBackButton}
+                onPress={resetPlanForm}
+              >
+                <Text style={styles.reviewBackText}>
+                  CANCEL EDIT / NEW PLAN
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* MESSAGES */}
+          {!!plansMessage && (
+            <View style={styles.statusGuideCard}>
+              <Text style={styles.statusGuideText}>
+                {plansMessage}
+              </Text>
+            </View>
+          )}
+
+          {/* SEARCH */}
           <Text style={styles.fieldLabel}>SEARCH PLANS</Text>
           <TextInput
             style={styles.reviewInput}
-            placeholder="Search by plan name or booking code"
+            placeholder="Search plan titles"
             placeholderTextColor={theme.muted}
             value={planSearch}
             onChangeText={setPlanSearch}
           />
 
-          <Text style={styles.fieldLabel}>FILTER BY PLAN TYPE</Text>
+          {/* FILTER */}
+          <Text style={styles.fieldLabel}>FILTER PLANS</Text>
           <View style={styles.filterRow}>
             {filters.map((filter) => (
               <TouchableOpacity
@@ -1776,60 +1964,83 @@ const handleAdminLogin = async () => {
             ))}
           </View>
 
-          <View style={styles.statusGuideCard}>
-            <Text style={styles.statusGuideTitle}>PLAN STATUS GUIDE</Text>
+          {/* PLAN LIST */}
+          <Text style={styles.automationTitle}>
+            SAVED PLANS ({plans.length})
+          </Text>
 
-            {[
-              ["#398BFF", "Pending", "Awaiting approval"],
-              ["#E9B949", "Live", "Match in progress"],
-              ["#20B879", "Won", "Successful result"],
-              ["#EF5350", "Lost", "Unsuccessful result"],
-            ].map(([color, label, description]) => (
-              <View key={label} style={styles.statusGuideRow}>
-                <View
-                  style={[styles.statusDot, { backgroundColor: color }]}
-                />
-                <Text style={styles.statusGuideText}>{label}</Text>
-                <Text style={styles.statusGuideDescription}>
-                  {description}
-                </Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.emptyPlanCard}>
-            <Text style={styles.emptyPlanIcon}>▤</Text>
-            <Text style={styles.emptyPlanTitle}>NO PLANS AVAILABLE</Text>
-            <Text style={styles.emptyPlanText}>
-              There are no plans to display yet. Once you create and publish
-              plans, they will appear here.
+          {plansLoading && (
+            <Text style={styles.reviewSubtitle}>
+              Loading plans...
             </Text>
-            <Text style={styles.emptyPlanFilter}>
-              CURRENT FILTER: {planFilter.toUpperCase()}
-            </Text>
-          </View>
+          )}
 
+          {!plansLoading &&
+            plans
+              .filter((plan) =>
+                planFilter === "All" ||
+                plan.plan_type === planFilter.toLowerCase()
+              )
+              .filter((plan) =>
+                plan.title
+                  ?.toLowerCase()
+                  .includes(planSearch.trim().toLowerCase())
+              )
+              .map((plan) => (
+                <View key={plan.id} style={styles.emptyPlanCard}>
+                  <Text style={styles.emptyPlanTitle}>
+                    {plan.title}
+                  </Text>
+
+                  <Text style={styles.emptyPlanText}>
+                    TYPE: {plan.plan_type.toUpperCase()}
+                  </Text>
+
+                  <Text style={styles.emptyPlanText}>
+                    PRICE: {plan.plan_type === "free"
+                      ? "FREE"
+                      : `GH₵${Number(plan.price).toFixed(2)}`}
+                  </Text>
+
+                  <Text style={styles.emptyPlanText}>
+                    STATUS: {plan.status.toUpperCase()}
+                  </Text>
+
+                  <TouchableOpacity
+                    style={styles.generatorButton}
+                    onPress={() => editPlan(plan)}
+                  >
+                    <Text style={styles.generatorButtonText}>
+                      EDIT THIS PLAN
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              ))}
+
+          {!plansLoading && plans.length === 0 && (
+            <View style={styles.emptyPlanCard}>
+              <Text style={styles.emptyPlanTitle}>
+                NO PLANS CREATED YET
+              </Text>
+              <Text style={styles.emptyPlanText}>
+                Create your first plan using the form above.
+              </Text>
+            </View>
+          )}
+
+          {/* AUTOMATION NOTICE */}
           <View style={styles.automationCard}>
             <Text style={styles.automationTitle}>
               AUTOMATIC MATCH UPDATES
             </Text>
             <Text style={styles.automationText}>
-              Match statuses and final results will update automatically
-              after the football data API is connected.
+              Football fixtures, live scores and final results
+              will be connected through the football data API.
             </Text>
             <Text style={styles.automationStatus}>
               FOOTBALL API: NOT CONNECTED
             </Text>
           </View>
-
-          <TouchableOpacity
-            style={styles.generatorButton}
-            onPress={() => setScreen("reviewPlans")}
-          >
-            <Text style={styles.generatorButtonText}>
-              GO TO REVIEW & PUBLISH →
-            </Text>
-          </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.reviewBackButton}
@@ -1842,6 +2053,7 @@ const handleAdminLogin = async () => {
         </ScrollView>
       )}
 
+     
       {/* REVIEW & PUBLISH */}
       {screen === "reviewPlans" && (
         <ScrollView
@@ -1858,61 +2070,43 @@ const handleAdminLogin = async () => {
           <Text style={styles.reviewEyebrow}>LEGIT HUB ADMIN</Text>
           <Text style={styles.reviewTitle}>REVIEW & PUBLISH</Text>
           <Text style={styles.reviewSubtitle}>
-            Check your AI suggestions, prepare your plan and approve it before publishing.
+            Review your selections, edit predictions and publish your plan.
           </Text>
 
+          {/* AI CONNECTION STATUS */}
           <View style={styles.connectionCard}>
             <View style={styles.connectionRow}>
               <View style={styles.statusDot} />
               <Text style={styles.connectionTitle}>AI SUGGESTIONS</Text>
             </View>
             <Text style={styles.connectionStatus}>
-              WAITING FOR AI CONNECTION
+              {aiSelections.length > 0
+                ? "SELECTIONS AVAILABLE"
+                : "WAITING FOR AI CONNECTION"}
             </Text>
             <Text style={styles.connectionDescription}>
-              No AI-generated selections are available yet. Once AI is connected,
-              its suggestions will appear here for your review.
+              {aiSelections.length > 0
+                ? "Review and edit your prepared selections below."
+                : "Prepare selections in the AI Generator. Live AI generation still requires an AI API connection."}
             </Text>
           </View>
 
+          {/* PLAN DETAILS */}
           <View style={styles.reviewSection}>
             <Text style={styles.reviewSectionTitle}>
-              01. PREDICTION SELECTIONS
+              01. PLAN DETAILS
             </Text>
-            <View style={styles.emptySuggestions}>
-              <Text style={styles.emptySuggestionIcon}>✦</Text>
-              <Text style={styles.emptySuggestionTitle}>
-                NO SUGGESTIONS YET
-              </Text>
-              <Text style={styles.emptySuggestionText}>
-                Your suggested matches, markets, predictions, odds, confidence
-                levels and analysis will appear here.
-              </Text>
-            </View>
 
-            <View style={styles.featureList}>
-              <Text style={styles.featureListTitle}>
-                AVAILABLE REVIEW ACTIONS
-              </Text>
-              <Text style={styles.featureItem}>
-                ✓ Keep or remove individual selections
-              </Text>
-              <Text style={styles.featureItem}>
-                ✓ Edit match and prediction details
-              </Text>
-              <Text style={styles.featureItem}>
-                ✓ Replace unwanted selections
-              </Text>
-              <Text style={styles.featureItem}>
-                ✓ Check confidence and match analysis
-              </Text>
-            </View>
-          </View>
+            <Text style={styles.fieldLabel}>PLAN TITLE</Text>
+            <TextInput
+              style={styles.reviewInput}
+              placeholder="Enter plan title"
+              placeholderTextColor={theme.muted}
+              value={planTitle}
+              onChangeText={setPlanTitle}
+            />
 
-          <View style={styles.reviewSection}>
-            <Text style={styles.reviewSectionTitle}>02. PLAN SETTINGS</Text>
-            <Text style={styles.fieldLabel}>SELECT PLAN TYPE</Text>
-
+            <Text style={styles.fieldLabel}>PLAN TYPE</Text>
             <View style={styles.planTypeRow}>
               {["Free", "Paid"].map((type) => (
                 <TouchableOpacity
@@ -1921,12 +2115,16 @@ const handleAdminLogin = async () => {
                     styles.planTypeButton,
                     reviewPlanType === type && styles.planTypeSelected,
                   ]}
-                  onPress={() => setReviewPlanType(type)}
+                  onPress={() => {
+                    setReviewPlanType(type);
+                    if (type === "Free") setPlanPrice("0");
+                  }}
                 >
                   <Text
                     style={[
                       styles.planTypeText,
-                      reviewPlanType === type && styles.planTypeSelectedText,
+                      reviewPlanType === type &&
+                        styles.planTypeSelectedText,
                     ]}
                   >
                     {type.toUpperCase()} PLAN
@@ -1935,61 +2133,305 @@ const handleAdminLogin = async () => {
               ))}
             </View>
 
+            {reviewPlanType === "Paid" && (
+              <>
+                <Text style={styles.fieldLabel}>PLAN PRICE (GHS)</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter plan price"
+                  placeholderTextColor={theme.muted}
+                  keyboardType="decimal-pad"
+                  value={planPrice}
+                  onChangeText={setPlanPrice}
+                />
+              </>
+            )}
+
             <Text style={styles.fieldLabel}>SPORTYBET BOOKING CODE</Text>
             <TextInput
               style={styles.reviewInput}
-              placeholder="Enter booking code when available"
+              placeholder="Enter confirmed booking code"
               placeholderTextColor={theme.muted}
               value={bookingCode}
               onChangeText={setBookingCode}
               autoCapitalize="characters"
             />
-            <Text style={styles.inputHelp}>
-              Enter the final booking code after reviewing and confirming your selections.
-            </Text>
           </View>
 
+          {/* SELECTION REVIEW */}
           <View style={styles.reviewSection}>
-            <Text style={styles.reviewSectionTitle}>03. ADMIN APPROVAL</Text>
+            <Text style={styles.reviewSectionTitle}>
+              02. PREDICTION SELECTIONS
+            </Text>
+
+            <Text style={styles.reviewSubtitle}>
+              {reviewSelections.length > 0
+                ? reviewSelections.length
+                : aiSelections.length}{" "}
+              selections prepared
+            </Text>
+
+            {(reviewSelections.length > 0
+              ? reviewSelections
+              : aiSelections
+            ).map((item, index) => (
+              <View
+                key={item.id || index}
+                style={styles.emptyPlanCard}
+              >
+                <Text style={styles.emptyPlanTitle}>
+                  SELECTION {index + 1}
+                </Text>
+
+                <Text style={styles.fieldLabel}>MATCH</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter match"
+                  placeholderTextColor={theme.muted}
+                  value={item.match || ""}
+                  onChangeText={(value) => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    const updated = base.map((selection, i) =>
+                      i === index
+                        ? { ...selection, match: value }
+                        : selection
+                    );
+
+                    setReviewSelections(updated);
+                  }}
+                />
+
+                <Text style={styles.fieldLabel}>MARKET</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter market"
+                  placeholderTextColor={theme.muted}
+                  value={item.market || ""}
+                  onChangeText={(value) => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    setReviewSelections(
+                      base.map((selection, i) =>
+                        i === index
+                          ? { ...selection, market: value }
+                          : selection
+                      )
+                    );
+                  }}
+                />
+
+                <Text style={styles.fieldLabel}>PREDICTION</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter prediction"
+                  placeholderTextColor={theme.muted}
+                  value={item.prediction || ""}
+                  onChangeText={(value) => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    setReviewSelections(
+                      base.map((selection, i) =>
+                        i === index
+                          ? { ...selection, prediction: value }
+                          : selection
+                      )
+                    );
+                  }}
+                />
+
+                <Text style={styles.fieldLabel}>ODDS</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter odds"
+                  placeholderTextColor={theme.muted}
+                  keyboardType="decimal-pad"
+                  value={String(item.odds ?? "")}
+                  onChangeText={(value) => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    setReviewSelections(
+                      base.map((selection, i) =>
+                        i === index
+                          ? { ...selection, odds: value }
+                          : selection
+                      )
+                    );
+                  }}
+                />
+
+                <Text style={styles.fieldLabel}>CONFIDENCE</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter confidence level"
+                  placeholderTextColor={theme.muted}
+                  value={item.confidence || ""}
+                  onChangeText={(value) => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    setReviewSelections(
+                      base.map((selection, i) =>
+                        i === index
+                          ? { ...selection, confidence: value }
+                          : selection
+                      )
+                    );
+                  }}
+                />
+
+                <Text style={styles.fieldLabel}>ANALYSIS</Text>
+                <TextInput
+                  style={styles.reviewInput}
+                  placeholder="Enter match analysis"
+                  placeholderTextColor={theme.muted}
+                  multiline
+                  value={item.analysis || ""}
+                  onChangeText={(value) => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    setReviewSelections(
+                      base.map((selection, i) =>
+                        i === index
+                          ? { ...selection, analysis: value }
+                          : selection
+                      )
+                    );
+                  }}
+                />
+
+                <TouchableOpacity
+                  style={styles.reviewBackButton}
+                  onPress={() => {
+                    const base = reviewSelections.length > 0
+                      ? reviewSelections
+                      : aiSelections;
+
+                    const updated = base.filter((_, i) => i !== index);
+
+                    setReviewSelections(updated);
+                    setAiSelections(updated);
+                  }}
+                >
+                  <Text style={styles.reviewBackText}>
+                    REMOVE SELECTION
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+
+            {(reviewSelections.length > 0 || aiSelections.length > 0) && (
+              <TouchableOpacity
+                style={styles.generatorButton}
+                onPress={() => {
+                  const base = reviewSelections.length > 0
+                    ? reviewSelections
+                    : aiSelections;
+
+                  if (base.length >= 45) {
+                    setPlansMessage("Maximum 45 selections allowed.");
+                    setPlansMessageType("error");
+                    return;
+                  }
+
+                  const updated = [
+                    ...base,
+                    {
+                      id: `${Date.now()}`,
+                      match: "",
+                      market: "",
+                      prediction: "",
+                      odds: "",
+                      confidence: "",
+                      analysis: "",
+                    },
+                  ];
+
+                  setReviewSelections(updated);
+                  setAiSelections(updated);
+                }}
+              >
+                <Text style={styles.generatorButtonText}>
+                  + ADD SELECTION
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {aiSelections.length === 0 &&
+              reviewSelections.length === 0 && (
+                <View style={styles.emptySuggestions}>
+                  <Text style={styles.emptySuggestionIcon}>✦</Text>
+                  <Text style={styles.emptySuggestionTitle}>
+                    NO SELECTIONS YET
+                  </Text>
+                  <Text style={styles.emptySuggestionText}>
+                    Go to the AI Generator and prepare your selections first.
+                  </Text>
+                </View>
+              )}
+          </View>
+
+          {/* PUBLISHING */}
+          <View style={styles.reviewSection}>
+            <Text style={styles.reviewSectionTitle}>
+              03. ADMIN APPROVAL
+            </Text>
+
             <View style={styles.approvalNotice}>
               <Text style={styles.approvalNoticeTitle}>
-                PUBLISHING IS NOT AVAILABLE YET
+                READY FOR ADMIN PUBLISHING
               </Text>
               <Text style={styles.approvalNoticeText}>
-                A plan must have real match selections, reviewed predictions
-                and a confirmed booking code before it can be approved and published.
-                Only the admin can authorize publishing.
+                Publishing requires a plan title, between 1 and 45 valid
+                selections, a booking code and a valid price for paid plans.
               </Text>
             </View>
 
             <TouchableOpacity
-              style={styles.disabledPublishButton}
-              disabled={true}
+              style={styles.generatorButton}
+              onPress={saveAndPublishPlan}
+              disabled={plansLoading}
             >
-              <Text style={styles.disabledPublishText}>
-                APPROVE & PUBLISH PLAN
+              <Text style={styles.generatorButtonText}>
+                {plansLoading
+                  ? "PUBLISHING..."
+                  : "APPROVE & PUBLISH PLAN"}
               </Text>
             </TouchableOpacity>
-            <Text style={styles.disabledHelp}>
-              Publishing will be enabled after AI generation and plan management are connected.
-            </Text>
+
+            {!!plansMessage && (
+              <Text style={styles.connectionDescription}>
+                {plansMessage}
+              </Text>
+            )}
           </View>
 
           <TouchableOpacity
-            style={styles.generatorButton}
+            style={styles.reviewBackButton}
             onPress={() => setScreen("aiGenerator")}
           >
-            <Text style={styles.generatorButtonText}>
-              GO TO AI PREDICTION GENERATOR →
+            <Text style={styles.reviewBackText}>
+              BACK TO AI GENERATOR
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.reviewBackButton}
-            onPress={() => setScreen("adminDashboard")}
+            onPress={() => setScreen("managePlans")}
           >
             <Text style={styles.reviewBackText}>
-              BACK TO ADMIN DASHBOARD
+              BACK TO MANAGE PLANS
             </Text>
           </TouchableOpacity>
         </ScrollView>
