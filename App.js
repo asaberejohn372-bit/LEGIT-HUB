@@ -541,6 +541,59 @@ const handleAdminLogin = async () => {
       setPlansLoading(false);
     }
   };
+  // DELETE OR ARCHIVE PLAN
+const deletePlan = (plan) => {
+  Alert.alert(
+    "DELETE PLAN",
+    `Are you sure you want to remove "${plan.title}"?`,
+    [
+      {
+        text: "CANCEL",
+        style: "cancel",
+      },
+      {
+        text: "DELETE",
+        style: "destructive",
+        onPress: async () => {
+          setPlansLoading(true);
+          setPlansMessage("");
+
+          try {
+            const { data, error } = await supabase.rpc(
+              "admin_delete_plan",
+              {
+                p_plan_id: plan.id,
+              }
+            );
+
+            if (error) throw error;
+
+            await loadPlans();
+
+            if (data === "archived") {
+              setPlansMessage(
+                "PLAN ARCHIVED. Payment and unlock records have been preserved."
+              );
+            } else {
+              setPlansMessage(
+                "PLAN DELETED SUCCESSFULLY."
+              );
+            }
+
+            setPlansMessageType("success");
+          } catch (error) {
+            setPlansMessage(
+              error.message || "Unable to delete plan."
+            );
+            setPlansMessageType("error");
+          } finally {
+            setPlansLoading(false);
+          }
+        },
+      },
+    ]
+  );
+};
   // LOAD PUBLISHED PLANS AND THEIR MATCHES
 const loadPublicPlans = async () => {
   setPublicPlanLoading(true);
@@ -2203,6 +2256,14 @@ const loadPublicPlans = async () => {
                   </TouchableOpacity>
                 </View>
               ))}
+<TouchableOpacity
+  style={styles.reviewBackButton}
+  onPress={() => deletePlan(plan)}
+>
+  <Text style={styles.reviewBackText}>
+    DELETE PLAN
+  </Text>
+</TouchableOpacity>
 
           {!plansLoading && plans.length === 0 && (
             <View style={styles.emptyPlanCard}>
