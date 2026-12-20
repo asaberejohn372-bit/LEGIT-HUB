@@ -293,7 +293,6 @@ const handleLogout = async () => {
 };
 
 const handleAdminLogin = async () => {
-  showAuthMessage("Checking admin login...", "success");
   setAuthMessage("");
   setAuthMessageType("");
 
@@ -301,6 +300,8 @@ const handleAdminLogin = async () => {
     showAuthMessage("Enter your admin email and password.");
     return;
   }
+
+  showAuthMessage("Checking admin login...", "success");
 
   try {
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -319,11 +320,10 @@ const handleAdminLogin = async () => {
     if (profileError) throw profileError;
 
     if (profile?.is_admin !== true) {
-      setIsAdmin(false);
       await supabase.auth.signOut();
+      setIsAdmin(false);
       setUsername("");
       showAuthMessage("Access denied. You are not an administrator.");
-      setScreen("adminLogin");
       return;
     }
 
@@ -339,6 +339,7 @@ const handleAdminLogin = async () => {
     setPassword("");
     setScreen("adminDashboard");
     showAuthMessage("Admin login successful!", "success");
+
   } catch (error) {
     await supabase.auth.signOut();
     setIsAdmin(false);
