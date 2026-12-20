@@ -2205,76 +2205,77 @@ const loadPublicPlans = async () => {
           </View>
 
           {/* PLAN LIST */}
-          <Text style={styles.automationTitle}>
-            SAVED PLANS ({plans.length})
-          </Text>
+<Text style={styles.automationTitle}>
+  SAVED PLANS ({plans.length})
+</Text>
 
-          {plansLoading && (
-            <Text style={styles.reviewSubtitle}>
-              Loading plans...
-            </Text>
-          )}
-
-          {!plansLoading &&
-            plans
-              .filter((plan) =>
-                planFilter === "All" ||
-                plan.plan_type === planFilter.toLowerCase()
-              )
-              .filter((plan) =>
-                plan.title
-                  ?.toLowerCase()
-                  .includes(planSearch.trim().toLowerCase())
-              )
-              .map((plan) => (
-                <View key={plan.id} style={styles.emptyPlanCard}>
-                  <Text style={styles.emptyPlanTitle}>
-                    {plan.title}
-                  </Text>
-
-                  <Text style={styles.emptyPlanText}>
-                    TYPE: {plan.plan_type.toUpperCase()}
-                  </Text>
-
-                  <Text style={styles.emptyPlanText}>
-                    PRICE: {plan.plan_type === "free"
-                      ? "FREE"
-                      : `GH₵${Number(plan.price).toFixed(2)}`}
-                  </Text>
-
-                  <Text style={styles.emptyPlanText}>
-                    STATUS: {plan.status.toUpperCase()}
-                  </Text>
-
-                  <TouchableOpacity
-                    style={styles.generatorButton}
-                    onPress={() => editPlan(plan)}
-                  >
-                    <Text style={styles.generatorButtonText}>
-                      EDIT THIS PLAN
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              ))}
-<TouchableOpacity
-  style={styles.reviewBackButton}
-  onPress={() => deletePlan(plan)}
->
-  <Text style={styles.reviewBackText}>
-    DELETE PLAN
+{plansLoading && (
+  <Text style={styles.reviewSubtitle}>
+    Loading plans...
   </Text>
-</TouchableOpacity>
+)}
 
-          {!plansLoading && plans.length === 0 && (
-            <View style={styles.emptyPlanCard}>
-              <Text style={styles.emptyPlanTitle}>
-                NO PLANS CREATED YET
-              </Text>
-              <Text style={styles.emptyPlanText}>
-                Create your first plan using the form above.
-              </Text>
-            </View>
-          )}
+{!plansLoading &&
+  plans
+    .filter((plan) =>
+      planFilter === "All" ||
+      plan.plan_type === planFilter.toLowerCase()
+    )
+    .filter((plan) =>
+      plan.title
+        ?.toLowerCase()
+        .includes(planSearch.trim().toLowerCase())
+    )
+    .map((plan) => (
+      <View key={plan.id} style={styles.emptyPlanCard}>
+        <Text style={styles.emptyPlanTitle}>
+          {plan.title}
+        </Text>
+
+        <Text style={styles.emptyPlanText}>
+          TYPE: {plan.plan_type.toUpperCase()}
+        </Text>
+
+        <Text style={styles.emptyPlanText}>
+          PRICE: {plan.plan_type === "free"
+            ? "FREE"
+            : `GH₵${Number(plan.price).toFixed(2)}`}
+        </Text>
+
+        <Text style={styles.emptyPlanText}>
+          STATUS: {plan.status.toUpperCase()}
+        </Text>
+
+        <TouchableOpacity
+          style={styles.generatorButton}
+          onPress={() => editPlan(plan)}
+        >
+          <Text style={styles.generatorButtonText}>
+            EDIT THIS PLAN
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.reviewBackButton}
+          onPress={() => deletePlan(plan)}
+        >
+          <Text style={styles.reviewBackText}>
+            DELETE PLAN
+          </Text>
+        </TouchableOpacity>
+      </View>
+    ))}
+
+{!plansLoading && plans.length === 0 && (
+  <View style={styles.emptyPlanCard}>
+    <Text style={styles.emptyPlanTitle}>
+      NO PLANS CREATED YET
+    </Text>
+    <Text style={styles.emptyPlanText}>
+      Create your first plan using the form above.
+    </Text>
+  </View>
+)}
 
           {/* AUTOMATION NOTICE */}
           <View style={styles.automationCard}>
