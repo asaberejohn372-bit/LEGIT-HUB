@@ -605,17 +605,7 @@ const handleAdminLogin = async () => {
       setPublicPlanMessage("Unable to copy booking code.");
     }
   };
-
-      if (error) throw error;
-
-      setPublicPlanDetails(data);
-    } catch (error) {
-      setPublicPlanMessage(
-        error.message || "Unable to open this plan."
-      );
-    } finally {
-       setPlansLoading(false)
-    
+ 
   // SAVE OR UPDATE A PLAN
   const savePlan = async () => {
     if (!planTitle.trim()) {
@@ -661,30 +651,7 @@ const handleAdminLogin = async () => {
       setPlansLoading(false);
     }
   };
-
-      if (error) throw error;
-
-      setSelectedPlanId(data);
-      setPlanStatus("published");
-
-      setPlansMessage(
-        "Plan and all selections published successfully!"
-      );
-      setPlansMessageType("success");
-
-      await loadPlans();
-      await loadStatistics();
-
-    } catch (error) {
-      setPlansMessage(
-        error.message || "Unable to publish the plan."
-      );
-      setPlansMessageType("error");
-    } finally {
-      setPlansLoading(false);
-    }
-  };
-  
+ 
   // SAVE AND PUBLISH COMPLETE PLAN SECURELY
   const saveAndPublishPlan = async () => {
     const selectionsToSave =
