@@ -789,36 +789,67 @@ const loadPublicPlans = async () => {
     }
   };
 
- // LOAD A PLAN FOR EDITING
-  const editPlan = async (plan) => {
-    setSelectedPlanId(plan.id);
-    setPlanTitle(plan.title || "");
-    setPlanPrice(String(plan.price ?? 0));
-    setPlanCurrency(plan.currency || "GHS");
-    setPlanStatus(plan.status || "pending");
+// LOAD A PLAN FOR EDITING
+const editPlan = async (plan) => {
+  setSelectedPlanId(plan.id);
+  setPlanTitle(plan.title || "");
+  setPlanPrice(String(plan.price ?? 0));
+  setPlanCurrency(plan.currency || "GHS");
+  setPlanStatus(plan.status || "pending");
 
-    setReviewPlanType(
-      plan.plan_type === "free" ? "Free" : "Paid"
+  setReviewPlanType(
+    plan.plan_type === "free" ? "Free" : "Paid"
+  );
+
+  setPlansLoading(true);
+
+  try {
+    const { data, error } = await supabase.rpc("get_plan_access", {
+      p_plan_id: plan.id,
+    });
+
+    if (error) throw error;
+
+    setBookingCode(data?.booking_code || "");
+    setPlanAccess(data);
+
+    const loadedSelections = (data?.selections || []).map(
+      (selection) => ({
+        ...selection,
+        id: selection.id,
+        match:
+          selection.match_name ||
+          `${selection.home_team || ""} vs ${selection.away_team || ""}`,
+        market: selection.market || "",
+        prediction: selection.prediction || "",
+        odds: String(selection.selection_odds ?? ""),
+        confidence: selection.confidence || "",
+        analysis: selection.analysis || "",
+      })
     );
 
-    try {
-      const { data, error } = await supabase.rpc("get_plan_access", {
-        p_plan_id: plan.id,
-      });
+    setReviewSelections(loadedSelections);
+    setAiSelections([]);
 
-      if (error) throw error;
+    setPlansMessage(
+      loadedSelections.length > 0
+        ? "Plan and selections loaded for editing."
+        : "Plan loaded. Add your selections."
+    );
+    setPlansMessageType("success");
 
-      setBookingCode(data?.booking_code || "");
-      setPlanAccess(data);
-    } catch (error) {
-      setPlansMessage(error.message || "Unable to load plan details.");
-      setPlansMessageType("error");
-    }
+  } catch (error) {
+    setPlansMessage(
+      error.message || "Unable to load plan details."
+    );
+    setPlansMessageType("error");
+  } finally {
+    setPlansLoading(false);
+  }
 
-    setScreen("managePlans");
-  };
+  setScreen("managePlans");
+};
 
- 
   // START A NEW PLAN
   const resetPlanForm = () => {
     setSelectedPlanId(null);
