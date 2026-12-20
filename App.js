@@ -274,7 +274,7 @@ const handleLogin = async () => {
     showAuthMessage(error.message || "Login failed.");
   }
 };
-
+  
 const handleLogout = async () => {
   try {
     const { error } = await supabase.auth.signOut();
@@ -283,13 +283,68 @@ const handleLogout = async () => {
 
     setEmail("");
     setPassword("");
+    setUsername("");
+    setIsAdmin(false);
     setScreen("login");
     showAuthMessage("You have logged out successfully.", "success");
   } catch (error) {
     showAuthMessage(error.message || "Logout failed.");
   }
 };
- 
+
+const handleAdminLogin = async () => {
+  setAuthMessage("");
+  setAuthMessageType("");
+
+  if (!email.trim() || !password) {
+    showAuthMessage("Enter your admin email and password.");
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
+
+    if (error) throw error;
+
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("is_admin")
+      .eq("id", data.user.id)
+      .single();
+
+    if (profileError) throw profileError;
+
+    if (profile?.is_admin !== true) {
+      setIsAdmin(false);
+      await supabase.auth.signOut();
+      setUsername("");
+      showAuthMessage("Access denied. You are not an administrator.");
+      setScreen("adminLogin");
+      return;
+    }
+
+    setIsAdmin(true);
+
+    setUsername(
+      data.user.user_metadata?.username ||
+      data.user.email?.split("@")[0] ||
+      "Admin"
+    );
+
+    setEmail("");
+    setPassword("");
+    setScreen("adminDashboard");
+    showAuthMessage("Admin login successful!", "success");
+  } catch (error) {
+    await supabase.auth.signOut();
+    setIsAdmin(false);
+    showAuthMessage(error.message || "Admin login failed.");
+  }
+};
+
   // STAGE 9: PREPARE FLEXIBLE SELECTION FIELDS
   const prepareAiSelections = () => {
     const count = Number(aiSelectionCount);
@@ -871,38 +926,23 @@ const handleLogout = async () => {
               </View>
             </View>
 
-            <TouchableOpacity style={styles.loginButton} onPress={() => {}}>
-              <Text style={styles.loginButtonText}>ADMIN LOGIN</Text>
-            </TouchableOpacity>
+           <TouchableOpacity
+  style={styles.loginButton}
+  onPress={handleAdminLogin}
+>
+  <Text style={styles.loginButtonText}>ADMIN LOGIN</Text>
+</TouchableOpacity>
 
             <Text style={styles.securityText}>
               Restricted area. Authorized access only.
             </Text>
 
-            <View style={styles.noticeBox}>
-              <Text style={styles.notice}>
-                Authentication will be connected during backend development.
-              </Text>
-            </View>
-
-            <TouchableOpacity
-              style={styles.previewButton}
-              onPress={() => setScreen("adminDashboard")}
-            >
-              <Text style={styles.previewButtonText}>
-                DASHBOARD PREVIEW
-              </Text>
-            </TouchableOpacity>
-
-            <Text style={styles.previewNote}>
-              Development preview only. This does not authenticate an administrator.
-            </Text>
           </View>
         </ScrollView>
       )}
 
       {/* ADMIN DASHBOARD */}
-      {screen === "adminDashboard" && (
+     {screen === "adminDashboard" && isAdmin && (
         <ScrollView contentContainerStyle={styles.dashboardContainer}>
           <View style={styles.dashboardTop}>
             <View>
