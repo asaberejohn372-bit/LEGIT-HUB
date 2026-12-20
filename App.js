@@ -60,20 +60,6 @@ useEffect(() => {
   };
 }, []);
 
-
-  const { data: { subscription } } =
-    supabase.auth.onAuthStateChange((event, session) => {
-      if (session) {
-        setScreen("home");
-      }
-    });
-
-  return () => {
-    mounted = false;
-    subscription.unsubscribe();
-  };
-}, []);
-  
   const [selectedDate, setSelectedDate] = useState("Today");
 
   const [email, setEmail] = useState("");
