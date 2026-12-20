@@ -346,6 +346,7 @@ const handleAdminLogin = async () => {
     setEmail("");
     setPassword("");
     setScreen("adminDashboard");
+    showAuthMessage("Opening Admin Dashboard...", "success");
     showAuthMessage("Admin login successful!", "success");
 
   } catch (error) {
