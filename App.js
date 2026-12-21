@@ -1850,11 +1850,6 @@ const editPlan = async (plan) => {
   autoCapitalize="words"
 />
 
-      <View style={styles.aiEmptyBox}>
-        <Text style={styles.aiEmptyIcon}>⚽</Text>
-        <Text style={styles.aiEmptyTitle}>
-        NO FIXTURES LOADED
-        </Text>
    {availableFixtures.length === 0 ? (
   <View style={styles.aiEmptyBox}>
     <Text style={styles.aiEmptyIcon}>⚽</Text>
