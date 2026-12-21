@@ -550,6 +550,103 @@ const handleAdminLogin = async () => {
     setFixturesLoading(false);
   }
 };
+  // SEARCH FOOTBALL TEAMS
+const searchFootballTeams = async () => {
+  const query = teamSearchQuery.trim();
+
+  if (query.length < 2) {
+    setAiMessage("Enter at least two characters to search.");
+    setAiMessageType("error");
+    return;
+  }
+
+  try {
+    setTeamSearchLoading(true);
+    setTeamSearchResults([]);
+
+    const { data, error } = await supabase.functions.invoke(
+      "search-teams",
+      {
+        body: {
+          query,
+          offset: 0,
+        },
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    const teams = Array.isArray(data?.teams)
+      ? data.teams
+      : [];
+
+    setTeamSearchResults(teams);
+
+    setAiMessage(
+      teams.length > 0
+        ? `${teams.length} teams found. Choose your teams below.`
+        : "No matching teams found. Try another name."
+    );
+
+    setAiMessageType(
+      teams.length > 0 ? "success" : "info"
+    );
+  } catch (error) {
+    setAiMessage(
+      error.message || "Unable to search teams."
+    );
+    setAiMessageType("error");
+  } finally {
+    setTeamSearchLoading(false);
+  }
+};
+  // ADD MANUAL FIXTURE
+const addManualFixture = () => {
+  if (!manualHomeTeam || !manualAwayTeam) {
+    setAiMessage("Please select both a home team and an away team.");
+    setAiMessageType("error");
+    return;
+  }
+
+  if (manualHomeTeam.teamId === manualAwayTeam.teamId) {
+    setAiMessage("Please choose two different teams.");
+    setAiMessageType("error");
+    return;
+  }
+
+  const fixtureId = `manual-${Date.now()}`;
+
+  const newFixture = {
+    fixtureId,
+    homeTeam: manualHomeTeam.name,
+    awayTeam: manualAwayTeam.name,
+    homeTeamCrest: manualHomeTeam.crest,
+    awayTeamCrest: manualAwayTeam.crest,
+    homeTeamId: manualHomeTeam.teamId,
+    awayTeamId: manualAwayTeam.teamId,
+    league: "Manual Fixture",
+    country: "Manually Added",
+    status: "SCHEDULED",
+  };
+
+  setAvailableFixtures((previous) => [
+    newFixture,
+    ...previous,
+  ]);
+
+  setSelectedFixtureIds((previous) => [
+    ...previous,
+    fixtureId,
+  ]);
+
+  setManualHomeTeam(null);
+  setManualAwayTeam(null);
+  setTeamSearchResults([]);
+
+  setAiMessage("Manual fixture added and selected successfully.");
+  setAiMessageType("success");
+};
 const requestAiGeneration = async () => {
   Alert.alert("TEST", "The AI Generate button is working.");
 };
