@@ -489,9 +489,9 @@ const handleAdminLogin = async () => {
     setAiMessage("A new editable selection has been added.");
     setAiMessageType("success");
   };
-
 const requestAiGeneration = async () => {
-  try {
+  Alert.alert("TEST", "The AI Generate button is working.");
+};
    Alert.alert("AI TEST", "Generate button reached the function."); 
     if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
       setAiMessage("Prepare at least one selection first.");
