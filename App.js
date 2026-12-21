@@ -490,6 +490,60 @@ const prepareAiSelections = () => {
   );
   setAiMessageType("success");
 };
+
+// LOAD FOOTBALL FIXTURES
+const loadFootballFixtures = async () => {
+  try {
+    setFixturesLoading(true);
+    setFixturesMessage("Loading football fixtures...");
+
+    let date = selectedFixtureDate;
+
+    if (!date) {
+      const today = new Date();
+
+      if (fixtureDateFilter === "Tomorrow") {
+        today.setDate(today.getDate() + 1);
+      }
+
+      date = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+
+    const { data, error } = await supabase.functions.invoke(
+      "football-fixtures",
+      {
+        body: { date },
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    const fixtures = Array.isArray(data?.fixtures)
+      ? data.fixtures
+      : [];
+
+    setAvailableFixtures(fixtures);
+    setSelectedFixtureIds([]);
+    setSelectedFixturePredictions({});
+
+    setFixturesMessage(
+      fixtures.length > 0
+        ? `${fixtures.length} fixtures loaded successfully.`
+        : "No fixtures found for this date."
+    );
+  } catch (error) {
+    setFixturesMessage(
+      error.message || "Unable to load football fixtures."
+    );
+  } finally {
+    setFixturesLoading(false);
+  }
+};  
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
   const query = teamSearchQuery.trim();
