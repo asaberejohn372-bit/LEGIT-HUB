@@ -2368,24 +2368,7 @@ const editPlan = async (plan) => {
     })
   )}
 </View>
-   
 
-      <Text style={styles.aiBodyText}>
-  Each selected match will have two fields:
-  choose your market and enter your prediction.
-  No manual odds entry is required.
-</Text>
-
-    <View style={styles.aiSectionCard}>
-      <Text style={styles.aiSectionHeading}>
-        04. REVIEW YOUR PLAN
-      </Text>
-
-      <Text style={styles.aiBodyText}>
-        Once your fixtures and predictions are ready,
-        continue to Review & Publish.
-      </Text>
-  
 <View style={styles.aiSectionCard}>
   <Text style={styles.aiSectionHeading}>
     04. REVIEW YOUR PLAN
