@@ -1806,24 +1806,22 @@ const editPlan = async (plan) => {
       <View style={styles.aiEmptyBox}>
         <Text style={styles.aiEmptyIcon}>⚽</Text>
         <Text style={styles.aiEmptyTitle}>
-          NO FIXTURES LOADED
+        NO FIXTURES LOADED
         </Text>
         <Text style={styles.aiEmptyText}>
-          Connect API-Football to retrieve upcoming matches
-          and select the fixtures you want.
+          Your available matches from all leagues will appear
+          here. Select the fixtures you want to use.
         </Text>
       </View>
 
-      <TouchableOpacity
-        style={[styles.prepareFieldsButton, { opacity: 0.5 }]}
-        disabled={true}
-      >
-        <Text style={styles.prepareFieldsButtonText}>
-          FETCH FIXTURES
+      <View style={styles.aiConnectionCard}>
+        <Text style={styles.aiEmptyText}>
+          No fixtures have been loaded yet. Connect
+          API-Football to browse upcoming matches.
         </Text>
-      </TouchableOpacity>
+      </View>
+            
     </View>
-
     <View style={styles.aiSectionCard}>
       <Text style={styles.aiSectionHeading}>
         03. ENTER YOUR PREDICTIONS
