@@ -2126,10 +2126,123 @@ const editPlan = async (plan) => {
   )}
 </View>
 
-          <View style={styles.aiSectionCard}>
-      <Text style={styles.aiSectionHeading}>
-        03. ENTER YOUR PREDICTIONS
+       
+<View style={styles.aiSectionCard}>
+  <Text style={styles.aiSectionHeading}>
+    03. ENTER YOUR PREDICTIONS
+  </Text>
+
+  <Text style={styles.aiBodyText}>
+    Your selected fixtures will appear here. Enter a market
+    and prediction for each match.
+  </Text>
+
+  {selectedFixtureIds.length === 0 ? (
+    <View style={styles.aiEmptyBox}>
+      <Text style={styles.aiEmptyTitle}>
+        NO SELECTED MATCHES
       </Text>
+      <Text style={styles.aiEmptyText}>
+        Select fixtures above to add your predictions.
+      </Text>
+    </View>
+  ) : (
+    selectedFixtureIds.map((fixtureId) => {
+      const fixture = availableFixtures.find(
+        (item) => item.fixtureId === fixtureId
+      );
+
+      if (!fixture) return null;
+
+      return (
+        <View
+          key={fixtureId}
+          style={{
+            backgroundColor: theme.input,
+            padding: 13,
+            borderRadius: 9,
+            marginTop: 12,
+          }}
+        >
+          <View style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
+            {fixture.homeTeamCrest ? (
+              <Image
+                source={{ uri: fixture.homeTeamCrest }}
+                style={{ width: 28, height: 28, marginRight: 7 }}
+                resizeMode="contain"
+              />
+            ) : null}
+
+            <Text style={{
+              color: theme.text,
+              fontWeight: "900",
+              fontSize: 12,
+            }}>
+              {fixture.homeTeam} vs {fixture.awayTeam}
+            </Text>
+
+            {fixture.awayTeamCrest ? (
+              <Image
+                source={{ uri: fixture.awayTeamCrest }}
+                style={{ width: 28, height: 28, marginLeft: 7 }}
+                resizeMode="contain"
+              />
+            ) : null}
+          </View>
+
+          <Text style={[styles.fieldLabel, { marginTop: 14 }]}>
+            MARKET
+          </Text>
+
+          <TextInput
+            style={styles.aiFieldInput}
+            value={
+              selectedFixturePredictions[fixtureId]?.market || ""
+            }
+            onChangeText={(value) =>
+              setSelectedFixturePredictions((previous) => ({
+                ...previous,
+                [fixtureId]: {
+                  ...previous[fixtureId],
+                  market: value,
+                },
+              }))
+            }
+            placeholder="e.g. 1X2, Over/Under"
+            placeholderTextColor={theme.muted}
+          />
+
+          <Text style={[styles.fieldLabel, { marginTop: 12 }]}>
+            PREDICTION
+          </Text>
+
+          <TextInput
+            style={styles.aiFieldInput}
+            value={
+              selectedFixturePredictions[fixtureId]?.prediction || ""
+            }
+            onChangeText={(value) =>
+              setSelectedFixturePredictions((previous) => ({
+                ...previous,
+                [fixtureId]: {
+                  ...previous[fixtureId],
+                  prediction: value,
+                },
+              }))
+            }
+            placeholder="Enter your prediction"
+            placeholderTextColor={theme.muted}
+          />
+        </View>
+      );
+    })
+  )}
+</View>
+   
 
       <Text style={styles.aiBodyText}>
   Each selected match will have two fields:
