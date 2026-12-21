@@ -117,7 +117,11 @@ export default function App() {
   const [aiMessage, setAiMessage] = useState("");
   const [aiMessageType, setAiMessageType] = useState("");
   const [aiPrepared, setAiPrepared] = useState(false);
-  
+  // FIXTURE MANAGER FILTER STATE
+const [fixtureDateFilter, setFixtureDateFilter] = useState("Today");
+const [fixtureLeagueFilter, setFixtureLeagueFilter] = useState("All Leagues");
+const [fixtureTeamSearch, setFixtureTeamSearch] = useState("");
+const [selectedFixtureIds, setSelectedFixtureIds] = useState([]);
   // DATABASE PLAN MANAGEMENT STATE
   const [plans, setPlans] = useState([]);
     // PUBLIC PLANS
