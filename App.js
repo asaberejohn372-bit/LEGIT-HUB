@@ -492,6 +492,7 @@ const handleAdminLogin = async () => {
 
 const requestAiGeneration = async () => {
   try {
+   Alert.alert("AI TEST", "Generate button reached the function."); 
     if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
       setAiMessage("Prepare at least one selection first.");
       setAiMessageType("error");
