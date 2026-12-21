@@ -122,6 +122,10 @@ const [fixtureDateFilter, setFixtureDateFilter] = useState("Today");
 const [fixtureLeagueFilter, setFixtureLeagueFilter] = useState("All Leagues");
 const [fixtureTeamSearch, setFixtureTeamSearch] = useState("");
 const [selectedFixtureIds, setSelectedFixtureIds] = useState([]);
+  const [availableFixtures, setAvailableFixtures] = useState([]);
+const [fixturesLoading, setFixturesLoading] = useState(false);
+const [fixturesMessage, setFixturesMessage] = useState("");
+const [selectedFixturePredictions, setSelectedFixturePredictions] = useState({});
   // DATABASE PLAN MANAGEMENT STATE
   const [plans, setPlans] = useState([]);
     // PUBLIC PLANS
