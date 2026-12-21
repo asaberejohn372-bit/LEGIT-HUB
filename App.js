@@ -2250,17 +2250,6 @@ const editPlan = async (plan) => {
   No manual odds entry is required.
 </Text>
 
-      <View style={styles.aiEmptyBox}>
-        <Text style={styles.aiEmptyTitle}>
-          NO SELECTED MATCHES
-        </Text>
-        <Text style={styles.aiEmptyText}>
-          Your selected fixtures and prediction fields
-          will appear here.
-        </Text>
-      </View>
-    </View>
-
     <View style={styles.aiSectionCard}>
       <Text style={styles.aiSectionHeading}>
         04. REVIEW YOUR PLAN
