@@ -1793,20 +1793,11 @@ const editPlan = async (plan) => {
   style={styles.aiFieldInput}
   value={fixtureLeagueFilter === "All Leagues" ? "" : fixtureLeagueFilter}
   onChangeText={(value) =>
-    setFixtureLeagueFilter(value || "All Leagues")
+    setFixtureLeagueFilter(value.trim() || "All Leagues")
   }
-  placeholder="All Leagues (or search a league)"
+  placeholder="All Leagues — search league name"
   placeholderTextColor={theme.muted}
-/>
-
-<Text style={styles.fieldLabel}>SEARCH TEAM</Text>
-
-<TextInput
-  style={styles.aiFieldInput}
-  value={fixtureTeamSearch}
-  onChangeText={setFixtureTeamSearch}
-  placeholder="Search for a football team"
-  placeholderTextColor={theme.muted}
+  autoCapitalize="words"
 />
 
       <View style={styles.aiEmptyBox}>
