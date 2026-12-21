@@ -127,6 +127,12 @@ const [selectedFixtureIds, setSelectedFixtureIds] = useState([]);
 const [fixturesLoading, setFixturesLoading] = useState(false);
 const [fixturesMessage, setFixturesMessage] = useState("");
 const [selectedFixturePredictions, setSelectedFixturePredictions] = useState({});
+  // MANUAL TEAM SEARCH
+const [teamSearchQuery, setTeamSearchQuery] = useState("");
+const [teamSearchResults, setTeamSearchResults] = useState([]);
+const [teamSearchLoading, setTeamSearchLoading] = useState(false);
+const [manualHomeTeam, setManualHomeTeam] = useState(null);
+const [manualAwayTeam, setManualAwayTeam] = useState(null);
   // DATABASE PLAN MANAGEMENT STATE
   const [plans, setPlans] = useState([]);
     // PUBLIC PLANS
