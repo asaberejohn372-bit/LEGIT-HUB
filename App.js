@@ -14,6 +14,7 @@ import {
   ScrollView,
   Linking,
   Alert,
+  Image,
 } from "react-native";
 
 export default function App() {
