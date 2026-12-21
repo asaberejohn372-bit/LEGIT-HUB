@@ -1896,131 +1896,234 @@ const editPlan = async (plan) => {
         placeholderTextColor={theme.muted}
       />
 
-      <Text style={styles.aiHelp}>
-        Choose between 1 and 45 match selections.
-      </Text>
-    </View>
+<View style={styles.aiSectionCard}>
+  <Text style={styles.aiSectionHeading}>
+    02. SELECT FOOTBALL FIXTURES
+  </Text>
 
-    <View style={styles.aiSectionCard}>
-      <Text style={styles.aiSectionHeading}>
-        02. SELECT FOOTBALL FIXTURES
-      </Text>
+  <Text style={styles.aiBodyText}>
+    Load fixtures or search for teams manually. Team badges will appear when available.
+  </Text>
 
-    <Text style={styles.aiBodyText}>
-  Browse fixtures from all available leagues. Filter by
-  date, league or team to find your matches.
-</Text>
+  <Text style={styles.fieldLabel}>MATCH DATE</Text>
 
-<Text style={styles.fieldLabel}>MATCH DATE</Text>
-
-<View style={styles.planTypeRow}>
-  {["Today", "Tomorrow", "Choose Date"].map((date) => (
-    <TouchableOpacity
-      key={date}
-      style={[
-        styles.planTypeButton,
-        fixtureDateFilter === date && styles.planTypeSelected,
-      ]}
-      onPress={() => {
-        setFixtureDateFilter(date);
-        if (date === "Choose Date") {
-          setAiMessage("Calendar selection will be connected next.");
-          setAiMessageType("info");
-        }
-      }}
-    >
-      <Text
-        style={[
-          styles.planTypeText,
-          fixtureDateFilter === date && styles.planTypeSelectedText,
-        ]}
-      >
-        {date.toUpperCase()}
-      </Text>
-    </TouchableOpacity>
-  ))}
-</View>
-
-<Text style={styles.fieldLabel}>LEAGUE</Text>
-
-<TextInput
-  style={styles.aiFieldInput}
-  value={fixtureLeagueFilter === "All Leagues" ? "" : fixtureLeagueFilter}
-  onChangeText={(value) =>
-    setFixtureLeagueFilter(value.trim() || "All Leagues")
-  }
-  placeholder="All Leagues — search league name"
-  placeholderTextColor={theme.muted}
-  autoCapitalize="words"
-/>
-
-   {availableFixtures.length === 0 ? (
-  <View style={styles.aiEmptyBox}>
-    <Text style={styles.aiEmptyIcon}>⚽</Text>
-    <Text style={styles.aiEmptyTitle}>
-      FIXTURES WILL APPEAR HERE
-    </Text>
-    <Text style={styles.aiEmptyText}>
-      Load football fixtures to browse available matches.
-    </Text>
-  </View>
-) : (
-  <View style={styles.aiEmptyBox}>
-    {availableFixtures.map((fixture) => (
+  <View style={styles.planTypeRow}>
+    {["Today", "Tomorrow", "Choose Date"].map((date) => (
       <TouchableOpacity
-        key={fixture.fixtureId}
+        key={date}
+        style={[
+          styles.planTypeButton,
+          fixtureDateFilter === date && styles.planTypeSelected,
+        ]}
         onPress={() => {
-          setSelectedFixtureIds((previous) =>
-            previous.includes(fixture.fixtureId)
-              ? previous.filter((id) => id !== fixture.fixtureId)
-              : [...previous, fixture.fixtureId]
-          );
-        }}
-        style={{
-          padding: 12,
-          borderBottomWidth: 1,
-          borderBottomColor: theme.border,
-          backgroundColor: selectedFixtureIds.includes(fixture.fixtureId)
-            ? "#173B2B"
-            : "transparent",
+          setFixtureDateFilter(date);
+          if (date === "Choose Date") {
+            setAiMessage("Calendar selection will be connected next.");
+            setAiMessageType("info");
+          }
         }}
       >
-        <Text style={styles.aiEmptyText}>
-          {fixture.homeTeam} vs {fixture.awayTeam}
-        </Text>
-        <Text style={styles.aiEmptyText}>
-          {fixture.league} · {fixture.country}
-        </Text>
-        <Text style={styles.aiEmptyText}>
-          {selectedFixtureIds.includes(fixture.fixtureId)
-            ? "✓ SELECTED"
-            : "TAP TO SELECT"}
+        <Text
+          style={[
+            styles.planTypeText,
+            fixtureDateFilter === date && styles.planTypeSelectedText,
+          ]}
+        >
+          {date.toUpperCase()}
         </Text>
       </TouchableOpacity>
     ))}
   </View>
-)}
 
-     <View style={styles.aiConnectionCard}>
-  <Text style={styles.aiEmptyText}>
-    {fixturesMessage || "Choose a date and load available football fixtures."}
-  </Text>
+  <View style={styles.aiConnectionCard}>
+    <Text style={styles.fieldLabel}>LOAD MATCH FIXTURES</Text>
+    <TouchableOpacity
+      style={styles.aiGenerateButton}
+      onPress={loadFootballFixtures}
+      disabled={fixturesLoading}
+    >
+      <Text style={styles.aiGenerateButtonText}>
+        {fixturesLoading ? "LOADING FIXTURES..." : "LOAD FOOTBALL FIXTURES"}
+      </Text>
+    </TouchableOpacity>
+    <Text style={styles.aiEmptyText}>
+      {fixturesMessage || "Load available fixtures for your selected date."}
+    </Text>
+  </View>
+
+  <Text style={styles.fieldLabel}>MANUAL TEAM SEARCH</Text>
+
+  <TextInput
+    style={styles.aiFieldInput}
+    value={teamSearchQuery}
+    onChangeText={setTeamSearchQuery}
+    placeholder="Search team name e.g. Barcelona"
+    placeholderTextColor={theme.muted}
+    autoCapitalize="words"
+  />
 
   <TouchableOpacity
-    style={styles.generateButton}
-    onPress={loadFootballFixtures}
-    disabled={fixturesLoading}
+    style={styles.aiGenerateButton}
+    onPress={searchFootballTeams}
+    disabled={teamSearchLoading}
   >
-    <Text style={styles.generateButtonText}>
-      {fixturesLoading ? "LOADING FIXTURES..." : "LOAD FOOTBALL FIXTURES"}
+    <Text style={styles.aiGenerateButtonText}>
+      {teamSearchLoading ? "SEARCHING TEAMS..." : "SEARCH TEAMS"}
     </Text>
   </TouchableOpacity>
-</View>
-            
+
+  {teamSearchResults.length > 0 && (
+    <View style={{ marginTop: 12 }}>
+      {teamSearchResults.map((team) => (
+        <View
+          key={team.teamId}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            padding: 10,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.border,
+          }}
+        >
+          {team.crest ? (
+            <Image
+              source={{ uri: team.crest }}
+              style={{ width: 35, height: 35, marginRight: 10 }}
+              resizeMode="contain"
+            />
+          ) : (
+            <View style={{
+              width: 35,
+              height: 35,
+              marginRight: 10,
+              justifyContent: "center",
+              alignItems: "center",
+            }}>
+              <Text>⚽</Text>
+            </View>
+          )}
+
+          <Text style={[styles.aiEmptyText, { flex: 1, color: theme.text }]}>
+            {team.name}
+          </Text>
+
+          <TouchableOpacity
+            style={{
+              backgroundColor: "#087CFF",
+              padding: 9,
+              borderRadius: 6,
+            }}
+            onPress={() => {
+              if (!manualHomeTeam) {
+                setManualHomeTeam(team);
+              } else if (!manualAwayTeam) {
+                setManualAwayTeam(team);
+              } else {
+                setManualHomeTeam(team);
+                setManualAwayTeam(null);
+              }
+            }}
+          >
+            <Text style={{ color: "#FFFFFF", fontSize: 9, fontWeight: "900" }}>
+              SELECT
+            </Text>
+          </TouchableOpacity>
+        </View>
+      ))}
     </View>
-    <View style={styles.aiSectionCard}>
-      <Text style={styles.aiSectionHeading}>
-        03. ENTER YOUR PREDICTIONS
+  )}
+
+  <View style={{ marginTop: 18, padding: 12, backgroundColor: theme.input, borderRadius: 9 }}>
+    <Text style={styles.fieldLabel}>MANUAL FIXTURE</Text>
+
+    <Text style={styles.aiEmptyText}>
+      HOME: {manualHomeTeam ? manualHomeTeam.name : "Not selected"}
+    </Text>
+
+    <Text style={styles.aiEmptyText}>
+      AWAY: {manualAwayTeam ? manualAwayTeam.name : "Not selected"}
+    </Text>
+
+    <TouchableOpacity
+      style={styles.aiGenerateButton}
+      onPress={addManualFixture}
+    >
+      <Text style={styles.aiGenerateButtonText}>ADD MANUAL FIXTURE</Text>
+    </TouchableOpacity>
+  </View>
+
+  <Text style={[styles.fieldLabel, { marginTop: 20 }]}>
+    AVAILABLE FIXTURES
+  </Text>
+
+  {availableFixtures.length === 0 ? (
+    <View style={styles.aiEmptyBox}>
+      <Text style={styles.aiEmptyIcon}>⚽</Text>
+      <Text style={styles.aiEmptyTitle}>NO FIXTURES LOADED</Text>
+      <Text style={styles.aiEmptyText}>
+        Load fixtures or add a manual fixture above.
+      </Text>
+    </View>
+  ) : (
+    <View style={styles.aiEmptyBox}>
+      {availableFixtures.map((fixture) => (
+        <TouchableOpacity
+          key={fixture.fixtureId}
+          onPress={() => {
+            setSelectedFixtureIds((previous) =>
+              previous.includes(fixture.fixtureId)
+                ? previous.filter((id) => id !== fixture.fixtureId)
+                : [...previous, fixture.fixtureId]
+            );
+          }}
+          style={{
+            width: "100%",
+            padding: 12,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.border,
+            backgroundColor: selectedFixtureIds.includes(fixture.fixtureId)
+              ? "#173B2B"
+              : "transparent",
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
+            {fixture.homeTeamCrest ? (
+              <Image
+                source={{ uri: fixture.homeTeamCrest }}
+                style={{ width: 28, height: 28, marginRight: 7 }}
+                resizeMode="contain"
+              />
+            ) : null}
+
+            <Text style={{ color: theme.text, fontSize: 12, fontWeight: "900" }}>
+              {fixture.homeTeam} vs {fixture.awayTeam}
+            </Text>
+
+            {fixture.awayTeamCrest ? (
+              <Image
+                source={{ uri: fixture.awayTeamCrest }}
+                style={{ width: 28, height: 28, marginLeft: 7 }}
+                resizeMode="contain"
+              />
+            ) : null}
+          </View>
+
+          <Text style={styles.aiEmptyText}>
+            {fixture.league} · {fixture.country}
+          </Text>
+
+          <Text style={styles.aiEmptyText}>
+            {selectedFixtureIds.includes(fixture.fixtureId)
+              ? "✓ SELECTED"
+              : "TAP TO SELECT"}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  )}
+</View>
+
+      03. ENTER YOUR PREDICTIONS
       </Text>
 
       <Text style={styles.aiBodyText}>
