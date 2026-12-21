@@ -491,10 +491,13 @@ const handleAdminLogin = async () => {
   };
 
 const requestAiGeneration = async () => {
-  const validSelections = aiSelections.filter(
-    (item) => item.match && item.match.includes(" vs ")
-  );
+  if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
+  setAiMessage("Prepare at least one selection first.");
+  setAiMessageType("error");
+  return;
+}
 
+const validSelections = aiSelections.filter(
   if (validSelections.length !== aiSelections.length) {
     setAiMessage(
       "Enter every match in Home Team vs Away Team format before generating."
