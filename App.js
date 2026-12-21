@@ -512,11 +512,14 @@ const handleAdminLogin = async () => {
     setFixturesLoading(true);
     setFixturesMessage("");
 
-    const date = new Date();
+    const date =
+  fixtureDateFilter === "Choose Date" && selectedFixtureDate
+    ? new Date(selectedFixtureDate + "T12:00:00")
+    : new Date();
 
-    if (fixtureDateFilter === "Tomorrow") {
-      date.setDate(date.getDate() + 1);
-    }
+if (fixtureDateFilter === "Tomorrow") {
+  date.setDate(date.getDate() + 1);
+}
 
     const formattedDate = [
       date.getFullYear(),
@@ -1922,12 +1925,15 @@ const editPlan = async (plan) => {
           fixtureDateFilter === date && styles.planTypeSelected,
         ]}
         onPress={() => {
-          setFixtureDateFilter(date);
-          if (date === "Choose Date") {
-            setAiMessage("Calendar selection will be connected next.");
-            setAiMessageType("info");
-          }
-        }}
+  setFixtureDateFilter(date);
+
+  if (date === "Choose Date") {
+    setCalendarVisible(true);
+  } else {
+    setCalendarVisible(false);
+    setSelectedFixtureDate("");
+  }
+}}
       >
         <Text
           style={[
@@ -1940,7 +1946,97 @@ const editPlan = async (plan) => {
       </TouchableOpacity>
     ))}
   </View>
+      
+{calendarVisible && (
+  <View style={{
+    backgroundColor: theme.input,
+    padding: 14,
+    borderRadius: 10,
+    marginTop: 12,
+  }}>
+    <View style={{
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: 15,
+    }}>
+      <TouchableOpacity
+        onPress={() => setCalendarMonth(
+          new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1)
+        )}
+      >
+        <Text style={{ color: "#087CFF", fontSize: 24 }}>‹</Text>
+      </TouchableOpacity>
 
+      <Text style={{ color: theme.text, fontWeight: "900" }}>
+        {calendarMonth.toLocaleString("en", {
+          month: "long",
+          year: "numeric",
+        })}
+      </Text>
+
+      <TouchableOpacity
+        onPress={() => setCalendarMonth(
+          new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1)
+        )}
+      >
+        <Text style={{ color: "#087CFF", fontSize: 24 }}>›</Text>
+      </TouchableOpacity>
+    </View>
+
+    <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+      {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((day) => (
+        <View key={day} style={{ width: "14.28%", alignItems: "center", paddingVertical: 8 }}>
+          <Text style={{ color: theme.muted, fontSize: 10, fontWeight: "900" }}>
+            {day}
+          </Text>
+        </View>
+      ))}
+
+      {Array.from({
+        length: new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1).getDay(),
+      }).map((_, index) => (
+        <View key={`empty-${index}`} style={{ width: "14.28%", height: 40 }} />
+      ))}
+
+      {Array.from({
+        length: new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate(),
+      }).map((_, index) => {
+        const day = index + 1;
+        const dateString = [
+          calendarMonth.getFullYear(),
+          String(calendarMonth.getMonth() + 1).padStart(2, "0"),
+          String(day).padStart(2, "0"),
+        ].join("-");
+
+        return (
+          <TouchableOpacity
+            key={day}
+            onPress={() => {
+              setSelectedFixtureDate(dateString);
+              setCalendarVisible(false);
+            }}
+            style={{
+              width: "14.28%",
+              height: 40,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: selectedFixtureDate === dateString ? "#087CFF" : "transparent",
+              borderRadius: 7,
+            }}
+          >
+            <Text style={{
+              color: selectedFixtureDate === dateString ? "#FFFFFF" : theme.text,
+              fontWeight: "800",
+            }}>
+              {day}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  </View>
+)}
   <View style={styles.aiConnectionCard}>
     <Text style={styles.fieldLabel}>LOAD MATCH FIXTURES</Text>
     <TouchableOpacity
