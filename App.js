@@ -1767,7 +1767,13 @@ const editPlan = async (plan) => {
         styles.planTypeButton,
         fixtureDateFilter === date && styles.planTypeSelected,
       ]}
-      onPress={() => setFixtureDateFilter(date)}
+      onPress={() => {
+        setFixtureDateFilter(date);
+        if (date === "Choose Date") {
+          setAiMessage("Calendar selection will be connected next.");
+          setAiMessageType("info");
+        }
+      }}
     >
       <Text
         style={[
