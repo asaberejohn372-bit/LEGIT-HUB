@@ -1828,9 +1828,10 @@ const editPlan = async (plan) => {
       </Text>
 
       <Text style={styles.aiBodyText}>
-        After selecting fixtures, enter your preferred
-        market and prediction for each match.
-      </Text>
+  Each selected match will have two fields:
+  choose your market and enter your prediction.
+  No manual odds entry is required.
+</Text>
 
       <View style={styles.aiEmptyBox}>
         <Text style={styles.aiEmptyTitle}>
