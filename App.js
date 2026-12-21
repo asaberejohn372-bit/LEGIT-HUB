@@ -4138,7 +4138,6 @@ const createStyles = (theme) =>
   borderRadius: 8,
   alignItems: "center",
   marginTop: 17,
-},
     },
     aiGenerateButtonText: {
       color: "#FFFFFF",
