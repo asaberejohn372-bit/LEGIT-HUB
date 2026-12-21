@@ -1895,10 +1895,13 @@ const editPlan = async (plan) => {
         placeholder="Enter number of matches"
         placeholderTextColor={theme.muted}
       />
+      />
 
-<View style={styles.aiSectionCard}>
-  <Text style={styles.aiSectionHeading}>
-    02. SELECT FOOTBALL FIXTURES
+    </View>
+
+    <View style={styles.aiSectionCard}>
+      <Text style={styles.aiSectionHeading}>
+        02. SELECT FOOTBALL FIXTURES
   </Text>
 
   <Text style={styles.aiBodyText}>
