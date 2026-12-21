@@ -2039,13 +2039,13 @@ const editPlan = async (plan) => {
   <View style={{ marginTop: 18, padding: 12, backgroundColor: theme.input, borderRadius: 9 }}>
     <Text style={styles.fieldLabel}>MANUAL FIXTURE</Text>
 
-    <Text style={styles.aiEmptyText}>
-      HOME: {manualHomeTeam ? manualHomeTeam.name : "Not selected"}
-    </Text>
+   <Text style={styles.aiEmptyText}>
+  HOME: {manualHomeTeam ? manualHomeTeam.name : "Not selected"}
+</Text>
 
-    <Text style={styles.aiEmptyText}>
-      AWAY: {manualAwayTeam ? manualAwayTeam.name : "Not selected"}
-    </Text>
+<Text style={styles.aiEmptyText}>
+  AWAY: {manualAwayTeam ? manualAwayTeam.name : "Not selected"}
+</Text>
 
     <TouchableOpacity
       style={styles.aiGenerateButton}
