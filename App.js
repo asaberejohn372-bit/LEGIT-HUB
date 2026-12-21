@@ -1901,7 +1901,7 @@ const editPlan = async (plan) => {
       </Text>
     </View>
 
-    <View style={styles.aiSectionCard}>
+    View style={styles.aiSectionCard}>
       <Text style={styles.aiSectionHeading}>
         02. SELECT FOOTBALL FIXTURES
       </Text>
