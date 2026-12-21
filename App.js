@@ -1752,10 +1752,56 @@ const editPlan = async (plan) => {
         02. SELECT FOOTBALL FIXTURES
       </Text>
 
-      <Text style={styles.aiBodyText}>
-        Your available fixtures will appear here after
-        API-Football is connected.
+    <Text style={styles.aiBodyText}>
+  Browse fixtures from all available leagues. Filter by
+  date, league or team to find your matches.
+</Text>
+
+<Text style={styles.fieldLabel}>MATCH DATE</Text>
+
+<View style={styles.planTypeRow}>
+  {["Today", "Tomorrow", "Choose Date"].map((date) => (
+    <TouchableOpacity
+      key={date}
+      style={[
+        styles.planTypeButton,
+        fixtureDateFilter === date && styles.planTypeSelected,
+      ]}
+      onPress={() => setFixtureDateFilter(date)}
+    >
+      <Text
+        style={[
+          styles.planTypeText,
+          fixtureDateFilter === date && styles.planTypeSelectedText,
+        ]}
+      >
+        {date.toUpperCase()}
       </Text>
+    </TouchableOpacity>
+  ))}
+</View>
+
+<Text style={styles.fieldLabel}>LEAGUE</Text>
+
+<TextInput
+  style={styles.aiFieldInput}
+  value={fixtureLeagueFilter === "All Leagues" ? "" : fixtureLeagueFilter}
+  onChangeText={(value) =>
+    setFixtureLeagueFilter(value || "All Leagues")
+  }
+  placeholder="All Leagues (or search a league)"
+  placeholderTextColor={theme.muted}
+/>
+
+<Text style={styles.fieldLabel}>SEARCH TEAM</Text>
+
+<TextInput
+  style={styles.aiFieldInput}
+  value={fixtureTeamSearch}
+  onChangeText={setFixtureTeamSearch}
+  placeholder="Search for a football team"
+  placeholderTextColor={theme.muted}
+/>
 
       <View style={styles.aiEmptyBox}>
         <Text style={styles.aiEmptyIcon}>⚽</Text>
