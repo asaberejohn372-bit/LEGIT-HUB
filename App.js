@@ -2039,13 +2039,33 @@ const editPlan = async (plan) => {
   <View style={{ marginTop: 18, padding: 12, backgroundColor: theme.input, borderRadius: 9 }}>
     <Text style={styles.fieldLabel}>MANUAL FIXTURE</Text>
 
-   <Text style={styles.aiEmptyText}>
-  HOME: {manualHomeTeam ? manualHomeTeam.name : "Not selected"}
-</Text>
+ <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+  <Text style={styles.aiEmptyText}>
+    HOME: {manualHomeTeam ? manualHomeTeam.name : "Not selected"}
+  </Text>
 
-<Text style={styles.aiEmptyText}>
-  AWAY: {manualAwayTeam ? manualAwayTeam.name : "Not selected"}
-</Text>
+  {manualHomeTeam && (
+    <TouchableOpacity onPress={() => setManualHomeTeam(null)}>
+      <Text style={{ color: "#FF4444", fontWeight: "900" }}>
+        ✕ REMOVE
+      </Text>
+    </TouchableOpacity>
+  )}
+</View>
+
+<View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+  <Text style={styles.aiEmptyText}>
+    AWAY: {manualAwayTeam ? manualAwayTeam.name : "Not selected"}
+  </Text>
+
+  {manualAwayTeam && (
+    <TouchableOpacity onPress={() => setManualAwayTeam(null)}>
+      <Text style={{ color: "#FF4444", fontWeight: "900" }}>
+        ✕ REMOVE
+      </Text>
+    </TouchableOpacity>
+  )}
+</View>
 
     <TouchableOpacity
       style={styles.aiGenerateButton}
