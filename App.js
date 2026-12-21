@@ -2334,8 +2334,28 @@ const editPlan = async (plan) => {
             placeholder="e.g. 1X2, Over/Under"
             placeholderTextColor={theme.muted}
           />
+    <Text style={[styles.fieldLabel, { marginTop: 12 }]}>
+  ODDS
+</Text>
 
-          <Text style={[styles.fieldLabel, { marginTop: 12 }]}>
+<TextInput
+  style={styles.aiFieldInput}
+  value={selectedFixturePredictions[fixtureId]?.odds || ""}
+  onChangeText={(value) =>
+    setSelectedFixturePredictions((previous) => ({
+      ...previous,
+      [fixtureId]: {
+        ...previous[fixtureId],
+        odds: value,
+      },
+    }))
+  }
+  placeholder="Enter odds e.g. 1.85"
+  placeholderTextColor={theme.muted}
+  keyboardType="decimal-pad"
+/>
+
+        <Text style={[styles.fieldLabel, { marginTop: 12 }]}>
             PREDICTION
           </Text>
 
