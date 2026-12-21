@@ -490,20 +490,79 @@ const handleAdminLogin = async () => {
     setAiMessageType("success");
   };
 
-  const requestAiGeneration = () => {
-    setAiMessage(
-      "AI is not connected yet. Your settings and selection fields are ready. Real match suggestions will appear after the AI service is integrated."
-    );
-    setAiMessageType("info");
-  };
+const requestAiGeneration = async () => {
+  const validSelections = aiSelections.filter(
+    (item) => item.match && item.match.includes(" vs ")
+  );
 
-  const resetAiGenerator = () => {
-    setAiSelections([]);
-    setAiPrepared(false);
-    setAiSelectionCount("10");
-    setAiMessage("Generator fields have been cleared.");
+  if (validSelections.length !== aiSelections.length) {
+    setAiMessage(
+      "Enter every match in Home Team vs Away Team format before generating."
+    );
+    setAiMessageType("error");
+    return;
+  }
+
+  if (validSelections.length < 1) {
+    setAiMessage("Prepare at least one match first.");
+    setAiMessageType("error");
+    return;
+  }
+
+  setAiMessage("Gemini is analysing your matches. Please wait...");
+  setAiMessageType("info");
+
+  try {
+    const fixtures = validSelections.map((item) => {
+      const teams = item.match.split(" vs ");
+
+      return {
+        homeTeam: teams[0].trim(),
+        awayTeam: teams.slice(1).join(" vs ").trim(),
+      };
+    });
+
+    const { data, error } = await supabase.functions.invoke(
+      "generate-football-predictions",
+      {
+        body: {
+          fixtures,
+          selectionCount: fixtures.length,
+        },
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data?.success || !Array.isArray(data.selections)) {
+      throw new Error(
+        data?.error || "Gemini did not return valid predictions."
+      );
+    }
+
+    const updatedSelections = data.selections.map(
+      (item, index) => ({
+        ...validSelections[index],
+        ...item,
+        id: validSelections[index].id,
+      })
+    );
+
+    setAiSelections(updatedSelections);
+    setReviewSelections([]);
+
+    setAiMessage(
+      "AI draft generated successfully! Review every prediction before publishing."
+    );
     setAiMessageType("success");
-  };
+  } catch (error) {
+    setAiMessage(
+      error.message || "AI generation failed. Please try again."
+    );
+    setAiMessageType("error");
+  }
+};
+
 
   const filters = ["All", "Free", "Paid"];
   
