@@ -1815,12 +1815,21 @@ const editPlan = async (plan) => {
         </Text>
       </View>
 
-      <View style={styles.aiConnectionCard}>
-        <Text style={styles.aiEmptyText}>
-          No fixtures have been loaded yet. Connect
-          API-Football to browse upcoming matches.
-        </Text>
-      </View>
+     <View style={styles.aiConnectionCard}>
+  <Text style={styles.aiEmptyText}>
+    {fixturesMessage || "Choose a date and load available football fixtures."}
+  </Text>
+
+  <TouchableOpacity
+    style={styles.generateButton}
+    onPress={loadFootballFixtures}
+    disabled={fixturesLoading}
+  >
+    <Text style={styles.generateButtonText}>
+      {fixturesLoading ? "LOADING FIXTURES..." : "LOAD FOOTBALL FIXTURES"}
+    </Text>
+  </TouchableOpacity>
+</View>
             
     </View>
     <View style={styles.aiSectionCard}>
