@@ -2398,7 +2398,7 @@ const editPlan = async (plan) => {
   </Text>
 </TouchableOpacity>
   </ScrollView>
-
+ )}
       {/* MANAGE PLANS */}
       {screen === "managePlans" && (
         <ScrollView
