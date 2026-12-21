@@ -1786,7 +1786,7 @@ const editPlan = async (plan) => {
 
             <TouchableOpacity
               style={styles.aiGenerateButton}
-              onPress={requestAiGeneration}
+              onPress={() => Alert.alert("TEST", "Button pressed")}
             >
               <Text style={styles.aiGenerateButtonText}>
                 ✦ GENERATE AI PREDICTIONS
