@@ -436,125 +436,59 @@ const handleAdminLogin = async () => {
   }
 };
 
-  // STAGE 9: PREPARE FLEXIBLE SELECTION FIELDS
-  const prepareAiSelections = () => {
-    const count = Number(aiSelectionCount);
+  // TRANSFER SELECTED FIXTURES TO REVIEW & PUBLISH
+const prepareAiSelections = () => {
+  if (selectedFixtureIds.length < 1 || selectedFixtureIds.length > 45) {
+    setAiMessage("Select between 1 and 45 matches first.");
+    setAiMessageType("error");
+    return;
+  }
 
-    if (!Number.isInteger(count) || count < 1 || count > 45) {
-      setAiMessage("Enter a selection number between 1 and 45.");
-      setAiMessageType("error");
-      return;
-    }
+  const newSelections = selectedFixtureIds.map((fixtureId) => {
+    const fixture = availableFixtures.find(
+      (item) => item.fixtureId === fixtureId
+    );
 
-    const newSelections = Array.from({ length: count }, (_, index) => ({
-      id: `${Date.now()}-${index}`,
-      match: "",
-      market: "",
-      prediction: "",
-      odds: "",
+    const details = selectedFixturePredictions[fixtureId] || {};
+
+    return {
+      id: "",
+      match: fixture
+        ? `${fixture.homeTeam} vs ${fixture.awayTeam}`
+        : "",
+      home_team_crest: fixture?.homeTeamCrest || "",
+      away_team_crest: fixture?.awayTeamCrest || "",
+      market: details.market || "",
+      prediction: details.prediction || "",
+      odds: details.odds || "",
       confidence: "",
       analysis: "",
-    }));
+    };
+  });
 
-    setAiSelections(newSelections);
-    setAiPrepared(true);
+  if (newSelections.some(
+    (item) =>
+      !item.match ||
+      !item.market.trim() ||
+      !item.prediction.trim() ||
+      !Number.isFinite(Number(item.odds)) ||
+      Number(item.odds) <= 1
+  )) {
     setAiMessage(
-      `${count} editable selection fields are ready. No predictions have been generated yet.`
+      "Complete the market, prediction and valid odds above 1 for every match."
     );
-    setAiMessageType("success");
-  };
-
-  const updateAiSelection = (id, field, value) => {
-    setAiSelections((previous) =>
-      previous.map((selection) =>
-        selection.id === id
-          ? { ...selection, [field]: value }
-          : selection
-      )
-    );
-  };
-
-  const removeAiSelection = (id) => {
-    setAiSelections((previous) =>
-      previous.filter((selection) => selection.id !== id)
-    );
-    setAiMessage("Selection removed.");
-    setAiMessageType("success");
-  };
-
-  const addAiSelection = () => {
-    if (aiSelections.length >= 45) {
-      setAiMessage("You can prepare up to 45 selections at a time.");
-      setAiMessageType("error");
-      return;
-    }
-
-    setAiSelections((previous) => [
-      ...previous,
-      {
-        id: `${Date.now()}-${Math.random()}`,
-        match: "",
-        market: "",
-        prediction: "",
-        odds: "",
-        confidence: "",
-        analysis: "",
-      },
-    ]);
-
-    setAiSelectionCount(String(aiSelections.length + 1));
-    setAiPrepared(true);
-    setAiMessage("A new editable selection has been added.");
-    setAiMessageType("success");
-  };
-  const loadFootballFixtures = async () => {
-  try {
-    setFixturesLoading(true);
-    setFixturesMessage("");
-
-    const date =
-  fixtureDateFilter === "Choose Date" && selectedFixtureDate
-    ? new Date(selectedFixtureDate + "T12:00:00")
-    : new Date();
-
-if (fixtureDateFilter === "Tomorrow") {
-  date.setDate(date.getDate() + 1);
-}
-
-    const formattedDate = [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, "0"),
-      String(date.getDate()).padStart(2, "0"),
-    ].join("-");
-
-    const { data, error } = await supabase.functions.invoke(
-      "football-fixtures",
-      {
-        body: { date: formattedDate },
-      }
-    );
-
-    if (error) throw error;
-    if (data?.error) throw new Error(data.error);
-
-    const fixtures = Array.isArray(data?.fixtures)
-      ? data.fixtures
-      : [];
-
-    setAvailableFixtures(fixtures);
-
-    setFixturesMessage(
-      fixtures.length > 0
-        ? `${fixtures.length} fixtures loaded successfully.`
-        : "No fixtures available for this date. Try another date."
-    );
-  } catch (error) {
-    setFixturesMessage(
-      error.message || "Unable to load fixtures. Please try again."
-    );
-  } finally {
-    setFixturesLoading(false);
+    setAiMessageType("error");
+    return;
   }
+
+  setAiSelections(newSelections);
+  setReviewSelections(newSelections);
+  setAiPrepared(true);
+
+  setAiMessage(
+    `${newSelections.length} selected matches transferred successfully to Review & Publish.`
+  );
+  setAiMessageType("success");
 };
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
