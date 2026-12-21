@@ -491,11 +491,18 @@ const handleAdminLogin = async () => {
   };
 
 const requestAiGeneration = async () => {
-  if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
+  
+if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
   setAiMessage("Prepare at least one selection first.");
   setAiMessageType("error");
   return;
 }
+
+const validSelections = aiSelections.filter(
+  (item) => item.match && item.match.includes(" vs ")
+);
+
+if (validSelections.length !== aiSelections.length) {
 
 const validSelections = aiSelections.filter(
   if (validSelections.length !== aiSelections.length) {
