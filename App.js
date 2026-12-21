@@ -497,6 +497,52 @@ const handleAdminLogin = async () => {
     setAiMessage("A new editable selection has been added.");
     setAiMessageType("success");
   };
+  const loadFootballFixtures = async () => {
+  try {
+    setFixturesLoading(true);
+    setFixturesMessage("");
+
+    const date = new Date();
+
+    if (fixtureDateFilter === "Tomorrow") {
+      date.setDate(date.getDate() + 1);
+    }
+
+    const formattedDate = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    const { data, error } = await supabase.functions.invoke(
+      "football-fixtures",
+      {
+        body: { date: formattedDate },
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    const fixtures = Array.isArray(data?.fixtures)
+      ? data.fixtures
+      : [];
+
+    setAvailableFixtures(fixtures);
+
+    setFixturesMessage(
+      fixtures.length > 0
+        ? `${fixtures.length} fixtures loaded successfully.`
+        : "No fixtures available for this date. Try another date."
+    );
+  } catch (error) {
+    setFixturesMessage(
+      error.message || "Unable to load fixtures. Please try again."
+    );
+  } finally {
+    setFixturesLoading(false);
+  }
+};
 const requestAiGeneration = async () => {
   Alert.alert("TEST", "The AI Generate button is working.");
 };
