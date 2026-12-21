@@ -491,40 +491,32 @@ const handleAdminLogin = async () => {
   };
 
 const requestAiGeneration = async () => {
-  
-if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
-  setAiMessage("Prepare at least one selection first.");
-  setAiMessageType("error");
-  return;
-}
-
-const validSelections = aiSelections.filter(
-  (item) => item.match && item.match.includes(" vs ")
-);
-
-if (validSelections.length !== aiSelections.length) {
-
-const validSelections = aiSelections.filter(
-  if (validSelections.length !== aiSelections.length) {
-    setAiMessage(
-      "Enter every match in Home Team vs Away Team format before generating."
-    );
-    setAiMessageType("error");
-    return;
-  }
-
-  if (validSelections.length < 1) {
-    setAiMessage("Prepare at least one match first.");
-    setAiMessageType("error");
-    return;
-  }
-
-  setAiMessage("Gemini is analysing your matches. Please wait...");
-  setAiMessageType("info");
-
   try {
+    if (!Array.isArray(aiSelections) || aiSelections.length === 0) {
+      setAiMessage("Prepare at least one selection first.");
+      setAiMessageType("error");
+      return;
+    }
+
+    const validSelections = aiSelections.filter(
+      (item) =>
+        item.match &&
+        item.match.toLowerCase().includes(" vs ")
+    );
+
+    if (validSelections.length !== aiSelections.length) {
+      setAiMessage(
+        "Enter every match in Home Team vs Away Team format before generating."
+      );
+      setAiMessageType("error");
+      return;
+    }
+
+    setAiMessage("Gemini is analysing your matches. Please wait...");
+    setAiMessageType("info");
+
     const fixtures = validSelections.map((item) => {
-      const teams = item.match.split(" vs ");
+      const teams = item.match.split(/ vs /i);
 
       return {
         homeTeam: teams[0].trim(),
@@ -542,7 +534,9 @@ const validSelections = aiSelections.filter(
       }
     );
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
     if (!data?.success || !Array.isArray(data.selections)) {
       throw new Error(
@@ -565,14 +559,14 @@ const validSelections = aiSelections.filter(
       "AI draft generated successfully! Review every prediction before publishing."
     );
     setAiMessageType("success");
+
   } catch (error) {
     setAiMessage(
-      error.message || "AI generation failed. Please try again."
+      error?.message || "AI generation failed. Please try again."
     );
     setAiMessageType("error");
   }
 };
-
 
   const filters = ["All", "Free", "Paid"];
   
