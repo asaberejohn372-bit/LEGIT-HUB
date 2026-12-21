@@ -1855,11 +1855,52 @@ const editPlan = async (plan) => {
         <Text style={styles.aiEmptyTitle}>
         NO FIXTURES LOADED
         </Text>
+   {availableFixtures.length === 0 ? (
+  <View style={styles.aiEmptyBox}>
+    <Text style={styles.aiEmptyIcon}>⚽</Text>
+    <Text style={styles.aiEmptyTitle}>
+      FIXTURES WILL APPEAR HERE
+    </Text>
+    <Text style={styles.aiEmptyText}>
+      Load football fixtures to browse available matches.
+    </Text>
+  </View>
+) : (
+  <View style={styles.aiEmptyBox}>
+    {availableFixtures.map((fixture) => (
+      <TouchableOpacity
+        key={fixture.fixtureId}
+        onPress={() => {
+          setSelectedFixtureIds((previous) =>
+            previous.includes(fixture.fixtureId)
+              ? previous.filter((id) => id !== fixture.fixtureId)
+              : [...previous, fixture.fixtureId]
+          );
+        }}
+        style={{
+          padding: 12,
+          borderBottomWidth: 1,
+          borderBottomColor: theme.border,
+          backgroundColor: selectedFixtureIds.includes(fixture.fixtureId)
+            ? "#173B2B"
+            : "transparent",
+        }}
+      >
         <Text style={styles.aiEmptyText}>
-          Your available matches from all leagues will appear
-          here. Select the fixtures you want to use.
+          {fixture.homeTeam} vs {fixture.awayTeam}
         </Text>
-      </View>
+        <Text style={styles.aiEmptyText}>
+          {fixture.league} · {fixture.country}
+        </Text>
+        <Text style={styles.aiEmptyText}>
+          {selectedFixtureIds.includes(fixture.fixtureId)
+            ? "✓ SELECTED"
+            : "TAP TO SELECT"}
+        </Text>
+      </TouchableOpacity>
+    ))}
+  </View>
+)}
 
      <View style={styles.aiConnectionCard}>
   <Text style={styles.aiEmptyText}>
