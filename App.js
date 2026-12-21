@@ -1673,7 +1673,7 @@ const editPlan = async (plan) => {
           </TouchableOpacity>
 
           <Text style={styles.reviewEyebrow}>LEGIT HUB ADMIN</Text>
-          <Text style={styles.reviewTitle}>AI PREDICTION GENERATOR</Text>
+          <Text style={styles.reviewTitle}>FIXTURE & PREDICTION MANAGER</Text>
           <Text style={styles.reviewSubtitle}>
             Prepare your plan, choose the number of selections and review
             your match predictions before publishing.
