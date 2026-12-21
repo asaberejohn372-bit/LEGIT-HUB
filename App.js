@@ -1659,343 +1659,172 @@ const editPlan = async (plan) => {
         </ScrollView>
       )}
 
-      {/* STAGE 9: AI PREDICTION GENERATOR */}
-      {screen === "aiGenerator" && (
-        <ScrollView
-          contentContainerStyle={styles.generatorContainer}
-          keyboardShouldPersistTaps="handled"
-        >
+{/* FIXTURE & PREDICTION MANAGER */}
+{screen === "aiGenerator" && (
+  <ScrollView
+    contentContainerStyle={styles.generatorContainer}
+    keyboardShouldPersistTaps="handled"
+  >
+    <TouchableOpacity
+      style={styles.backButton}
+      onPress={() => setScreen("adminDashboard")}
+    >
+      <Text style={styles.backText}>← Back to Dashboard</Text>
+    </TouchableOpacity>
+
+    <Text style={styles.reviewEyebrow}>LEGIT HUB ADMIN</Text>
+
+    <Text style={styles.reviewTitle}>
+      FIXTURE & PREDICTION MANAGER
+    </Text>
+
+    <Text style={styles.reviewSubtitle}>
+      Select real football fixtures, enter your predictions
+      and prepare plans for publishing.
+    </Text>
+
+    <View style={styles.aiConnectionCard}>
+      <Text style={styles.aiConnectionTitle}>
+        API-FOOTBALL CONNECTION
+      </Text>
+      <Text style={styles.aiConnectionStatus}>
+        NOT CONNECTED YET
+      </Text>
+      <Text style={styles.aiConnectionDescription}>
+        Connect your API-Football account to retrieve
+        upcoming fixtures automatically.
+      </Text>
+    </View>
+
+    <View style={styles.aiSectionCard}>
+      <Text style={styles.aiSectionHeading}>
+        01. CHOOSE YOUR PLAN
+      </Text>
+
+      <Text style={styles.fieldLabel}>PLAN TYPE</Text>
+
+      <View style={styles.planTypeRow}>
+        {["Free", "Paid"].map((type) => (
           <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => setScreen("adminDashboard")}
+            key={type}
+            style={[
+              styles.planTypeButton,
+              aiPlanType === type && styles.planTypeSelected,
+            ]}
+            onPress={() => setAiPlanType(type)}
           >
-            <Text style={styles.backText}>← Back to Dashboard</Text>
-          </TouchableOpacity>
-
-          <Text style={styles.reviewEyebrow}>LEGIT HUB ADMIN</Text>
-          <Text style={styles.reviewTitle}>FIXTURE & PREDICTION MANAGER</Text>
-          <Text style={styles.reviewSubtitle}>
-            Prepare your plan, choose the number of selections and review
-            your match predictions before publishing.
-          </Text>
-
-          <View style={styles.aiConnectionCard}>
-            <View style={styles.aiConnectionTop}>
-              <View style={styles.aiSparkle}>
-                <Text style={styles.aiSparkleText}>✦</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.aiConnectionTitle}>
-                  AI PREDICTION ENGINE
-                </Text>
-                <Text style={styles.aiConnectionStatus}>
-                  NOT CONNECTED YET
-                </Text>
-              </View>
-              <View style={styles.aiOfflineDot} />
-            </View>
-            <Text style={styles.aiConnectionDescription}>
-              The generator interface is ready. Real football fixtures,
-              predictions, odds and analysis will be supplied when the AI
-              service and football data API are connected.
-            </Text>
-          </View>
-
-          <View style={styles.aiSectionCard}>
-            <Text style={styles.aiSectionHeading}>
-              01. CHOOSE YOUR PLAN
-            </Text>
-            <Text style={styles.fieldLabel}>PLAN TYPE</Text>
-
-            <View style={styles.planTypeRow}>
-              {["Free", "Paid"].map((type) => (
-                <TouchableOpacity
-                  key={type}
-                  style={[
-                    styles.planTypeButton,
-                    aiPlanType === type && styles.planTypeSelected,
-                  ]}
-                  onPress={() => setAiPlanType(type)}
-                >
-                  <Text
-                    style={[
-                      styles.planTypeText,
-                      aiPlanType === type && styles.planTypeSelectedText,
-                    ]}
-                  >
-                    {type.toUpperCase()} PLAN
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-
-            <Text style={styles.fieldLabel}>
-              NUMBER OF MATCH SELECTIONS
-            </Text>
-            <TextInput
-              style={styles.aiNumberInput}
-              value={aiSelectionCount}
-              onChangeText={setAiSelectionCount}
-              keyboardType="number-pad"
-              placeholder="Enter number of selections"
-              placeholderTextColor={theme.muted}
-            />
-            <Text style={styles.aiHelp}>
-              Choose any number from 1 to 45. You are not restricted to
-              preset plan sizes.
-            </Text>
-
-            <TouchableOpacity
-              style={styles.prepareFieldsButton}
-              onPress={prepareAiSelections}
+            <Text
+              style={[
+                styles.planTypeText,
+                aiPlanType === type && styles.planTypeSelectedText,
+              ]}
             >
-              <Text style={styles.prepareFieldsButtonText}>
-                PREPARE SELECTION FIELDS →
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.aiSectionCard}>
-            <Text style={styles.aiSectionHeading}>
-              02. GENERATE PREDICTIONS
-            </Text>
-
-            <Text style={styles.aiBodyText}>
-              Once connected, AI will suggest real fixtures, markets,
-              predictions, odds, confidence levels and short match analysis.
-            </Text>
-
-            <View style={styles.aiFeatureBox}>
-              <Text style={styles.aiFeatureTitle}>AI WILL HELP WITH</Text>
-              <Text style={styles.aiFeatureText}>
-                ✓ Real upcoming football fixtures
-              </Text>
-              <Text style={styles.aiFeatureText}>
-                ✓ Match markets and predictions
-              </Text>
-              <Text style={styles.aiFeatureText}>
-                ✓ Suggested odds and confidence
-              </Text>
-              <Text style={styles.aiFeatureText}>
-                ✓ Recent form and head-to-head analysis
-              </Text>
-              <Text style={styles.aiFeatureText}>
-                ✓ Relevant team news when available
-              </Text>
-            </View>
-
-            <TouchableOpacity
-              style={styles.aiGenerateButton}
-              onPress={() => Alert.alert("TEST", "Button pressed")}
-            >
-              <Text style={styles.aiGenerateButtonText}>
-                ✦ GENERATE AI PREDICTIONS
-              </Text>
-            </TouchableOpacity>
-
-            <Text style={styles.aiSmallNote}>
-              This button will activate real AI generation after the AI
-              service is connected.
-            </Text>
-          </View>
-
-          <View style={styles.aiSectionCard}>
-            <View style={styles.aiSelectionHeader}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.aiSectionHeading}>
-                  03. YOUR SELECTIONS
-                </Text>
-                <Text style={styles.aiBodyText}>
-                  Edit the fields below or wait for AI suggestions after
-                  integration.
-                </Text>
-              </View>
-              <View style={styles.aiCountBadge}>
-                <Text style={styles.aiCountBadgeText}>
-                  {aiSelections.length}
-                </Text>
-              </View>
-            </View>
-
-            {!aiPrepared && (
-              <View style={styles.aiEmptyBox}>
-                <Text style={styles.aiEmptyIcon}>▤</Text>
-                <Text style={styles.aiEmptyTitle}>
-                  NO SELECTION FIELDS YET
-                </Text>
-                <Text style={styles.aiEmptyText}>
-                  Choose your plan type and number of selections above,
-                  then prepare your fields.
-                </Text>
-              </View>
-            )}
-
-            {aiPrepared && aiSelections.length === 0 && (
-              <View style={styles.aiEmptyBox}>
-                <Text style={styles.aiEmptyTitle}>
-                  ALL SELECTIONS REMOVED
-                </Text>
-                <Text style={styles.aiEmptyText}>
-                  Add a new selection when you are ready.
-                </Text>
-              </View>
-            )}
-
-            {aiSelections.map((selection, index) => (
-              <View key={selection.id} style={styles.aiSelectionCard}>
-                <View style={styles.aiSelectionTitleRow}>
-                  <Text style={styles.aiSelectionTitle}>
-                    SELECTION {index + 1}
-                  </Text>
-                  <TouchableOpacity
-                    style={styles.removeSelectionButton}
-                    onPress={() => removeAiSelection(selection.id)}
-                  >
-                    <Text style={styles.removeSelectionText}>REMOVE ✕</Text>
-                  </TouchableOpacity>
-                </View>
-
-                <Text style={styles.fieldLabel}>MATCH</Text>
-                <TextInput
-                  style={styles.aiFieldInput}
-                  placeholder="e.g. Real Madrid vs Barcelona"
-                  placeholderTextColor={theme.muted}
-                  value={selection.match}
-                  onChangeText={(value) =>
-                    updateAiSelection(selection.id, "match", value)
-                  }
-                />
-
-                <Text style={styles.fieldLabel}>MARKET</Text>
-                <TextInput
-                  style={styles.aiFieldInput}
-                  placeholder="e.g. Match Result"
-                  placeholderTextColor={theme.muted}
-                  value={selection.market}
-                  onChangeText={(value) =>
-                    updateAiSelection(selection.id, "market", value)
-                  }
-                />
-
-                <Text style={styles.fieldLabel}>PREDICTION</Text>
-                <TextInput
-                  style={styles.aiFieldInput}
-                  placeholder="e.g. Home Win"
-                  placeholderTextColor={theme.muted}
-                  value={selection.prediction}
-                  onChangeText={(value) =>
-                    updateAiSelection(selection.id, "prediction", value)
-                  }
-                />
-
-                <View style={styles.aiTwoColumnRow}>
-                  <View style={styles.aiHalfField}>
-                    <Text style={styles.fieldLabel}>ODDS</Text>
-                    <TextInput
-                      style={styles.aiFieldInput}
-                      placeholder="e.g. 1.85"
-                      placeholderTextColor={theme.muted}
-                      value={selection.odds}
-                      onChangeText={(value) =>
-                        updateAiSelection(selection.id, "odds", value)
-                      }
-                      keyboardType="decimal-pad"
-                    />
-                  </View>
-
-                  <View style={styles.aiHalfField}>
-                    <Text style={styles.fieldLabel}>CONFIDENCE</Text>
-                    <TextInput
-                      style={styles.aiFieldInput}
-                      placeholder="e.g. 75%"
-                      placeholderTextColor={theme.muted}
-                      value={selection.confidence}
-                      onChangeText={(value) =>
-                        updateAiSelection(selection.id, "confidence", value)
-                      }
-                    />
-                  </View>
-                </View>
-
-                <Text style={styles.fieldLabel}>MATCH ANALYSIS</Text>
-                <TextInput
-                  style={styles.aiAnalysisInput}
-                  placeholder="Add analysis or leave blank for AI suggestions later..."
-                  placeholderTextColor={theme.muted}
-                  value={selection.analysis}
-                  onChangeText={(value) =>
-                    updateAiSelection(selection.id, "analysis", value)
-                  }
-                  multiline
-                  textAlignVertical="top"
-                />
-              </View>
-            ))}
-
-            {aiPrepared && (
-              <TouchableOpacity
-                style={styles.addSelectionButton}
-                onPress={addAiSelection}
-              >
-                <Text style={styles.addSelectionText}>
-                  + ADD ANOTHER SELECTION
-                </Text>
-              </TouchableOpacity>
-            )}
-
-            {aiMessage !== "" && (
-              <View
-                style={[
-                  styles.aiMessageBox,
-                  aiMessageType === "error"
-                    ? styles.aiErrorBox
-                    : aiMessageType === "success"
-                    ? styles.aiSuccessBox
-                    : styles.aiInfoBox,
-                ]}
-              >
-                <Text style={styles.aiMessageText}>{aiMessage}</Text>
-              </View>
-            )}
-          </View>
-
-          <View style={styles.aiSectionCard}>
-            <Text style={styles.aiSectionHeading}>
-              04. NEXT STEP
-            </Text>
-            <Text style={styles.aiBodyText}>
-              After real AI generation is connected, you will be able to
-              review the suggestions, edit or remove selections, and send
-              your chosen selections to Review & Publish.
-            </Text>
-
-            <TouchableOpacity
-              style={styles.generatorButton}
-              onPress={() => setScreen("reviewPlans")}
-            >
-              <Text style={styles.generatorButtonText}>
-                GO TO REVIEW & PUBLISH →
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.aiResetButton}
-              onPress={resetAiGenerator}
-            >
-              <Text style={styles.aiResetText}>CLEAR GENERATOR FIELDS</Text>
-            </TouchableOpacity>
-          </View>
-
-          <TouchableOpacity
-            style={styles.reviewBackButton}
-            onPress={() => setScreen("adminDashboard")}
-          >
-            <Text style={styles.reviewBackText}>
-              BACK TO ADMIN DASHBOARD
+              {type.toUpperCase()} PLAN
             </Text>
           </TouchableOpacity>
-        </ScrollView>
-      )}
+        ))}
+      </View>
+
+      <Text style={styles.fieldLabel}>
+        NUMBER OF MATCHES
+      </Text>
+
+      <TextInput
+        style={styles.aiNumberInput}
+        value={aiSelectionCount}
+        onChangeText={setAiSelectionCount}
+        keyboardType="number-pad"
+        placeholder="Enter number of matches"
+        placeholderTextColor={theme.muted}
+      />
+
+      <Text style={styles.aiHelp}>
+        Choose between 1 and 45 match selections.
+      </Text>
+    </View>
+
+    <View style={styles.aiSectionCard}>
+      <Text style={styles.aiSectionHeading}>
+        02. SELECT FOOTBALL FIXTURES
+      </Text>
+
+      <Text style={styles.aiBodyText}>
+        Your available fixtures will appear here after
+        API-Football is connected.
+      </Text>
+
+      <View style={styles.aiEmptyBox}>
+        <Text style={styles.aiEmptyIcon}>⚽</Text>
+        <Text style={styles.aiEmptyTitle}>
+          NO FIXTURES LOADED
+        </Text>
+        <Text style={styles.aiEmptyText}>
+          Connect API-Football to retrieve upcoming matches
+          and select the fixtures you want.
+        </Text>
+      </View>
+
+      <TouchableOpacity
+        style={[styles.prepareFieldsButton, { opacity: 0.5 }]}
+        disabled={true}
+      >
+        <Text style={styles.prepareFieldsButtonText}>
+          FETCH FIXTURES
+        </Text>
+      </TouchableOpacity>
+    </View>
+
+    <View style={styles.aiSectionCard}>
+      <Text style={styles.aiSectionHeading}>
+        03. ENTER YOUR PREDICTIONS
+      </Text>
+
+      <Text style={styles.aiBodyText}>
+        After selecting fixtures, enter your preferred
+        market and prediction for each match.
+      </Text>
+
+      <View style={styles.aiEmptyBox}>
+        <Text style={styles.aiEmptyTitle}>
+          NO SELECTED MATCHES
+        </Text>
+        <Text style={styles.aiEmptyText}>
+          Your selected fixtures and prediction fields
+          will appear here.
+        </Text>
+      </View>
+    </View>
+
+    <View style={styles.aiSectionCard}>
+      <Text style={styles.aiSectionHeading}>
+        04. REVIEW YOUR PLAN
+      </Text>
+
+      <Text style={styles.aiBodyText}>
+        Once your fixtures and predictions are ready,
+        continue to Review & Publish.
+      </Text>
+
+      <TouchableOpacity
+        style={[styles.generatorButton, { opacity: 0.5 }]}
+        disabled={true}
+      >
+        <Text style={styles.generatorButtonText}>
+          GO TO REVIEW & PUBLISH →
+        </Text>
+      </TouchableOpacity>
+    </View>
+
+    <TouchableOpacity
+      style={styles.reviewBackButton}
+      onPress={() => setScreen("adminDashboard")}
+    >
+      <Text style={styles.reviewBackText}>
+        BACK TO ADMIN DASHBOARD
+      </Text>
+    </TouchableOpacity>
+  </ScrollView>
+)}
 
       {/* MANAGE PLANS */}
       {screen === "managePlans" && (
