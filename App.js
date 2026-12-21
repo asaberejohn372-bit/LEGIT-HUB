@@ -2123,7 +2123,9 @@ const editPlan = async (plan) => {
   )}
 </View>
 
-      03. ENTER YOUR PREDICTIONS
+          <View style={styles.aiSectionCard}>
+      <Text style={styles.aiSectionHeading}>
+        03. ENTER YOUR PREDICTIONS
       </Text>
 
       <Text style={styles.aiBodyText}>
