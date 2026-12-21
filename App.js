@@ -2385,25 +2385,35 @@ const editPlan = async (plan) => {
         Once your fixtures and predictions are ready,
         continue to Review & Publish.
       </Text>
+  
+<View style={styles.aiSectionCard}>
+  <Text style={styles.aiSectionHeading}>
+    04. REVIEW YOUR PLAN
+  </Text>
 
-      <TouchableOpacity
-        style={[styles.generatorButton, { opacity: 0.5 }]}
-        disabled={true}
-      >
-        <Text style={styles.generatorButtonText}>
-          GO TO REVIEW & PUBLISH →
-        </Text>
-      </TouchableOpacity>
-    </View>
+  <Text style={styles.aiBodyText}>
+    Once your fixtures and predictions are ready,
+    continue to Review & Publish.
+  </Text>
 
-    <TouchableOpacity
-      style={styles.reviewBackButton}
-      onPress={() => setScreen("adminDashboard")}
-    >
-      <Text style={styles.reviewBackText}>
-        BACK TO ADMIN DASHBOARD
-      </Text>
-    </TouchableOpacity>
+  <TouchableOpacity
+    style={styles.generatorButton}
+    onPress={prepareAiSelections}
+  >
+    <Text style={styles.generatorButtonText}>
+      GO TO REVIEW & PUBLISH →
+    </Text>
+  </TouchableOpacity>
+</View>
+
+<TouchableOpacity
+  style={styles.reviewBackButton}
+  onPress={() => setScreen("adminDashboard")}
+>
+  <Text style={styles.reviewBackText}>
+    BACK TO ADMIN DASHBOARD
+  </Text>
+</TouchableOpacity>
   </ScrollView>
 )}
 
