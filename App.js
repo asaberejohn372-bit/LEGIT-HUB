@@ -1835,8 +1835,7 @@ const editPlan = async (plan) => {
         placeholder="Enter number of matches"
         placeholderTextColor={theme.muted}
       />
-      />
-
+      
     </View>
 
     <View style={styles.aiSectionCard}>
