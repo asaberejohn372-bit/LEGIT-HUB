@@ -1237,48 +1237,47 @@ const editPlan = async (plan) => {
             marginBottom: 9,
           }}
         >
-          {/* MATCH ON ONE LINE */}
-          <Text
-            numberOfLines={1}
-            style={{
-              color: "#FFFFFF",
-              fontWeight: "bold",
-              fontSize: 14,
-            }}
-          >
-           {selection.home_team && selection.away_team
-  ? `${selection.home_team} vs ${selection.away_team}`
-  : selection.match || selection.match_name || "Match unavailable"}
+       {/* MATCH ON ONE LINE */}
+<Text
+  numberOfLines={1}
+  style={{
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 14,
+  }}
+>
+  {selection.home_team && selection.away_team
+    ? `${selection.home_team} vs ${selection.away_team}`
+    : selection.match || selection.match_name || "Match unavailable"}
+</Text>
 
-          {/* SELECTED PICK */}
-          <Text
-            style={{
-              color: "#35B7FF",
-              marginTop: 7,
-              fontWeight: "600",
-            }}
-          >
-            {selection.prediction}
-          </Text>
+{/* SELECTED PICK */}
+<Text
+  style={{
+    color: "#35B7FF",
+    marginTop: 7,
+    fontWeight: "600",
+  }}
+>
+  {selection.prediction}
+</Text>
 
-          {/* ODDS AND MATCH STATUS */}
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginTop: 9,
-            }}
-          >
-            <Text style={{ color: "#FFD166", fontSize: 12 }}>
-              Odds: {selection.selection_odds}
-            </Text>
+{/* ODDS AND MATCH STATUS */}
+<View
+  style={{
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 9,
+  }}
+>
+  <Text style={{ color: "#FFD166", fontSize: 12 }}>
+    Odds: {selection.selection_odds || selection.odds}
+  </Text>
 
-            <Text style={{ color: "#AAB4C8", fontSize: 12 }}>
-              {selection.match_status || "Pending"}
-            </Text>
-          </View>
-        </View>
-      ))}
+  <Text style={{ color: "#AAB4C8", fontSize: 12 }}>
+    {selection.match_status || "Pending"}
+  </Text>
+</View>   
 
       {/* BOOKING CODE BUTTON */}
       {isFree ? (
