@@ -1359,7 +1359,7 @@ const editPlan = async (plan) => {
           onPress={() => copyPlanBookingCode(bookingCode)}
           disabled={!bookingCode}
           style={{
-            backgroundColor: "#20B76B",
+            backgroundColor: "#4CBB17",
             padding: 12,
             borderRadius: 8,
             alignItems: "center",
