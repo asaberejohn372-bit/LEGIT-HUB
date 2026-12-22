@@ -780,6 +780,8 @@ useEffect(() => {
     setExpandedPlanId(plan.id);
     setPublicPlanDetails(null);
     setPublicPlanMessage("");
+    const [paymentLoading, setPaymentLoading] = useState(false);
+const [paymentReference, setPaymentReference] = useState("");
     setPublicPlanLoading(true);
 
     try {
