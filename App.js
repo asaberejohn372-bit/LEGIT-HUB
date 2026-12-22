@@ -1406,7 +1406,7 @@ const editPlan = async (plan) => {
             )
           }
           style={{
-            backgroundColor: "#087BDF",
+            backgroundColor: "#4CBB17",
             padding: 12,
             borderRadius: 8,
             alignItems: "center",
