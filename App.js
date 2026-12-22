@@ -436,7 +436,7 @@ const handleAdminLogin = async () => {
   }
 };
 
-  // TRANSFER SELECTED FIXTURES TO REVIEW & PUBLISH
+ // TRANSFER SELECTED FIXTURES TO REVIEW & PUBLISH
 const prepareAiSelections = () => {
   if (selectedFixtureIds.length < 1 || selectedFixtureIds.length > 45) {
     setAiMessage("Select between 1 and 45 matches first.");
@@ -453,11 +453,21 @@ const prepareAiSelections = () => {
 
     return {
       id: "",
+      fixture_id:
+        typeof fixture?.fixtureId === "number"
+          ? fixture.fixtureId
+          : null,
+      league_id: fixture?.leagueId || null,
+      season: fixture?.season || null,
+      kickoff_at: fixture?.date || null,
+
       match: fixture
         ? `${fixture.homeTeam} vs ${fixture.awayTeam}`
         : "",
+
       home_team_crest: fixture?.homeTeamCrest || "",
       away_team_crest: fixture?.awayTeamCrest || "",
+
       market: details.market || "",
       prediction: details.prediction || "",
       odds: details.odds || "",
@@ -466,31 +476,9 @@ const prepareAiSelections = () => {
     };
   });
 
-  if (newSelections.some(
-    (item) =>
-      !item.match ||
-      !item.market.trim() ||
-      !item.prediction.trim() ||
-      !Number.isFinite(Number(item.odds)) ||
-      Number(item.odds) <= 1
-  )) {
-    setAiMessage(
-      "Complete the market, prediction and valid odds above 1 for every match."
-    );
-    setAiMessageType("error");
-    return;
-  }
-
-  setAiSelections(newSelections);
   setReviewSelections(newSelections);
-  setAiPrepared(true);
-
-  setAiMessage(
-    `${newSelections.length} selected matches transferred successfully to Review & Publish.`
-  );
-  setAiMessageType("success");
+  setScreen("reviewPublish");
 };
-
 // LOAD FOOTBALL FIXTURES
 const loadFootballFixtures = async () => {
   try {
