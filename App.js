@@ -1463,8 +1463,6 @@ const editPlan = async (plan) => {
         are uncertain. Only participate responsibly.
       </Text>
     </View>
-
-  </View>
 </ScrollView>
 )}
       {/* SIGN UP */}
