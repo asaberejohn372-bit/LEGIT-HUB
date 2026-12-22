@@ -166,29 +166,30 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
     totalUnlocks: 0,
   });
 
-  const theme = darkMode
-    ? {
-        background: "#070B14",
-        header: "#0B1220",
-        menu: "#101A2C",
-        card: "#101A2C",
-        text: "#FFFFFF",
-        muted: "#A6B2C5",
-        border: "#24344D",
-        accent: "#E9B949",
-        input: "#18243A",
-      }
-    : {
-        background: "#F4F6FA",
-        header: "#FFFFFF",
-        menu: "#FFFFFF",
-        card: "#FFFFFF",
-        text: "#111827",
-        muted: "#64748B",
-        border: "#DCE3ED",
-        accent: "#B8860B",
-        input: "#F1F5F9",
-      };
+  
+const theme = darkMode
+  ? {
+      background: "#101A2C",
+      header: "#0B1220",
+      menu: "#111D30",
+      card: "#172338",
+      text: "#F1F5F9",
+      muted: "#A7B3C5",
+      border: "#293950",
+      accent: "#E9B949",
+      input: "#1C2B42",
+    }
+  : {
+      background: "#E9EEF5",
+      header: "#F1F4F8",
+      menu: "#E8EDF4",
+      card: "#F4F6FA",
+      text: "#172033",
+      muted: "#64748B",
+      border: "#D5DDE8",
+      accent: "#B8860B",
+      input: "#E7ECF3",
+    };
 
   const styles = createStyles(theme);
 
