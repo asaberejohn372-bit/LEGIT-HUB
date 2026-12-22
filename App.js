@@ -2832,10 +2832,12 @@ const editPlan = async (plan) => {
                   SELECTION {index + 1}
                 </Text>
 
-                <Text style={styles.fieldLabel}>MATCH</Text>
-                <TextInput
-                  style={styles.reviewInput}
-                  placeholder="Enter match"
+             <Text style={styles.fieldLabel}>MATCH</Text>
+<TextInput
+  style={styles.reviewInput}
+  multiline
+  textAlignVertical="top"
+  placeholder="Enter match"
                   placeholderTextColor={theme.muted}
                   value={item.match || ""}
                   onChangeText={(value) => {
