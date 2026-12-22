@@ -1369,80 +1369,89 @@ const editPlan = async (plan) => {
         </View>
       ))}
 
-      {/* BOOKING CODE BUTTON */}
-      {isFree ? (
-        <TouchableOpacity
-          onPress={() => copyPlanBookingCode(bookingCode)}
-          disabled={!bookingCode}
-          style={{
-            backgroundColor: "#4CBB17",
-            padding: 12,
-            borderRadius: 8,
-            alignItems: "center",
-            marginTop: 8,
-            opacity: bookingCode ? 1 : 0.6,
-          }}
-        >
-          <Text
-            style={{
-              color: "#000000",
-              fontWeight: "bold",
-              fontSize: 13,
-            }}
-          >
-            copy booking code
-          </Text>
-        </TouchableOpacity>
-      ) : bookingCode ? (
-        <TouchableOpacity
-          onPress={() => copyPlanBookingCode(bookingCode)}
-          style={{
-            backgroundColor: "#20B76B",
-            padding: 12,
-            borderRadius: 8,
-            alignItems: "center",
-            marginTop: 8,
-          }}
-        >
-          <Text
-            style={{
-              color: "#000000",
-              fontWeight: "bold",
-              fontSize: 13,
-            }}
-          >
-            copy booking code
-          </Text>
-        </TouchableOpacity>
-      ) : (
-        <TouchableOpacity
-          onPress={() =>
-            setPublicPlanMessage(
-              "Secure payment is not connected yet. Subscription will be available soon."
-            )
-          }
-          style={{
-            backgroundColor: "#4CBB17",
-            padding: 12,
-            borderRadius: 8,
-            alignItems: "center",
-            marginTop: 8,
-          }}
-        >
-          <Text
-            style={{
-              color: "#FFFFFF",
-              fontWeight: "bold",
-              fontSize: 13,
-            }}
-          >
-            tap to subscribe bookings
-          </Text>
-        </TouchableOpacity>
-      )}
-    </View>
-  );
-})}
+  {/* BOOKING CODE BUTTON */}
+{isFree ? (
+  <TouchableOpacity
+    onPress={() => copyPlanBookingCode(bookingCode)}
+    disabled={!bookingCode}
+    style={{
+      backgroundColor: "#4CBB17",
+      paddingVertical: 18,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 12,
+      minHeight: 58,
+      width: "100%",
+      opacity: bookingCode ? 1 : 0.6,
+    }}
+  >
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 16,
+      }}
+    >
+      copy booking code
+    </Text>
+  </TouchableOpacity>
+) : bookingCode ? (
+  <TouchableOpacity
+    onPress={() => copyPlanBookingCode(bookingCode)}
+    style={{
+      backgroundColor: "#4CBB17",
+      paddingVertical: 18,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 12,
+      minHeight: 58,
+      width: "100%",
+    }}
+  >
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 16,
+      }}
+    >
+      copy booking code
+    </Text>
+  </TouchableOpacity>
+) : (
+  <TouchableOpacity
+    onPress={() =>
+      setPublicPlanMessage(
+        "Secure payment is not connected yet. Subscription will be available soon."
+      )
+    }
+    style={{
+      backgroundColor: "#4CBB17",
+      paddingVertical: 18,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 12,
+      minHeight: 58,
+      width: "100%",
+    }}
+  >
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 16,
+      }}
+    >
+      tap to subscribe bookings
+    </Text>
+  </TouchableOpacity>
+)}
           
           {/* RESPONSIBLE PLAY */}
           <View style={styles.homeBottomNote}>
