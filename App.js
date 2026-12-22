@@ -910,6 +910,7 @@ const loadPublicPlans = async () => {
 
       await loadPlans();
       await loadStatistics();
+      await loadPublicPlans();
     } catch (error) {
       setPlansMessage(
         error.message || "Unable to publish the plan."
