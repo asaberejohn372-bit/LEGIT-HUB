@@ -1424,23 +1424,6 @@ const editPlan = async (plan) => {
   );
 })}
           
-          {/* REFRESH PLANS */}
-          <TouchableOpacity
-            onPress={loadPublicPlans}
-            style={{
-              backgroundColor: "#20B76B",
-              padding: 14,
-              borderRadius: 9,
-              alignItems: "center",
-              marginTop: 10,
-              marginBottom: 20,
-            }}
-          >
-            <Text style={{ color: "#000000", fontWeight: "bold" }}>
-              REFRESH PLANS
-            </Text>
-          </TouchableOpacity>
-
           {/* RESPONSIBLE PLAY */}
           <View style={styles.homeBottomNote}>
             <Text style={styles.homeBottomTitle}>
