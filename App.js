@@ -1453,19 +1453,20 @@ const editPlan = async (plan) => {
   </TouchableOpacity>
 )}
           
-          {/* RESPONSIBLE PLAY */}
-          <View style={styles.homeBottomNote}>
-            <Text style={styles.homeBottomTitle}>
-              PLAY RESPONSIBLY
-            </Text>
-            <Text style={styles.homeBottomDescription}>
-              Predictions are for informational purposes. Football results
-              are uncertain. Only participate responsibly.
-            </Text>
-          </View>
-        </ScrollView>
-      )}
+    {/* RESPONSIBLE PLAY */}
+    <View style={styles.homeBottomNote}>
+      <Text style={styles.homeBottomTitle}>
+        PLAY RESPONSIBLY
+      </Text>
+      <Text style={styles.homeBottomDescription}>
+        Predictions are for informational purposes. Football results
+        are uncertain. Only participate responsibly.
+      </Text>
+    </View>
 
+  </View>
+</ScrollView>
+)}
       {/* SIGN UP */}
       {screen === "signUp" && (
         <ScrollView
