@@ -1281,6 +1281,8 @@ const editPlan = async (plan) => {
     {selection.match_status || "Pending"}
   </Text>
 </View>   
+        </View>
+      ))}
 
       {/* BOOKING CODE BUTTON */}
       {isFree ? (
