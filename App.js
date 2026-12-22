@@ -754,6 +754,10 @@ const loadPublicPlans = async () => {
     setPublicPlanLoading(false);
   }
 };
+// AUTOMATICALLY LOAD PUBLISHED PLANS WHEN WEBSITE OPENS
+useEffect(() => {
+  loadPublicPlans();
+}, []);
   // OPEN A PLAN AND LOAD ITS DETAILS
   const openPublicPlan = async (plan) => {
     setExpandedPlanId(plan.id);
