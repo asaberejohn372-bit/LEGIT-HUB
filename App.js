@@ -1239,7 +1239,7 @@ const editPlan = async (plan) => {
         <View
           key={selection.id || index}
           style={{
-            backgroundColor: "#1B2638",
+            backgroundColor: darkMode ? "#1B2638" : "#FFFFFF",
             padding: 12,
             borderRadius: 8,
             marginBottom: 9,
@@ -1248,7 +1248,7 @@ const editPlan = async (plan) => {
     {/* HORIZONTAL TEAM MATCH CARD */}
 <View
   style={{
-    backgroundColor: "#111827",
+   backgroundColor: darkMode ? "#111827" : "#F1F5F9",
     borderRadius: 9,
     padding: 12,
     width: "100%",
@@ -1270,7 +1270,7 @@ const editPlan = async (plan) => {
 
     <Text
       style={{
-        color: "#FFFFFF",
+        color: darkMode ? "#FFFFFF" : "#172033",
         fontSize: 12,
         fontWeight: "bold",
         flexShrink: 1,
@@ -1283,7 +1283,7 @@ const editPlan = async (plan) => {
   {/* VS */}
   <Text
     style={{
-      color: "#FFD166",
+      color: darkMode ? "#FFD166" : "#0047AB",
       fontWeight: "bold",
       fontSize: 12,
       marginHorizontal: 8,
@@ -1303,7 +1303,7 @@ const editPlan = async (plan) => {
   >
     <Text
       style={{
-        color: "#FFFFFF",
+        color: darkMode ? "#FFFFFF" : "#172033",
         fontSize: 12,
         fontWeight: "bold",
         textAlign: "right",
@@ -1326,7 +1326,7 @@ const editPlan = async (plan) => {
 {/* SELECTED PICK */}
 <Text
   style={{
-    color: "#35B7FF",
+    color: darkMode ? "#35B7FF" : "#0047AB",
     marginTop: 7,
     fontWeight: "600",
   }}
@@ -1342,11 +1342,11 @@ const editPlan = async (plan) => {
     marginTop: 9,
   }}
 >
-  <Text style={{ color: "#FFD166", fontSize: 12 }}>
+  <Text style={{ color: darkMode ? "#FFD166" : "#172033", fontSize: 12 }}>
     Odds: {selection.selection_odds || selection.odds}
   </Text>
 
-  <Text style={{ color: "#AAB4C8", fontSize: 12 }}>
+  <Text style={{color: darkMode ? "#AAB4C8" : "#64748B",  fontSize: 12 }}>
     {selection.match_status || "Pending"}
   </Text>
 </View>   
