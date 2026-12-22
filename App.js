@@ -1462,7 +1462,10 @@ const editPlan = async (plan) => {
         Predictions are for informational purposes. Football results
         are uncertain. Only participate responsibly.
       </Text>
+        </View>
     </View>
+  );
+})}
 </ScrollView>
 )}
       {/* SIGN UP */}
