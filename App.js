@@ -3729,16 +3729,17 @@ const createStyles = (theme) =>
       lineHeight: 17,
     },
     previewButton: {
-      backgroundColor: theme.accent,
-      padding: 16,
-      borderRadius: 7,
-      alignItems: "center",
-      marginTop: 22,
-    },
-    previewButtonText: {
-      color: "#101827",
-      fontWeight: "900",
-      fontSize: 13,
+  backgroundColor: "#0047AB",
+  padding: 16,
+  borderRadius: 7,
+  alignItems: "center",
+  marginTop: 22,
+},
+previewButtonText: {
+  color: "#FFFFFF",
+  fontWeight: "900",
+  fontSize: 13,
+},
     },
     previewNote: {
       color: theme.muted,
