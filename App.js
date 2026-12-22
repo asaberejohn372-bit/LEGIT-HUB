@@ -1246,10 +1246,9 @@ const editPlan = async (plan) => {
               fontSize: 14,
             }}
           >
-            {selection.home_team && selection.away_team
-              ? `${selection.home_team} vs ${selection.away_team}`
-              : selection.match_name}
-          </Text>
+           {selection.home_team && selection.away_team
+  ? `${selection.home_team} vs ${selection.away_team}`
+  : selection.match || selection.match_name || "Match unavailable"}
 
           {/* SELECTED PICK */}
           <Text
