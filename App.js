@@ -461,6 +461,9 @@ const prepareAiSelections = () => {
       season: fixture?.season || null,
       kickoff_at: fixture?.date || null,
 
+      home_team: fixture?.homeTeam || "",
+      away_team: fixture?.awayTeam || "",
+
       match: fixture
         ? `${fixture.homeTeam} vs ${fixture.awayTeam}`
         : "",
