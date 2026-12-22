@@ -1240,19 +1240,83 @@ const editPlan = async (plan) => {
             marginBottom: 9,
           }}
         >
-       {/* MATCH ON ONE LINE */}
-<Text
-  numberOfLines={1}
+    {/* HORIZONTAL TEAM MATCH CARD */}
+<View
   style={{
-    color: "#FFFFFF",
-    fontWeight: "bold",
-    fontSize: 14,
+    backgroundColor: "#111827",
+    borderRadius: 9,
+    padding: 12,
+    width: "100%",
+    minHeight: 65,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   }}
 >
-  {selection.home_team && selection.away_team
-    ? `${selection.home_team} vs ${selection.away_team}`
-    : selection.match || selection.match_name || "Match unavailable"}
-</Text>
+  {/* HOME TEAM */}
+  <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
+    {selection.home_team_crest ? (
+      <Image
+        source={{ uri: selection.home_team_crest }}
+        style={{ width: 27, height: 27, marginRight: 7 }}
+        resizeMode="contain"
+      />
+    ) : null}
+
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontSize: 12,
+        fontWeight: "bold",
+        flexShrink: 1,
+      }}
+    >
+      {selection.home_team || "Home Team"}
+    </Text>
+  </View>
+
+  {/* VS */}
+  <Text
+    style={{
+      color: "#FFD166",
+      fontWeight: "bold",
+      fontSize: 12,
+      marginHorizontal: 8,
+    }}
+  >
+    VS
+  </Text>
+
+  {/* AWAY TEAM */}
+  <View
+    style={{
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "flex-end",
+    }}
+  >
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontSize: 12,
+        fontWeight: "bold",
+        textAlign: "right",
+        flexShrink: 1,
+      }}
+    >
+      {selection.away_team || "Away Team"}
+    </Text>
+
+    {selection.away_team_crest ? (
+      <Image
+        source={{ uri: selection.away_team_crest }}
+        style={{ width: 27, height: 27, marginLeft: 7 }}
+        resizeMode="contain"
+      />
+    ) : null}
+  </View>
+</View>
 
 {/* SELECTED PICK */}
 <Text
