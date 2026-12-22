@@ -775,6 +775,45 @@ const loadPublicPlans = async () => {
 useEffect(() => {
   loadPublicPlans();
 }, []);
+  
+// START PAYSTACK PAYMENT
+const startPaystackPayment = async (plan) => {
+  if (paymentLoading) return;
+
+  setPaymentLoading(true);
+  setPublicPlanMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "paystack-initialize",
+      {
+        body: {
+          plan_id: plan.id,
+        },
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data?.authorization_url || !data?.reference) {
+      throw new Error(
+        data?.error || "Unable to start payment. Please try again."
+      );
+    }
+
+    setPaymentReference(data.reference);
+
+    await Linking.openURL(data.authorization_url);
+
+  } catch (error) {
+    setPublicPlanMessage(
+      error.message || "Unable to start payment."
+    );
+  } finally {
+    setPaymentLoading(false);
+  }
+};
+
   // OPEN A PLAN AND LOAD ITS DETAILS
   const openPublicPlan = async (plan) => {
     setExpandedPlanId(plan.id);
