@@ -1203,7 +1203,7 @@ const editPlan = async (plan) => {
       {/* PLAN TITLE */}
       <View
         style={{
-          backgroundColor: "#087BDF",
+         backgroundColor: "#0047AB",
           padding: 12,
           borderRadius: 8,
           marginBottom: 14,
