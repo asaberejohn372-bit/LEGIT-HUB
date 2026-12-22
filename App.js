@@ -1804,38 +1804,43 @@ const editPlan = async (plan) => {
 
           <Text style={styles.sectionHeading}>MANAGEMENT SECTIONS</Text>
 
-          {dashboardItems.map((item) => (
-            <TouchableOpacity
-              key={item.screen}
-              style={styles.dashboardCard}
-             onPress={() => {
-  if (item.screen === "aiGenerator") {
-    setSelectedPlanId(null);
-    setPlanTitle("");
-    setPlanPrice("0");
-    setPlanCurrency("GHS");
-    setPlanStatus("pending");
-    setBookingCode("");
-    setReviewSelections([]);
-    setAiSelections([]);
-  }
+        {dashboardItems.map((item) => (
+  <TouchableOpacity
+    key={item.screen}
+    style={styles.dashboardCard}
+    onPress={() => {
+      if (item.screen === "aiGenerator") {
+        setSelectedPlanId(null);
+        setPlanTitle("");
+        setPlanPrice("0");
+        setPlanCurrency("GHS");
+        setPlanStatus("pending");
+        setBookingCode("");
+        setReviewSelections([]);
+        setAiSelections([]);
+      }
 
-  setScreen(item.screen);
-}}
-              <View style={styles.dashboardCardIcon}>
-                <Text style={styles.dashboardIconText}>{item.icon}</Text>
-              </View>
+      setScreen(item.screen);
+    }}
+  >
+    <View style={styles.dashboardCardIcon}>
+      <Text style={styles.dashboardIconText}>
+        {item.icon}
+      </Text>
+    </View>
 
-              <View style={styles.dashboardCardContent}>
-                <Text style={styles.dashboardCardTitle}>{item.title}</Text>
-                <Text style={styles.dashboardCardDescription}>
-                  {item.description}
-                </Text>
-              </View>
+    <View style={styles.dashboardCardContent}>
+      <Text style={styles.dashboardCardTitle}>
+        {item.title}
+      </Text>
+      <Text style={styles.dashboardCardDescription}>
+        {item.description}
+      </Text>
+    </View>
 
-              <Text style={styles.dashboardArrow}>›</Text>
-            </TouchableOpacity>
-          ))}
+    <Text style={styles.dashboardArrow}>›</Text>
+  </TouchableOpacity>
+))}
 
           <View style={styles.automationCard}>
             <Text style={styles.automationTitle}>
