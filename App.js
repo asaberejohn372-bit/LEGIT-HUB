@@ -3740,7 +3740,6 @@ previewButtonText: {
   fontWeight: "900",
   fontSize: 13,
 },
-    },
     previewNote: {
       color: theme.muted,
       fontSize: 10,
