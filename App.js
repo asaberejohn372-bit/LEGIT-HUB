@@ -2701,7 +2701,7 @@ const editPlan = async (plan) => {
 
      
       {/* REVIEW & PUBLISH */}
-      {screen === "reviewPlans" && (
+     {screen === "reviewPublish" && (
         <ScrollView
           contentContainerStyle={styles.reviewContainer}
           keyboardShouldPersistTaps="handled"
