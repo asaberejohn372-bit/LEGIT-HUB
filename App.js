@@ -505,6 +505,22 @@ const loadFootballFixtures = async () => {
       ].join("-");
     }
 
+    // DO NOT LOAD FIXTURES FOR PAST DATES
+    const currentDate = new Date();
+    const todayDate = [
+      currentDate.getFullYear(),
+      String(currentDate.getMonth() + 1).padStart(2, "0"),
+      String(currentDate.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    if (date < todayDate) {
+      setAvailableFixtures([]);
+      setSelectedFixtureIds([]);
+      setSelectedFixturePredictions({});
+      setFixturesMessage("NO CURRENT FIXTURES AVAILABLE.");
+      return;
+    }
+
     const { data, error } = await supabase.functions.invoke(
       "football-fixtures",
       {
@@ -535,7 +551,7 @@ const loadFootballFixtures = async () => {
   } finally {
     setFixturesLoading(false);
   }
-};  
+};
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
   const query = teamSearchQuery.trim();
