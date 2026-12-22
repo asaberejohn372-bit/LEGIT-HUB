@@ -183,7 +183,7 @@ const theme = darkMode
       background: "#E9EEF5",
       header: "#F1F4F8",
       menu: "#E8EDF4",
-      card: "#F4F6FA",
+      card: "#FFFFFF",
       text: "#172033",
       muted: "#64748B",
       border: "#D5DDE8",
