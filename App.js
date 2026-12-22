@@ -1809,8 +1809,20 @@ const editPlan = async (plan) => {
             <TouchableOpacity
               key={item.screen}
               style={styles.dashboardCard}
-              onPress={() => setScreen(item.screen)}
-            >
+             onPress={() => {
+  if (item.screen === "aiGenerator") {
+    setSelectedPlanId(null);
+    setPlanTitle("");
+    setPlanPrice("0");
+    setPlanCurrency("GHS");
+    setPlanStatus("pending");
+    setBookingCode("");
+    setReviewSelections([]);
+    setAiSelections([]);
+  }
+
+  setScreen(item.screen);
+}}
               <View style={styles.dashboardCardIcon}>
                 <Text style={styles.dashboardIconText}>{item.icon}</Text>
               </View>
