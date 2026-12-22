@@ -900,9 +900,8 @@ const loadPublicPlans = async () => {
 
       if (error) throw error;
 
-      setSelectedPlanId(data);
-      setPlanStatus("published");
-
+      setSelectedPlanId(null);
+setPlanStatus("published");
       setPlansMessage(
         "Plan and all selections published successfully!"
       );
