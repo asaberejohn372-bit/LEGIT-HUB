@@ -4141,7 +4141,7 @@ const createStyles = (theme) =>
     },
     planTypeSelectedText: { color: "#FFFFFF" },
     reviewInput: {
-      height: 50,
+      height: 75,
       borderWidth: 1,
       borderColor: theme.border,
       borderRadius: 7,
