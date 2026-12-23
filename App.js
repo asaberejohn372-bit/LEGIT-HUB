@@ -4569,14 +4569,6 @@ statusGuideCard: {
   padding: 16,
   marginBottom: 17,
 },
-     statusGuideCard: {
-      backgroundColor: theme.card,
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: 10,
-      padding: 16,
-      marginBottom: 17,
-    },
     statusGuideTitle: {
       color: theme.text,
       fontSize: 11,
