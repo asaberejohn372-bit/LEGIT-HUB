@@ -1474,30 +1474,10 @@ const editPlan = async (plan) => {
   {selection.prediction}
 </Text>
 
-{/* ODDS AND MATCH STATUS */}
-<View
-  style={{
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 9,
-  }}
->
-  <Text style={{ color: darkMode ? "#FFD166" : "#172033", fontSize: 12 }}>
-    Odds: {selection.selection_odds || selection.odds}
-  </Text>
-
-  <Text style={{color: darkMode ? "#AAB4C8" : "#64748B",  fontSize: 12 }}>
-    {selection.match_status || "Pending"}
-  </Text>
-</View>   
-        </View>
-      ))}
-
-
 {/* BOOKING CODE BUTTON */}
 {isFree || details?.locked === false ? (
   <TouchableOpacity
-    onPress={() => copyPlanBookingCode(bookingCode)}
+    onPress={() => copyPlanBookingCode(bookingCode, plan.id)}
     disabled={!bookingCode}
     style={{
       backgroundColor: "#4CBB17",
@@ -1507,20 +1487,55 @@ const editPlan = async (plan) => {
       alignItems: "center",
       justifyContent: "center",
       marginTop: 12,
-      minHeight: 58,
+      minHeight: 68,
       width: "100%",
       opacity: bookingCode ? 1 : 0.6,
     }}
   >
-    <Text
-      style={{
-        color: "#FFFFFF",
-        fontWeight: "900",
-        fontSize: 16,
-      }}
-    >
-      copy booking code
-    </Text>
+    {copiedBookingCodePlanId === plan.id ? (
+      <View style={{ alignItems: "center" }}>
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontWeight: "900",
+            fontSize: 16,
+          }}
+        >
+          ✓ Booking code copied!
+        </Text>
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontSize: 12,
+            marginTop: 5,
+          }}
+        >
+          Ready to paste
+        </Text>
+      </View>
+    ) : (
+      <View style={{ alignItems: "center" }}>
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontWeight: "900",
+            fontSize: 16,
+          }}
+        >
+          copy booking code
+        </Text>
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontWeight: "700",
+            fontSize: 13,
+            marginTop: 5,
+          }}
+        >
+          {bookingCode}
+        </Text>
+      </View>
+    )}
   </TouchableOpacity>
 ) : (
   <TouchableOpacity
@@ -1534,20 +1549,32 @@ const editPlan = async (plan) => {
       alignItems: "center",
       justifyContent: "center",
       marginTop: 12,
-      minHeight: 58,
+      minHeight: 68,
       width: "100%",
       opacity: paymentLoading ? 0.6 : 1,
     }}
   >
-    <Text
-      style={{
-        color: "#FFFFFF",
-        fontWeight: "900",
-        fontSize: 16,
-      }}
-    >
-      {paymentLoading ? "Please wait..." : "tap to subscribe bookings"}
-    </Text>
+    <View style={{ alignItems: "center" }}>
+      <Text
+        style={{
+          color: "#FFFFFF",
+          fontWeight: "900",
+          fontSize: 16,
+        }}
+      >
+        {paymentLoading ? "Please wait..." : "tap to subscribe bookings"}
+      </Text>
+      <Text
+        style={{
+          color: "#FFFFFF",
+          fontWeight: "700",
+          fontSize: 13,
+          marginTop: 5,
+        }}
+      >
+        {plan.currency || "GHS"} {Number(plan.price || 0).toFixed(2)}
+      </Text>
+    </View>
   </TouchableOpacity>
 )}
 
