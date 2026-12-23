@@ -1257,29 +1257,90 @@ const editPlan = async (plan) => {
           contentContainerStyle={styles.homeContainer}
           showsVerticalScrollIndicator={false}
         >
-          {/* WELCOME BANNER */}
-          <View style={styles.homeWelcome}>
-            <Text style={styles.homeBrand} numberOfLines={1}>
-              LEGIT <Text style={styles.homeBrandGold}>HUB</Text>
-            </Text>
+          
+{/* WELCOME BANNER */}
+<View
+  style={{
+    backgroundColor: "#102719",
+    borderWidth: 1,
+    borderColor: "#245235",
+    borderRadius: 18,
+    padding: 22,
+    marginBottom: 22,
+    overflow: "hidden",
+  }}
+>
+  <Text
+    style={{
+      color: "#FFFFFF",
+      fontSize: 29,
+      fontWeight: "900",
+      letterSpacing: 1,
+    }}
+    numberOfLines={1}
+  >
+    LEGIT <Text style={{ color: "#4ADE80" }}>HUB</Text>
+  </Text>
 
-            <View style={styles.homeAccentLine} />
+  <View
+    style={{
+      height: 4,
+      width: 65,
+      backgroundColor: "#4ADE80",
+      borderRadius: 5,
+      marginTop: 12,
+      marginBottom: 20,
+    }}
+  />
 
-            <Text style={styles.homeTagline}>
-              NO GUESSWORK.
-              {"\n"}
-              JUST SMART PICKS.
-            </Text>
+  <Text
+    style={{
+      color: "#FFFFFF",
+      fontSize: 27,
+      fontWeight: "900",
+      lineHeight: 35,
+    }}
+  >
+    NO GUESSWORK.
+    {"\n"}
+    <Text style={{ color: "#4ADE80" }}>
+      JUST SMART PICKS.
+    </Text>
+  </Text>
 
-            <Text style={styles.homeDescription}>
-              Discover exciting football predictions, explore our available
-              plans and unlock your next picks.
-            </Text>
+  <Text
+    style={{
+      color: "#C5D7C9",
+      fontSize: 14,
+      lineHeight: 22,
+      marginTop: 15,
+    }}
+  >
+    Discover exciting football predictions, explore our available
+    plans and unlock your next picks.
+  </Text>
 
-            <Text style={styles.homeResponsible}>
-              PREDICT SMART. PLAY RESPONSIBLY.
-            </Text>
-          </View>
+  <View
+    style={{
+      backgroundColor: "#16A34A",
+      paddingVertical: 13,
+      paddingHorizontal: 15,
+      borderRadius: 9,
+      marginTop: 20,
+      alignItems: "center",
+    }}
+  >
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 13,
+      }}
+    >
+      ⚽ PREDICT SMART. PLAY RESPONSIBLY.
+    </Text>
+  </View>
+</View>
 
 {/* PLAN SECTION */}
 <View style={styles.homeDateSection}>
