@@ -839,7 +839,7 @@ const startPaystackPayment = async (plan) => {
 
   try {
     const { data, error } = await supabase.functions.invoke(
-      "paystack-initialize",
+      "paystack-initialize-",
       {
         body: {
           plan_id: plan.id,
