@@ -4554,11 +4554,11 @@ previewButtonText: {
   backgroundColor: "#166534",
   borderColor: "#4ADE80",
 },
-    },
-    filterText: {
-      color: theme.muted,
-      fontSize: 10,
-      fontWeight: "900",
+filterText: {
+  color: theme.muted,
+  fontSize: 10,
+  fontWeight: "900",
+},
     },
     filterSelectedText: { color: "#FFFFFF" },
     statusGuideCard: {
