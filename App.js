@@ -1395,9 +1395,9 @@ const editPlan = async (plan) => {
     <View
       key={plan.id}
       style={{
-        backgroundColor: "#111827",
-        borderWidth: 1,
-        borderColor: "#168BFF",
+       backgroundColor: "#14251A",
+borderWidth: 1,
+borderColor: "#245235", 
         borderRadius: 12,
         padding: 15,
         marginBottom: 16,
@@ -1406,7 +1406,7 @@ const editPlan = async (plan) => {
       {/* PLAN TITLE */}
       <View
         style={{
-         backgroundColor: "#0047AB",
+         backgroundColor: "#166534",
           padding: 12,
           borderRadius: 8,
           marginBottom: 14,
@@ -1427,7 +1427,7 @@ const editPlan = async (plan) => {
       {/* PLAN TYPE */}
       <Text
         style={{
-          color: isFree ? "#35D07F" : "#FFD166",
+          color: isFree ? "#4ADE80" : "#86EFAC",
           fontWeight: "bold",
           marginBottom: 12,
         }}
