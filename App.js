@@ -1657,6 +1657,134 @@ borderColor: "#245235",
 </View>
 );
 })}
+
+{/* LEGIT HUB COMMUNITY SECTION */}
+<View
+  style={{
+    backgroundColor: "#0B1C12",
+    borderWidth: 1,
+    borderColor: "#245235",
+    borderRadius: 16,
+    padding: 20,
+    marginTop: 12,
+    marginBottom: 25,
+    alignItems: "center",
+  }}
+>
+  <Text
+    style={{
+      fontSize: 38,
+      marginBottom: 12,
+    }}
+  >
+    ⚽
+  </Text>
+
+  <Text
+    style={{
+      color: "#4ADE80",
+      fontSize: 23,
+      fontWeight: "900",
+      textAlign: "center",
+    }}
+  >
+    WELCOME TO THE HUB
+  </Text>
+
+  <Text
+    style={{
+      color: "#FFFFFF",
+      fontSize: 17,
+      fontWeight: "900",
+      textAlign: "center",
+      marginTop: 15,
+    }}
+  >
+    MORE THAN JUST PREDICTIONS.
+  </Text>
+
+  <Text
+    style={{
+      color: "#B7C9BA",
+      fontSize: 13,
+      textAlign: "center",
+      lineHeight: 21,
+      marginTop: 10,
+      marginBottom: 20,
+    }}
+  >
+    Join our football community and stay
+    connected with LEGIT HUB. Get updates,
+    support and more football action.
+  </Text>
+
+  <TouchableOpacity
+    onPress={() =>
+      Linking.openURL("https://t.me/BIGBLAKK25")
+    }
+    style={{
+      backgroundColor: "#166534",
+      paddingVertical: 15,
+      paddingHorizontal: 20,
+      borderRadius: 10,
+      width: "100%",
+      alignItems: "center",
+    }}
+  >
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 14,
+      }}
+    >
+      JOIN OUR TELEGRAM COMMUNITY
+    </Text>
+  </TouchableOpacity>
+
+  <Text
+    style={{
+      color: "#4ADE80",
+      fontSize: 12,
+      fontWeight: "bold",
+      marginTop: 12,
+    }}
+  >
+    @BIGBLAKK25
+  </Text>
+
+  <View
+    style={{
+      height: 1,
+      backgroundColor: "#245235",
+      width: "100%",
+      marginTop: 20,
+      marginBottom: 12,
+    }}
+  />
+
+  <Text
+    style={{
+      color: "#B7C9BA",
+      fontSize: 11,
+      textAlign: "center",
+    }}
+  >
+    LEGIT HUB © 2026
+  </Text>
+
+  <Text
+    style={{
+      color: "#B7C9BA",
+      fontSize: 10,
+      textAlign: "center",
+      marginTop: 5,
+    }}
+  >
+    18+ | PLAY RESPONSIBLY
+  </Text>
+</View>
+
 </ScrollView>
 )}
 
