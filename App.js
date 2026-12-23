@@ -24,6 +24,7 @@ export default function App() {
   const [screen, setScreen] = useState("home");
   const [username, setUsername] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
+  const [copiedBookingCodePlanId, setCopiedBookingCodePlanId] = useState(null);
   
 const [paymentLoading, setPaymentLoading] = useState(false);
 const [paymentReference, setPaymentReference] = useState("");
