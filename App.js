@@ -912,20 +912,28 @@ const startPaystackPayment = async (plan) => {
     }
   };
   
-        // COPY PLAN BOOKING CODE
-  const copyPlanBookingCode = async (code) => {
-    if (!code || !code.trim()) {
-      setPublicPlanMessage("No booking code is available.");
-      return;
-    }
+       
+// COPY PLAN BOOKING CODE
+const copyPlanBookingCode = async (code, planId) => {
+  if (!code || !code.trim()) {
+    setPublicPlanMessage("No booking code is available.");
+    return;
+  }
 
-    try {
-      await Clipboard.setStringAsync(code.trim());
-      setPublicPlanMessage("Booking code copied successfully!");
-    } catch (error) {
-      setPublicPlanMessage("Unable to copy booking code.");
-    }
-  };
+  try {
+    await Clipboard.setStringAsync(code.trim());
+
+    setCopiedBookingCodePlanId(planId);
+
+    setTimeout(() => {
+      setCopiedBookingCodePlanId(null);
+    }, 2500);
+
+  } catch (error) {
+    setPublicPlanMessage("Unable to copy booking code.");
+  }
+};
+
  
   // SAVE OR UPDATE A PLAN
   const savePlan = async () => {
