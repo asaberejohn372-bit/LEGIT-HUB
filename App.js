@@ -1671,14 +1671,87 @@ borderColor: "#245235",
     alignItems: "center",
   }}
 >
-  <Text
-    style={{
-      fontSize: 38,
-      marginBottom: 12,
-    }}
-  >
-    ⚽
-  </Text>
+{/* FOOTBALL PITCH */}
+<View
+  style={{
+    width: "100%",
+    height: 155,
+    backgroundColor: "#16852D",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+    borderRadius: 8,
+    marginBottom: 18,
+    overflow: "hidden",
+    justifyContent: "center",
+    alignItems: "center",
+  }}
+>
+  {/* PITCH STRIPES */}
+  <View style={{ position: "absolute", left: "16%", width: "14%", height: "100%", backgroundColor: "#219B38" }} />
+  <View style={{ position: "absolute", left: "44%", width: "12%", height: "100%", backgroundColor: "#219B38" }} />
+  <View style={{ position: "absolute", left: "72%", width: "14%", height: "100%", backgroundColor: "#219B38" }} />
+
+  {/* OUTER FIELD LINE */}
+  <View style={{
+    position: "absolute",
+    width: "94%",
+    height: "86%",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+  }} />
+
+  {/* HALF WAY LINE */}
+  <View style={{
+    position: "absolute",
+    height: "86%",
+    width: 2,
+    backgroundColor: "#FFFFFF",
+  }} />
+
+  {/* CENTRE CIRCLE */}
+  <View style={{
+    position: "absolute",
+    width: 65,
+    height: 65,
+    borderRadius: 40,
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+  }} />
+
+  {/* LEFT PENALTY BOX */}
+  <View style={{
+    position: "absolute",
+    left: "3%",
+    width: "15%",
+    height: "48%",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+  }} />
+
+  {/* RIGHT PENALTY BOX */}
+  <View style={{
+    position: "absolute",
+    right: "3%",
+    width: "15%",
+    height: "48%",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+  }} />
+
+  {/* STADIUM LIGHTS */}
+  <Text style={{
+    position: "absolute",
+    top: 5,
+    left: 8,
+    fontSize: 17,
+  }}>💡</Text>
+  <Text style={{
+    position: "absolute",
+    top: 5,
+    right: 8,
+    fontSize: 17,
+  }}>💡</Text>
+</View>
 
   <Text
     style={{
