@@ -847,7 +847,16 @@ const startPaystackPayment = async (plan) => {
       }
     );
 
-    if (error) throw error;
+    if (error) {
+  let errorMessage = error.message;
+
+  try {
+    const errorData = await error.context.json();
+    errorMessage = errorData.error || errorData.message || errorMessage;
+  } catch (e) {}
+
+  throw new Error(errorMessage);
+}
 
     if (!data?.authorization_url || !data?.reference) {
       throw new Error(
