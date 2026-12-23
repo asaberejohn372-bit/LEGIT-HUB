@@ -1462,98 +1462,103 @@ const editPlan = async (plan) => {
         </View>
       ))}
 
+
   {/* BOOKING CODE BUTTON */}
-{isFree ? (
-  <TouchableOpacity
-    onPress={() => copyPlanBookingCode(bookingCode)}
-    disabled={!bookingCode}
-    style={{
-      backgroundColor: "#4CBB17",
-      paddingVertical: 18,
-      paddingHorizontal: 16,
-      borderRadius: 10,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 12,
-      minHeight: 58,
-      width: "100%",
-      opacity: bookingCode ? 1 : 0.6,
-    }}
-  >
-    <Text
+  {isFree ? (
+    <TouchableOpacity
+      onPress={() => copyPlanBookingCode(bookingCode)}
+      disabled={!bookingCode}
       style={{
-        color: "#FFFFFF",
-        fontWeight: "900",
-        fontSize: 16,
+        backgroundColor: "#4CBB17",
+        paddingVertical: 18,
+        paddingHorizontal: 16,
+        borderRadius: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 12,
+        minHeight: 58,
+        width: "100%",
+        opacity: bookingCode ? 1 : 0.6,
       }}
     >
-   
-) : bookingCode ? (
-  <TouchableOpacity
-    onPress={() => copyPlanBookingCode(bookingCode)}
-    style={{
-      backgroundColor: "#4CBB17",
-      paddingVertical: 18,
-      paddingHorizontal: 16,
-      borderRadius: 10,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 12,
-      minHeight: 58,
-      width: "100%",
-    }}
-  >
-    <Text
-      style={{
-        color: "#FFFFFF",
-        fontWeight: "900",
-        fontSize: 16,
-      }}
-    >
-      copy booking code
-    </Text>
-  </TouchableOpacity>
-) : (
-  <TouchableOpacity
-    onPress={() => startPaystackPayment(plan)}
-    style={{
-      backgroundColor: "#4CBB17",
-      paddingVertical: 18,
-      paddingHorizontal: 16,
-      borderRadius: 10,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 12,
-      minHeight: 58,
-      width: "100%",
-    }}
-  >
-    <Text
-      style={{
-        color: "#FFFFFF",
-        fontWeight: "900",
-        fontSize: 16,
-      }}
-    >
-      tap to subscribe bookings
-    </Text>
-  </TouchableOpacity>
-)}
-    {/* RESPONSIBLE PLAY */}
-    <View style={styles.homeBottomNote}>
-      <Text style={styles.homeBottomTitle}>
-        PLAY RESPONSIBLY
+      <Text
+        style={{
+          color: "#FFFFFF",
+          fontWeight: "900",
+          fontSize: 16,
+        }}
+      >
+        copy booking code
       </Text>
-      <Text style={styles.homeBottomDescription}>
-        Predictions are for informational purposes. Football results
-        are uncertain. Only participate responsibly.
+    </TouchableOpacity>
+  ) : bookingCode ? (
+    <TouchableOpacity
+      onPress={() => copyPlanBookingCode(bookingCode)}
+      style={{
+        backgroundColor: "#4CBB17",
+        paddingVertical: 18,
+        paddingHorizontal: 16,
+        borderRadius: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 12,
+        minHeight: 58,
+        width: "100%",
+      }}
+    >
+      <Text
+        style={{
+          color: "#FFFFFF",
+          fontWeight: "900",
+          fontSize: 16,
+        }}
+      >
+        copy booking code
       </Text>
-        </View>
-    </View>
-  );
+    </TouchableOpacity>
+  ) : (
+    <TouchableOpacity
+      onPress={() => startPaystackPayment(plan)}
+      style={{
+        backgroundColor: "#4CBB17",
+        paddingVertical: 18,
+        paddingHorizontal: 16,
+        borderRadius: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 12,
+        minHeight: 58,
+        width: "100%",
+      }}
+    >
+      <Text
+        style={{
+          color: "#FFFFFF",
+          fontWeight: "900",
+          fontSize: 16,
+        }}
+      >
+        tap to subscribe bookings
+      </Text>
+    </TouchableOpacity>
+  )}
+
+{/* RESPONSIBLE PLAY */}
+<View style={styles.homeBottomNote}>
+  <Text style={styles.homeBottomTitle}>
+    PLAY RESPONSIBLY
+  </Text>
+  <Text style={styles.homeBottomDescription}>
+    Predictions are for informational purposes. Football results
+    are uncertain. Only participate responsibly.
+  </Text>
+</View>
+</View>
+);
 })}
 </ScrollView>
 )}
+
       {/* SIGN UP */}
       {screen === "signUp" && (
         <ScrollView
