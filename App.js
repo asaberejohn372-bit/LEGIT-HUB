@@ -4549,9 +4549,11 @@ previewButtonText: {
       borderRadius: 7,
       marginRight: 7,
     },
+    
     filterSelected: {
-      backgroundColor: "#17345C",
-      borderColor: "#087CFF",
+  backgroundColor: "#166534",
+  borderColor: "#4ADE80",
+},
     },
     filterText: {
       color: theme.muted,
