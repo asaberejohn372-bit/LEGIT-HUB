@@ -1487,9 +1487,7 @@ const editPlan = async (plan) => {
         fontSize: 16,
       }}
     >
-      copy booking code
-    </Text>
-  </TouchableOpacity>
+   
 ) : bookingCode ? (
   <TouchableOpacity
     onPress={() => copyPlanBookingCode(bookingCode)}
@@ -1513,7 +1511,11 @@ const editPlan = async (plan) => {
       }}
     >
       copy booking code
-onPress={() => startPaystackPayment(plan)}
+    </Text>
+  </TouchableOpacity>
+) : (
+  <TouchableOpacity
+    onPress={() => startPaystackPayment(plan)}
     style={{
       backgroundColor: "#4CBB17",
       paddingVertical: 18,
@@ -1537,6 +1539,7 @@ onPress={() => startPaystackPayment(plan)}
     </Text>
   </TouchableOpacity>
 )}
+
           
     {/* RESPONSIBLE PLAY */}
     <View style={styles.homeBottomNote}>
