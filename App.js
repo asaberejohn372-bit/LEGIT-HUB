@@ -1539,8 +1539,6 @@ const editPlan = async (plan) => {
     </Text>
   </TouchableOpacity>
 )}
-
-          
     {/* RESPONSIBLE PLAY */}
     <View style={styles.homeBottomNote}>
       <Text style={styles.homeBottomTitle}>
