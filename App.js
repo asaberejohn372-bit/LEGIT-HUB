@@ -1451,7 +1451,7 @@ borderColor: "#245235",
     {/* HORIZONTAL TEAM MATCH CARD */}
 <View
   style={{
-   backgroundColor: darkMode ? "#111827" : "#F1F5F9",
+   backgroundColor: darkMode ? "#0B1C12" : "#E8F2E9",
     borderRadius: 9,
     padding: 12,
     width: "100%",
@@ -1486,7 +1486,7 @@ borderColor: "#245235",
   {/* VS */}
   <Text
     style={{
-      color: darkMode ? "#FFD166" : "#0047AB",
+      color: darkMode ? "#4ADE80" : "#15803D",
       fontWeight: "bold",
       fontSize: 12,
       marginHorizontal: 8,
@@ -1529,7 +1529,7 @@ borderColor: "#245235",
 {/* SELECTED PICK */}
 <Text
   style={{
-    color: darkMode ? "#35B7FF" : "#0047AB",
+    color: darkMode ? "#4ADE80" : "#15803D",
     marginTop: 7,
     fontWeight: "600",
   }}
