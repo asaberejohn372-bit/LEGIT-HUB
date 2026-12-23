@@ -24,7 +24,9 @@ export default function App() {
   const [screen, setScreen] = useState("home");
   const [username, setUsername] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
-
+  
+const [paymentLoading, setPaymentLoading] = useState(false);
+const [paymentReference, setPaymentReference] = useState("");
   // RESTORE LOGIN SESSION AND ADMIN STATUS
   useEffect(() => {
     let mounted = true;
