@@ -1442,7 +1442,7 @@ borderColor: "#245235",
         <View
           key={selection.id || index}
           style={{
-            backgroundColor: darkMode ? "#1B2638" : "#FFFFFF",
+           backgroundColor: darkMode ? "#193322" : "#FFFFFF",
             padding: 12,
             borderRadius: 8,
             marginBottom: 9,
