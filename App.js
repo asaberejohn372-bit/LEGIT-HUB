@@ -4525,32 +4525,31 @@ previewButtonText: {
       marginRight: 7,
     },
     planCountNumber: {
-      color: theme.accent,
-      fontSize: 23,
-      fontWeight: "900",
-    },
-    planCountLabel: {
-      color: theme.muted,
-      fontSize: 8,
-      fontWeight: "900",
-      marginTop: 6,
-    },
-    filterRow: {
-      flexDirection: "row",
-      marginBottom: 20,
-    },
-    filterButton: {
-      flex: 1,
-      padding: 13,
-      alignItems: "center",
-      backgroundColor: theme.card,
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: 7,
-      marginRight: 7,
-    },
-    
-    filterSelected: {
+  color: theme.accent,
+  fontSize: 23,
+  fontWeight: "900",
+},
+planCountLabel: {
+  color: theme.muted,
+  fontSize: 8,
+  fontWeight: "900",
+  marginTop: 6,
+},
+filterRow: {
+  flexDirection: "row",
+  marginBottom: 20,
+},
+filterButton: {
+  flex: 1,
+  padding: 13,
+  alignItems: "center",
+  backgroundColor: theme.card,
+  borderWidth: 1,
+  borderColor: theme.border,
+  borderRadius: 7,
+  marginRight: 7,
+},
+filterSelected: {
   backgroundColor: "#166534",
   borderColor: "#4ADE80",
 },
@@ -4559,9 +4558,18 @@ filterText: {
   fontSize: 10,
   fontWeight: "900",
 },
-    },
-    filterSelectedText: { color: "#FFFFFF" },
-    statusGuideCard: {
+filterSelectedText: {
+  color: "#FFFFFF",
+},
+statusGuideCard: {
+  backgroundColor: theme.card,
+  borderWidth: 1,
+  borderColor: theme.border,
+  borderRadius: 10,
+  padding: 16,
+  marginBottom: 17,
+},
+     statusGuideCard: {
       backgroundColor: theme.card,
       borderWidth: 1,
       borderColor: theme.border,
