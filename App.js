@@ -170,29 +170,31 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
   });
 
   
+
 const theme = darkMode
   ? {
-      background: "#101A2C",
-      header: "#0B1220",
-      menu: "#111D30",
-      card: "#172338",
-      text: "#F1F5F9",
-      muted: "#A7B3C5",
-      border: "#293950",
-      accent: "#E9B949",
-      input: "#1C2B42",
+      background: "#07130D",
+      header: "#0B1C12",
+      menu: "#102719",
+      card: "#14251A",
+      text: "#FFFFFF",
+      muted: "#B7C9BA",
+      border: "#245235",
+      accent: "#4ADE80",
+      input: "#142B1C",
     }
   : {
-      background: "#E9EEF5",
-      header: "#F1F4F8",
-      menu: "#E8EDF4",
+      background: "#F0F7F1",
+      header: "#FFFFFF",
+      menu: "#E5F2E7",
       card: "#FFFFFF",
-      text: "#172033",
-      muted: "#64748B",
-      border: "#D5DDE8",
-      accent: "#B8860B",
-      input: "#E7ECF3",
+      text: "#172D1D",
+      muted: "#607565",
+      border: "#C9DEC9",
+      accent: "#15803D",
+      input: "#E8F2E9",
     };
+
 
   const styles = createStyles(theme);
 
