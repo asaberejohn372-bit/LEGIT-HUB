@@ -1293,6 +1293,12 @@ const editPlan = async (plan) => {
 
 {publicPlans.map((plan) => {
   const details = publicPlanDetailsById[plan.id];
+  console.log("PLAN ACCESS CHECK:", {
+  title: plan.title,
+  planType: plan.plan_type,
+  locked: details?.locked,
+  bookingCode: details?.booking_code,
+});
   const selections = details?.selections || [];
   const isFree = plan.plan_type === "free";
   const bookingCode = details?.booking_code;
