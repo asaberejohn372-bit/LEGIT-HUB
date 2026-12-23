@@ -776,6 +776,58 @@ useEffect(() => {
   loadPublicPlans();
 }, []);
   
+// VERIFY PAYSTACK PAYMENT WHEN CUSTOMER RETURNS
+useEffect(() => {
+  const verifyPaystackPayment = async () => {
+    try {
+      const returnUrl = await Linking.getInitialURL();
+
+      if (!returnUrl) return;
+
+      const url = new URL(returnUrl);
+      const reference =
+        url.searchParams.get("reference") ||
+        url.searchParams.get("trxref");
+
+      if (!reference) return;
+
+      setPaymentLoading(true);
+      setPublicPlanMessage("Verifying your payment...");
+
+      const { data, error } = await supabase.functions.invoke(
+        "paystack-verify",
+        {
+          body: { reference },
+        }
+      );
+
+      if (error) throw error;
+
+      if (!data?.success || !data?.plan_id) {
+        throw new Error(
+          data?.message || "Payment could not be verified."
+        );
+      }
+
+      setExpandedPlanId(data.plan_id);
+      await loadPublicPlans();
+
+      setPublicPlanMessage(
+        "Payment successful! Your plan is now unlocked."
+      );
+
+    } catch (error) {
+      setPublicPlanMessage(
+        error.message || "Payment verification failed."
+      );
+    } finally {
+      setPaymentLoading(false);
+    }
+  };
+
+  verifyPaystackPayment();
+}, []);
+
 // START PAYSTACK PAYMENT
 const startPaystackPayment = async (plan) => {
   if (paymentLoading) return;
@@ -1461,15 +1513,7 @@ const editPlan = async (plan) => {
       }}
     >
       copy booking code
-    </Text>
-  </TouchableOpacity>
-) : (
-  <TouchableOpacity
-    onPress={() =>
-      setPublicPlanMessage(
-        "Secure payment is not connected yet. Subscription will be available soon."
-      )
-    }
+onPress={() => startPaystackPayment(plan)}
     style={{
       backgroundColor: "#4CBB17",
       paddingVertical: 18,
