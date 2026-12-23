@@ -1463,85 +1463,62 @@ const editPlan = async (plan) => {
       ))}
 
 
-  {/* BOOKING CODE BUTTON */}
-  {isFree ? (
-    <TouchableOpacity
-      onPress={() => copyPlanBookingCode(bookingCode)}
-      disabled={!bookingCode}
+{/* BOOKING CODE BUTTON */}
+{isFree || details?.locked === false ? (
+  <TouchableOpacity
+    onPress={() => copyPlanBookingCode(bookingCode)}
+    disabled={!bookingCode}
+    style={{
+      backgroundColor: "#4CBB17",
+      paddingVertical: 18,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 12,
+      minHeight: 58,
+      width: "100%",
+      opacity: bookingCode ? 1 : 0.6,
+    }}
+  >
+    <Text
       style={{
-        backgroundColor: "#4CBB17",
-        paddingVertical: 18,
-        paddingHorizontal: 16,
-        borderRadius: 10,
-        alignItems: "center",
-        justifyContent: "center",
-        marginTop: 12,
-        minHeight: 58,
-        width: "100%",
-        opacity: bookingCode ? 1 : 0.6,
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 16,
       }}
     >
-      <Text
-        style={{
-          color: "#FFFFFF",
-          fontWeight: "900",
-          fontSize: 16,
-        }}
-      >
-        copy booking code
-      </Text>
-    </TouchableOpacity>
-  ) : bookingCode ? (
-    <TouchableOpacity
-      onPress={() => copyPlanBookingCode(bookingCode)}
+      copy booking code
+    </Text>
+  </TouchableOpacity>
+) : (
+  <TouchableOpacity
+    onPress={() => startPaystackPayment(plan)}
+    disabled={paymentLoading}
+    style={{
+      backgroundColor: "#4CBB17",
+      paddingVertical: 18,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 12,
+      minHeight: 58,
+      width: "100%",
+      opacity: paymentLoading ? 0.6 : 1,
+    }}
+  >
+    <Text
       style={{
-        backgroundColor: "#4CBB17",
-        paddingVertical: 18,
-        paddingHorizontal: 16,
-        borderRadius: 10,
-        alignItems: "center",
-        justifyContent: "center",
-        marginTop: 12,
-        minHeight: 58,
-        width: "100%",
+        color: "#FFFFFF",
+        fontWeight: "900",
+        fontSize: 16,
       }}
     >
-      <Text
-        style={{
-          color: "#FFFFFF",
-          fontWeight: "900",
-          fontSize: 16,
-        }}
-      >
-        copy booking code
-      </Text>
-    </TouchableOpacity>
-  ) : (
-    <TouchableOpacity
-      onPress={() => startPaystackPayment(plan)}
-      style={{
-        backgroundColor: "#4CBB17",
-        paddingVertical: 18,
-        paddingHorizontal: 16,
-        borderRadius: 10,
-        alignItems: "center",
-        justifyContent: "center",
-        marginTop: 12,
-        minHeight: 58,
-        width: "100%",
-      }}
-    >
-      <Text
-        style={{
-          color: "#FFFFFF",
-          fontWeight: "900",
-          fontSize: 16,
-        }}
-      >
-        tap to subscribe bookings
-      </Text>
-    </TouchableOpacity>
-  )}
+      {paymentLoading ? "Please wait..." : "tap to subscribe bookings"}
+    </Text>
+  </TouchableOpacity>
+)}
 
 {/* RESPONSIBLE PLAY */}
 <View style={styles.homeBottomNote}>
