@@ -848,15 +848,16 @@ const startPaystackPayment = async (plan) => {
     );
 
     if (error) {
-  let errorMessage = error.message;
+      let errorMessage = error.message;
 
-  try {
-    const errorData = await error.context.json();
-    errorMessage = errorData.error || errorData.message || errorMessage;
-  } catch (e) {}
+      try {
+        const errorData = await error.context.json();
+        errorMessage =
+          errorData.error || errorData.message || errorMessage;
+      } catch (e) {}
 
-  throw new Error(errorMessage);
-}
+      throw new Error(errorMessage);
+    }
 
     if (!data?.authorization_url || !data?.reference) {
       throw new Error(
@@ -866,16 +867,22 @@ const startPaystackPayment = async (plan) => {
 
     setPaymentReference(data.reference);
 
-    await Linking.openURL(data.authorization_url);
+    // REDIRECT WEBSITE TO PAYSTACK
+    if (typeof window !== "undefined") {
+      window.location.href = data.authorization_url;
+    } else {
+      await Linking.openURL(data.authorization_url);
+    }
 
   } catch (error) {
     setPublicPlanMessage(
       error.message || "Unable to start payment."
     );
-  } finally {
+
     setPaymentLoading(false);
   }
 };
+
 
   // OPEN A PLAN AND LOAD ITS DETAILS
   const openPublicPlan = async (plan) => {
