@@ -3918,87 +3918,87 @@ borderColor: "#245235",
   showsHorizontalScrollIndicator={false}
   style={{ borderWidth: 0 }}
 >
-          <View style={{ marginTop: 12, width: "100%" }}>
-              <View style={{
-                flexDirection: "row",
-                backgroundColor: "#102719",
-                padding: 10,
-                borderRadius: 8,
-              }}>
-                {["POS", "TEAM", "MP", "W", "D", "L", "GD", "PTS"].map((heading) => (
-                  <Text
-                    key={heading}
-                    style={{
-                      color: "#4ADE80",
-                      fontWeight: "bold",
-                      width: heading === "TEAM" ? 105 : 28,
-                      fontSize: 11,
-                    }}
-                  >
-                    {heading}
-                  </Text>
-                ))}
-              </View>
+      
+<View style={{ marginTop: 12, width: "100%" }}>
+  <View style={{
+    flexDirection: "row",
+    backgroundColor: darkMode ? "#102719" : "#E5F2E7",
+    paddingVertical: 10,
+    paddingHorizontal: 5,
+    borderRadius: 8,
+  }}>
+    {["POS", "TEAM", "MP", "W", "D", "L", "GD", "PTS"].map((heading) => (
+      <Text
+        key={heading}
+        style={{
+          color: darkMode ? "#4ADE80" : "#15803D",
+          fontWeight: "bold",
+          width: heading === "TEAM" ? 105 : 32,
+          fontSize: 10,
+          textAlign: "center",
+        }}
+      >
+        {heading}
+      </Text>
+    ))}
+  </View>
 
-              {leagueStandings.map((team) => (
-                <View
-                  key={team.team.id}
-                  style={{
-                    flexDirection: "row",
-                    padding: 11,
-                    borderBottomWidth: 1,
-                    borderBottomColor: "#245235",
-                    alignItems: "center",
-                  }}
-                >
-                  {[
-                    team.position,
-                    team.team.shortName || team.team.name,
-                    team.playedGames,
-                    team.won,
-                    team.draw,
-                    team.lost,
-                    team.goalDifference,
-                    team.points,
-                  ].map((value, index) => (
-                    <View
-                      key={index}
-                      style={{
-                        width: index === 1 ? 105 : 28,
-                        flexDirection: index === 1 ? "row" : "column",
-                        alignItems: "center",
-                      }}
-                    >
-                      {index === 1 && team.team.crest && (
-                        <Image
-                          source={{ uri: team.team.crest }}
-                          style={{
-                            width: 22,
-                            height: 22,
-                            marginRight: 7,
-                          }}
-                          resizeMode="contain"
-                        />
-                      )}
+  {leagueStandings.map((team) => (
+    <View
+      key={team.team.id}
+      style={{
+        flexDirection: "row",
+        paddingVertical: 9,
+        paddingHorizontal: 5,
+        borderBottomWidth: 1,
+        borderBottomColor: darkMode ? "#245235" : "#C9DEC9",
+        alignItems: "center",
+      }}
+    >
+      {[
+        team.position,
+        team.team.shortName || team.team.name,
+        team.playedGames,
+        team.won,
+        team.draw,
+        team.lost,
+        team.goalDifference,
+        team.points,
+      ].map((value, index) => (
+        <View
+          key={index}
+          style={{
+            width: index === 1 ? 105 : 32,
+            flexDirection: index === 1 ? "row" : "column",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          {index === 1 && team.team.crest && (
+            <Image
+              source={{ uri: team.team.crest }}
+              style={{ width: 18, height: 18, marginRight: 4 }}
+              resizeMode="contain"
+            />
+          )}
 
-                      <Text style={{
-                        color: darkMode ? "#FFFFFF" : "#172D1D",
-                        fontSize: 12,
-                        fontWeight: index === 7 ? "bold" : "normal",
-                      }}>
-                        {value}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-              ))}
-            </View>
-          </ScrollView>
-        )}
-      </View>
+          <Text
+            numberOfLines={1}
+            style={{
+              color: darkMode ? "#FFFFFF" : "#172D1D",
+              fontSize: 11,
+              fontWeight: index === 7 ? "bold" : "normal",
+              textAlign: "center",
+            }}
+          >
+            {value}
+          </Text>
+        </View>
+      ))}
     </View>
-  </ScrollView>
-)}
+  ))}
+</View>
+
 
      {/* FOOTER */}
 <View style={styles.footer}>
