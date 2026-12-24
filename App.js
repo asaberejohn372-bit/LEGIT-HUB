@@ -14,6 +14,7 @@ import {
   ScrollView,
   Linking,
   Alert,
+  Animated,
   Image,
 } from "react-native";
 
