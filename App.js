@@ -249,21 +249,21 @@ const menuItems = [
     setMenuOpen(false);
   };
 
-  const handleMenu = (item) => {
-    setMenuOpen(false);
+ const handleMenu = (item) => {
+  setMenuOpen(false);
 
-    if (item === "Admin") {
-      setEmail("");
-      setPassword("");
-      setShowPassword(false);
-      setScreen("adminLogin");
-    }
+  if (item === "Admin") {
+    setEmail("");
+    setPassword("");
+    setShowPassword(false);
+    setScreen("adminLogin");
+  }
 
-    if (item === "Create Account") openAuthScreen("signUp");
-    if (item === "Login") openAuthScreen("login");
-    if (item === "Support") setScreen("support");
-  };
-
+  if (item === "Create Account") openAuthScreen("signUp");
+  if (item === "Login") openAuthScreen("login");
+  if (item === "LEAGUE TABLES") setScreen("leagueTables");
+  if (item === "Support") setScreen("support");
+};
   const goHome = () => {
     setScreen("home");
     setMenuOpen(false);
