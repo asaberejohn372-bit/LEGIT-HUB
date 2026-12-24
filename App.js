@@ -567,6 +567,44 @@ const loadFootballFixtures = async () => {
     setFixturesLoading(false);
   }
 };
+  
+// LOAD LEAGUE STANDINGS
+const loadLeagueStandings = async (competition = selectedCompetition) => {
+  setStandingsLoading(true);
+  setStandingsError("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "football-standings",
+      {
+        body: { competition },
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    const table = data?.standings?.find(
+      (item) => item.type === "TOTAL"
+    )?.table;
+
+    setLeagueStandings(Array.isArray(table) ? table : []);
+
+    if (!Array.isArray(table) || table.length === 0) {
+      setStandingsError(
+        "No league standings available for this competition."
+      );
+    }
+  } catch (error) {
+    setLeagueStandings([]);
+    setStandingsError(
+      error.message || "Unable to load league standings."
+    );
+  } finally {
+    setStandingsLoading(false);
+  }
+};
+
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
   const query = teamSearchQuery.trim();
