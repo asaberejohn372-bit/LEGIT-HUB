@@ -742,6 +742,7 @@ const requestAiGeneration = async () => {
       const { data, error } = await supabase
         .from("plans")
         .select("id, title, plan_type, price, currency, status, created_at")
+        .neq("status", "archived")
         .order("created_at", { ascending: false });
 
       if (error) throw error;
