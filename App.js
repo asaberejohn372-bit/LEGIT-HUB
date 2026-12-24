@@ -151,6 +151,11 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
   // CUSTOMER TESTIMONIALS
 const [testimonials, setTestimonials] = useState([]);
 const [testimonialsLoading, setTestimonialsLoading] = useState(false);
+  const [testimonialName, setTestimonialName] = useState("");
+const [testimonialReview, setTestimonialReview] = useState("");
+const [testimonialRating, setTestimonialRating] = useState("5");
+const [testimonialMessage, setTestimonialMessage] = useState("");
+  const [adminTestimonials, setAdminTestimonials] = useState([]);
   const [expandedPlanId, setExpandedPlanId] = useState(null);
   const [publicPlanDetails, setPublicPlanDetails] = useState(null);
   const [publicPlanDetailsById, setPublicPlanDetailsById] = useState({});
@@ -213,32 +218,39 @@ const menuItems = [
   "Support",
 ];
   
-  const dashboardItems = [
-    {
-      title: "AI PREDICTION GENERATOR",
-      description: "Generate football predictions and review AI suggestions.",
-      icon: "✦",
-      screen: "aiGenerator",
-    },
-    {
-      title: "MANAGE PLANS",
-      description: "View, organize and manage free and paid plans.",
-      icon: "▤",
-      screen: "managePlans",
-    },
-    {
-      title: "REVIEW & PUBLISH",
-      description: "Review predictions, set booking codes and publish plans.",
-      icon: "✓",
-      screen: "reviewPlans",
-    },
-    {
-      title: "STATISTICS",
-      description: "View website activity and performance statistics.",
-      icon: "▥",
-      screen: "statistics",
-    },
-  ];
+  
+const dashboardItems = [
+  {
+    title: "AI PREDICTION GENERATOR",
+    description: "Generate football predictions and review AI suggestions.",
+    icon: "✦",
+    screen: "aiGenerator",
+  },
+  {
+    title: "MANAGE PLANS",
+    description: "View, organize and manage free and paid plans.",
+    icon: "▤",
+    screen: "managePlans",
+  },
+  {
+    title: "REVIEW & PUBLISH",
+    description: "Review predictions, set booking codes and publish plans.",
+    icon: "✓",
+    screen: "reviewPlans",
+  },
+  {
+    title: "STATISTICS",
+    description: "View website activity and performance statistics.",
+    icon: "▥",
+    screen: "statistics",
+  },
+  {
+    title: "CUSTOMER TESTIMONIALS",
+    description: "Add, approve and delete customer reviews.",
+    icon: "★",
+    screen: "manageTestimonials",
+  },
+];
 
   const clearAuthForm = () => {
     setFullName("");
