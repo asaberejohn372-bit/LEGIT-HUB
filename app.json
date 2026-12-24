@@ -1,14 +1,13 @@
+
 {
   "expo": {
     "name": "LEGIT HUB",
     "slug": "snack-158aeeb4-5f2c-431c-93fd-7a0d43773a80",
     "version": "1.0.0",
     "orientation": "portrait",
-  "userInterfaceStyle": "light",
-    "ios": {
-  "supportsTablet": true
-},
+    "userInterfaceStyle": "light",
     "icon": "./legit-hub-icon.png",
+    "ios": {
       "supportsTablet": true
     },
     "android": {
