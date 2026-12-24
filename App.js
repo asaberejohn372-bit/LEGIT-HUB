@@ -3914,7 +3914,7 @@ borderColor: "#245235",
         ) : (
           /* LEAGUE TABLE */
           <ScrollView horizontal showsHorizontalScrollIndicator={true}>
-            <View style={{ marginTop: 15, minWidth: 520 }}>
+           <View style={{ marginTop: 12, width: "100%" }}>
               <View style={{
                 flexDirection: "row",
                 backgroundColor: "#102719",
@@ -3927,7 +3927,7 @@ borderColor: "#245235",
                     style={{
                       color: "#4ADE80",
                       fontWeight: "bold",
-                      width: heading === "TEAM" ? 160 : 45,
+                      width: heading === "TEAM" ? 105 : 28,
                       fontSize: 11,
                     }}
                   >
@@ -3960,7 +3960,7 @@ borderColor: "#245235",
                     <View
                       key={index}
                       style={{
-                        width: index === 1 ? 160 : 45,
+                        width: index === 1 ? 105 : 28,
                         flexDirection: index === 1 ? "row" : "column",
                         alignItems: "center",
                       }}
