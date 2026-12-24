@@ -4276,20 +4276,31 @@ if (item.screen === "manageTestimonials") {
     </TouchableOpacity>
 
     <View style={styles.sectionPageCard}>
-      <Text style={styles.sectionPageTitle}>
-        WRITE A TESTIMONIAL
-      </Text>
+    <Text style={{
+  color: "#E9B949",
+  fontSize: 22,
+  fontWeight: "900",
+  textAlign: "center",
+}}>
+ 
+  WRITE A TESTIMONIAL
+</Text>
 
-      <Text style={styles.sectionPageDescription}>
-        Share your experience with the LEGIT HUB community.
-      </Text>
+<Text style={{
+  color: "#E9B949",
+  fontSize: 13,
+  textAlign: "center",
+  marginTop: 10,
+  marginBottom: 18,
+}}>
+  Share your experience with the LEGIT HUB community.
+</Text>
 
       <TextInput
         placeholder="Your name"
-        placeholderTextColor="#8FA394"
+        style={[styles.input, { color: "#E9B949" }]}
         value={testimonialName}
         onChangeText={setTestimonialName}
-        style={styles.input}
       />
 
       <TextInput
@@ -4298,12 +4309,12 @@ if (item.screen === "manageTestimonials") {
         value={testimonialReview}
         onChangeText={setTestimonialReview}
         multiline
-        style={[styles.input, { minHeight: 120, textAlignVertical: "top" }]}
+        style={[styles.input, { minHeight: 120, textAlignVertical: "top", color: "#E9B949" }]}
       />
 
-      <Text style={{ color: "#FFFFFF", marginBottom: 10 }}>
-        Your rating
-      </Text>
+      <Text style={{ color: "#E9B949", marginBottom: 10 }}>
+  Your rating
+</Text>
 
       <View style={{ flexDirection: "row", marginBottom: 18 }}>
         {[1, 2, 3, 4, 5].map((rating) => (
