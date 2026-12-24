@@ -25,6 +25,11 @@ export default function App() {
   const [username, setUsername] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
   const [copiedBookingCodePlanId, setCopiedBookingCodePlanId] = useState(null);
+  // LEAGUE TABLES
+const [selectedCompetition, setSelectedCompetition] = useState("PL");
+const [leagueStandings, setLeagueStandings] = useState([]);
+const [standingsLoading, setStandingsLoading] = useState(false);
+const [standingsError, setStandingsError] = useState("");
   
 const [paymentLoading, setPaymentLoading] = useState(false);
 const [paymentReference, setPaymentReference] = useState("");
