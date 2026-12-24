@@ -862,11 +862,12 @@ const loadTestimonials = async () => {
   }
 };
 
-// AUTOMATICALLY LOAD PUBLISHED PLANS WHEN WEBSITE OPENS
+// AUTOMATICALLY LOAD PLANS AND TESTIMONIALS
 useEffect(() => {
   loadPublicPlans();
+  loadTestimonials();
 }, []);
-  
+
 // VERIFY PAYSTACK PAYMENT WHEN CUSTOMER RETURNS
 useEffect(() => {
   const verifyPaystackPayment = async () => {
@@ -1747,6 +1748,7 @@ borderColor: "#245235",
 );
 })}
 
+
 {/* CUSTOMER TESTIMONIALS */}
 <View
   style={{
@@ -1759,85 +1761,98 @@ borderColor: "#245235",
     marginBottom: 25,
   }}
 >
-  <Text
-    style={{
-      color: "#E9B949",
-      fontSize: 12,
-      fontWeight: "900",
-      letterSpacing: 2,
-      textAlign: "center",
-    }}
-  >
+  <Text style={{
+    color: "#E9B949",
+    fontSize: 12,
+    fontWeight: "900",
+    letterSpacing: 2,
+    textAlign: "center",
+  }}>
     CUSTOMER TESTIMONIALS
   </Text>
 
-  <Text
-    style={{
-      color: "#FFFFFF",
-      fontSize: 21,
-      fontWeight: "900",
-      textAlign: "center",
-      marginTop: 8,
-    }}
-  >
+  <Text style={{
+    color: "#FFFFFF",
+    fontSize: 21,
+    fontWeight: "900",
+    textAlign: "center",
+    marginTop: 8,
+  }}>
     WHAT OUR CUSTOMERS SAY
   </Text>
 
-  <Text
-    style={{
-      color: "#B7C9BA",
-      fontSize: 12,
-      textAlign: "center",
-      marginTop: 8,
-      marginBottom: 20,
-    }}
-  >
+  <Text style={{
+    color: "#B7C9BA",
+    fontSize: 12,
+    textAlign: "center",
+    marginTop: 8,
+    marginBottom: 20,
+  }}>
     Real experiences from the LEGIT HUB community.
   </Text>
 
-  <View
-    style={{
-      backgroundColor: "#14251A",
-      borderWidth: 1,
-      borderColor: "#E9B949",
-      borderRadius: 12,
-      padding: 16,
-      marginBottom: 12,
-    }}
-  >
-    <Text style={{ color: "#E9B949", fontSize: 20 }}>
-      ★★★★★
+  {testimonialsLoading ? (
+    <Text style={{ color: "#FFFFFF", textAlign: "center" }}>
+      Loading customer reviews...
     </Text>
-    <Text
-      style={{
-        color: "#FFFFFF",
-        fontSize: 13,
-        lineHeight: 21,
-        marginTop: 10,
-      }}
-    >
-      Customer reviews will appear here once they are approved.
-    </Text>
-    <Text
-      style={{
-        color: "#4ADE80",
-        fontSize: 12,
-        fontWeight: "900",
-        marginTop: 12,
-      }}
-    >
-      LEGIT HUB CUSTOMER
-    </Text>
-  </View>
-
-  <Text
-    style={{
+  ) : testimonials.length === 0 ? (
+    <Text style={{
       color: "#B7C9BA",
-      fontSize: 10,
       textAlign: "center",
-    }}
-  >
-    Only genuine customer feedback will be displayed.
+      fontSize: 12,
+      padding: 15,
+    }}>
+      Customer reviews will appear here once approved.
+    </Text>
+  ) : (
+    testimonials.map((testimonial) => (
+      <View
+        key={testimonial.id}
+        style={{
+          backgroundColor: "#14251A",
+          borderWidth: 1,
+          borderColor: "#E9B949",
+          borderRadius: 12,
+          padding: 16,
+          marginBottom: 12,
+        }}
+      >
+        <Text style={{
+          color: "#E9B949",
+          fontSize: 19,
+        }}>
+          {"★".repeat(testimonial.rating)}
+          {"☆".repeat(5 - testimonial.rating)}
+        </Text>
+
+        <Text style={{
+          color: "#FFFFFF",
+          fontSize: 13,
+          lineHeight: 21,
+          marginTop: 10,
+        }}>
+          {testimonial.review_text}
+        </Text>
+
+        <Text style={{
+          color: "#4ADE80",
+          fontSize: 12,
+          fontWeight: "900",
+          marginTop: 12,
+        }}>
+          {testimonial.customer_name}
+        </Text>
+      </View>
+    ))
+  )}
+
+  <Text style={{
+    color: "#B7C9BA",
+    fontSize: 10,
+    textAlign: "center",
+    marginTop: 5,
+  }}>
+    Genuine customer feedback from LEGIT HUB.
   </Text>
 </View>
 
