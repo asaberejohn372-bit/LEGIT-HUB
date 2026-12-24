@@ -980,7 +980,18 @@ useEffect(() => {
   loadPublicPlans();
   loadTestimonials();
 }, []);
+// AUTOMATIC TESTIMONIAL SLIDER
+useEffect(() => {
+  if (testimonials.length <= 1) return;
 
+  const slider = setInterval(() => {
+    setTestimonialIndex((current) =>
+      (current + 1) % testimonials.length
+    );
+  }, 4000);
+
+  return () => clearInterval(slider);
+}, [testimonials]);
 // VERIFY PAYSTACK PAYMENT WHEN CUSTOMER RETURNS
 useEffect(() => {
   const verifyPaystackPayment = async () => {
