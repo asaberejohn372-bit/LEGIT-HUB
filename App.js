@@ -1946,6 +1946,14 @@ borderColor: "#245235",
   }}>
     Genuine customer feedback from LEGIT HUB.
   </Text>
+      <TouchableOpacity
+  style={[styles.primaryButton, { marginTop: 18 }]}
+  onPress={() => setScreen("writeTestimonial")}
+>
+  <Text style={styles.primaryButtonText}>
+    ✍️ WRITE A TESTIMONIAL
+  </Text>
+</TouchableOpacity>
 </View>
 
 {/* LEGIT HUB COMMUNITY SECTION */}
