@@ -4,8 +4,10 @@
     "slug": "snack-158aeeb4-5f2c-431c-93fd-7a0d43773a80",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": 
-    "userInterfaceStyle": "light",
+  "userInterfaceStyle": "light",
+    "ios": {
+  "supportsTablet": true
+},
     "icon": "./legit-hub-icon.png",
       "supportsTablet": true
     },
