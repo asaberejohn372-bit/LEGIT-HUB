@@ -1267,7 +1267,10 @@ const editPlan = async (plan) => {
       </View>
 {/* SIDE MENU */}
 {menuOpen && (
-  <View style={styles.menu}>
+ <ScrollView
+  style={styles.menu}
+  showsVerticalScrollIndicator={false}
+>
     <Text style={styles.menuHeading}>LEGIT HUB MENU</Text>
 {username !== "" && (
   <Text style={styles.menuUsername}>
@@ -1308,7 +1311,7 @@ const editPlan = async (plan) => {
       <Text style={styles.menuLink}>Logout</Text>
       <Text style={styles.arrow}>›</Text>
     </TouchableOpacity>
-  </View>
+  </ScrollView>
 )}
    
       {/* HOME */}
