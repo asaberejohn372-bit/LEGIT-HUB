@@ -3913,8 +3913,12 @@ borderColor: "#245235",
           </Text>
         ) : (
           /* LEAGUE TABLE */
-          <ScrollView horizontal showsHorizontalScrollIndicator={true}>
-           <View style={{ marginTop: 12, width: "100%" }}>
+         <ScrollView
+  horizontal
+  showsHorizontalScrollIndicator={false}
+  style={{ borderWidth: 0 }}
+>
+          <View style={{ marginTop: 12, width: "100%" }}>
               <View style={{
                 flexDirection: "row",
                 backgroundColor: "#102719",
@@ -3978,7 +3982,7 @@ borderColor: "#245235",
                       )}
 
                       <Text style={{
-                        color: "#FFFFFF",
+                        color: darkMode ? "#FFFFFF" : "#172D1D",
                         fontSize: 12,
                         fontWeight: index === 7 ? "bold" : "normal",
                       }}>
