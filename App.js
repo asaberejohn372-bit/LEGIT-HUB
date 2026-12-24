@@ -982,14 +982,14 @@ useEffect(() => {
   loadPublicPlans();
   loadTestimonials();
 }, []);
-// AUTOMATIC TESTIMONIAL SLIDER
+  // AUTOMATIC TESTIMONIAL SLIDER
 useEffect(() => {
   if (testimonials.length <= 1) return;
 
   const slider = setInterval(() => {
     Animated.timing(testimonialSlide, {
       toValue: -420,
-      duration: 1500,
+      duration: 2500,
       useNativeDriver: true,
     }).start(({ finished }) => {
       if (!finished) return;
@@ -998,15 +998,9 @@ useEffect(() => {
         (current + 1) % testimonials.length
       );
 
-      testimonialSlide.setValue(420);
-
-      Animated.timing(testimonialSlide, {
-        toValue: 0,
-        duration: 1500,
-        useNativeDriver: true,
-      }).start();
+      testimonialSlide.setValue(0);
     });
-  }, 4000);
+  }, 5000);
 
   return () => {
     clearInterval(slider);
@@ -1891,16 +1885,25 @@ borderColor: "#245235",
     }}>
       Customer reviews will appear here once approved.
     </Text>
-  ) : (
-   testimonials.slice(testimonialIndex, testimonialIndex + 1).map((testimonial) => (
-      <Animated.View
+ ) : (
+ <View style={{ overflow: "hidden" }}>
+ <Animated.View
+  style={{
+    flexDirection: "row",
+    width: "200%",
+    transform: [{ translateX: testimonialSlide }],
+  }}
+>
+  {testimonials.slice(testimonialIndex, testimonialIndex + 2).map((testimonial, index) => (
+      <View
         key={testimonial.id}
-        style={{transform: [{ translateX: testimonialSlide }],
+        style={{
           backgroundColor: "#14251A",
           borderWidth: 1,
           borderColor: "#E9B949",
           borderRadius: 12,
           padding: 16,
+          width: "50%",
           marginBottom: 12,
         }}
       >
@@ -1927,10 +1930,12 @@ borderColor: "#245235",
           fontWeight: "900",
           marginTop: 12,
         }}>
-          {testimonial.customer_name}
+        {testimonial.customer_name}
         </Text>
-      </Animated.View>
-    ))
+      </View>
+      ))
+ </Animated.View>
+ </View>
   )}
 
   <Text style={{
