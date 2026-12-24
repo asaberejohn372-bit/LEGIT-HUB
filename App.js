@@ -197,9 +197,14 @@ const theme = darkMode
 
 
   const styles = createStyles(theme);
-
-  const menuItems = ["Admin", "Create Account", "Login", "Support"];
-
+const menuItems = [
+  "Admin",
+  "Create Account",
+  "Login",
+  "LEAGUE TABLES",
+  "Support",
+];
+  
   const dashboardItems = [
     {
       title: "AI PREDICTION GENERATOR",
