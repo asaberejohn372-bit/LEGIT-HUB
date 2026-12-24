@@ -150,6 +150,7 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
   const [publicPlans, setPublicPlans] = useState([]);
   // CUSTOMER TESTIMONIALS
 const [testimonials, setTestimonials] = useState([]);
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
 const [testimonialsLoading, setTestimonialsLoading] = useState(false);
   const [testimonialName, setTestimonialName] = useState("");
 const [testimonialReview, setTestimonialReview] = useState("");
