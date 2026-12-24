@@ -2169,7 +2169,6 @@ borderColor: "#245235",
     18+ | PLAY RESPONSIBLY
   </Text>
 </View>
-
 </ScrollView>
 )}
 
