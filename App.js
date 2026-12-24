@@ -840,6 +840,28 @@ const loadPublicPlans = async () => {
     setPublicPlanLoading(false);
   }
 };
+  
+// LOAD APPROVED CUSTOMER TESTIMONIALS
+const loadTestimonials = async () => {
+  setTestimonialsLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from("testimonials")
+      .select("id, customer_name, review_text, rating, created_at")
+      .eq("approved", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    setTestimonials(data || []);
+  } catch (error) {
+    console.log("TESTIMONIAL ERROR:", error.message);
+  } finally {
+    setTestimonialsLoading(false);
+  }
+};
+
 // AUTOMATICALLY LOAD PUBLISHED PLANS WHEN WEBSITE OPENS
 useEffect(() => {
   loadPublicPlans();
