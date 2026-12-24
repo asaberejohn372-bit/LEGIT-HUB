@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "./lib/supabase";
 import * as Clipboard from "expo-clipboard";
 
@@ -152,6 +152,7 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
   // CUSTOMER TESTIMONIALS
 const [testimonials, setTestimonials] = useState([]);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const testimonialSlide = useRef(new Animated.Value(0)).current;
 const [testimonialsLoading, setTestimonialsLoading] = useState(false);
   const [testimonialName, setTestimonialName] = useState("");
 const [testimonialReview, setTestimonialReview] = useState("");
@@ -986,13 +987,32 @@ useEffect(() => {
   if (testimonials.length <= 1) return;
 
   const slider = setInterval(() => {
-    setTestimonialIndex((current) =>
-      (current + 1) % testimonials.length
-    );
+    Animated.timing(testimonialSlide, {
+      toValue: -420,
+      duration: 450,
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (!finished) return;
+
+      setTestimonialIndex((current) =>
+        (current + 1) % testimonials.length
+      );
+
+      testimonialSlide.setValue(420);
+
+      Animated.timing(testimonialSlide, {
+        toValue: 0,
+        duration: 450,
+        useNativeDriver: true,
+      }).start();
+    });
   }, 4000);
 
-  return () => clearInterval(slider);
-}, [testimonials]);
+  return () => {
+    clearInterval(slider);
+    testimonialSlide.stopAnimation();
+  };
+}, [testimonials.length, testimonialSlide]);
 // VERIFY PAYSTACK PAYMENT WHEN CUSTOMER RETURNS
 useEffect(() => {
   const verifyPaystackPayment = async () => {
