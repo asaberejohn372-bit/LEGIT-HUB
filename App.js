@@ -3881,6 +3881,10 @@ borderColor: "#245235",
     {leagueStandings.length} teams loaded successfully.
   </Text>
 )}
+    </View>
+    </View>
+ </ScrollView>
+ )}
 
 
      {/* FOOTER */}
