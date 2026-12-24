@@ -928,7 +928,35 @@ const addTestimonial = async () => {
     );
   }
 };
+// CUSTOMER SUBMITS TESTIMONIAL
+const submitCustomerTestimonial = async () => {
+  if (!testimonialName.trim() || !testimonialReview.trim()) {
+    setTestimonialMessage("Please enter your name and review.");
+    return;
+  }
 
+  try {
+    setTestimonialMessage("Submitting your review...");
+
+    const { error } = await supabase
+      .from("testimonials")
+      .insert({
+        customer_name: testimonialName.trim(),
+        review_text: testimonialReview.trim(),
+        rating: Number(testimonialRating),
+        approved: false,
+      });
+
+    if (error) throw error;
+
+    setTestimonialName("");
+    setTestimonialReview("");
+    setTestimonialRating("5");
+    setTestimonialMessage("Thank you! Your review is awaiting approval.");
+  } catch (error) {
+    setTestimonialMessage(error.message || "Unable to submit review.");
+  }
+};
 // APPROVE CUSTOMER TESTIMONIAL
 const approveTestimonial = async (id) => {
   try {
@@ -4237,7 +4265,80 @@ if (item.screen === "manageTestimonials") {
         </ScrollView>
       )}
 
-   
+   {/* WRITE CUSTOMER TESTIMONIAL */}
+{screen === "writeTestimonial" && (
+  <ScrollView contentContainerStyle={styles.sectionPage}>
+    <TouchableOpacity
+      style={styles.backButton}
+      onPress={goHome}
+    >
+      <Text style={styles.backText}>← Back to LEGIT HUB</Text>
+    </TouchableOpacity>
+
+    <View style={styles.sectionPageCard}>
+      <Text style={styles.sectionPageTitle}>
+        WRITE A TESTIMONIAL
+      </Text>
+
+      <Text style={styles.sectionPageDescription}>
+        Share your experience with the LEGIT HUB community.
+      </Text>
+
+      <TextInput
+        placeholder="Your name"
+        placeholderTextColor="#8FA394"
+        value={testimonialName}
+        onChangeText={setTestimonialName}
+        style={styles.input}
+      />
+
+      <TextInput
+        placeholder="Write your experience..."
+        placeholderTextColor="#8FA394"
+        value={testimonialReview}
+        onChangeText={setTestimonialReview}
+        multiline
+        style={[styles.input, { minHeight: 120, textAlignVertical: "top" }]}
+      />
+
+      <Text style={{ color: "#FFFFFF", marginBottom: 10 }}>
+        Your rating
+      </Text>
+
+      <View style={{ flexDirection: "row", marginBottom: 18 }}>
+        {[1, 2, 3, 4, 5].map((rating) => (
+          <TouchableOpacity
+            key={rating}
+            onPress={() => setTestimonialRating(String(rating))}
+            style={{ padding: 7 }}
+          >
+            <Text style={{
+              color: rating <= Number(testimonialRating) ? "#E9B949" : "#607565",
+              fontSize: 25,
+            }}>
+              ★
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      <TouchableOpacity
+        style={styles.primaryButton}
+        onPress={submitCustomerTestimonial}
+      >
+        <Text style={styles.primaryButtonText}>
+          SUBMIT MY TESTIMONIAL
+        </Text>
+      </TouchableOpacity>
+
+      {!!testimonialMessage && (
+        <Text style={{ color: "#E9B949", marginTop: 15 }}>
+          {testimonialMessage}
+        </Text>
+      )}
+    </View>
+  </ScrollView>
+)}
 {/* LEAGUE TABLES */}
 {screen === "leagueTables" && (
   <ScrollView contentContainerStyle={styles.sectionPage}>
