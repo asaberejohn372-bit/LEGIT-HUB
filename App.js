@@ -3867,15 +3867,21 @@ borderColor: "#245235",
                 LEAGUE STANDINGS
               </Text>
 
-              <Text style={styles.supportNote}>
-                Competition tables will appear here.
-                Select a competition to view team positions,
-                points, goals and other statistics.
-              </Text>
-            </View>
-          </View>
-        </ScrollView>
-      )}
+             
+{standingsLoading ? (
+  <Text style={styles.supportNote}>
+    Loading league standings...
+  </Text>
+) : standingsError ? (
+  <Text style={{ color: "#F87171", marginTop: 12 }}>
+    {standingsError}
+  </Text>
+) : (
+  <Text style={styles.supportNote}>
+    {leagueStandings.length} teams loaded successfully.
+  </Text>
+)}
+
 
      {/* FOOTER */}
 <View style={styles.footer}>
