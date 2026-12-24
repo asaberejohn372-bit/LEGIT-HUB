@@ -3866,6 +3866,10 @@ borderColor: "#245235",
               <Text style={styles.supportContactLabel}>
                 LEAGUE STANDINGS
               </Text>
+             </View>
+            </View>
+          </ScrollView>
+        )}
                 
 <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 12 }}>
   {[
