@@ -1892,10 +1892,10 @@ borderColor: "#245235",
       Customer reviews will appear here once approved.
     </Text>
   ) : (
-    testimonials.map((testimonial) => (
-      <View
+   testimonials.slice(testimonialIndex, testimonialIndex + 1).map((testimonial) => (
+      <Animated.View
         key={testimonial.id}
-        style={{
+        style={{transform: [{ translateX: testimonialSlide }],
           backgroundColor: "#14251A",
           borderWidth: 1,
           borderColor: "#E9B949",
@@ -1929,7 +1929,7 @@ borderColor: "#245235",
         }}>
           {testimonial.customer_name}
         </Text>
-      </View>
+      </Animated.View>
     ))
   )}
 
