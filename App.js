@@ -1722,6 +1722,100 @@ borderColor: "#245235",
 );
 })}
 
+{/* CUSTOMER TESTIMONIALS */}
+<View
+  style={{
+    backgroundColor: "#0B1C12",
+    borderWidth: 1,
+    borderColor: "#245235",
+    borderRadius: 16,
+    padding: 18,
+    marginTop: 12,
+    marginBottom: 25,
+  }}
+>
+  <Text
+    style={{
+      color: "#E9B949",
+      fontSize: 12,
+      fontWeight: "900",
+      letterSpacing: 2,
+      textAlign: "center",
+    }}
+  >
+    CUSTOMER TESTIMONIALS
+  </Text>
+
+  <Text
+    style={{
+      color: "#FFFFFF",
+      fontSize: 21,
+      fontWeight: "900",
+      textAlign: "center",
+      marginTop: 8,
+    }}
+  >
+    WHAT OUR CUSTOMERS SAY
+  </Text>
+
+  <Text
+    style={{
+      color: "#B7C9BA",
+      fontSize: 12,
+      textAlign: "center",
+      marginTop: 8,
+      marginBottom: 20,
+    }}
+  >
+    Real experiences from the LEGIT HUB community.
+  </Text>
+
+  <View
+    style={{
+      backgroundColor: "#14251A",
+      borderWidth: 1,
+      borderColor: "#E9B949",
+      borderRadius: 12,
+      padding: 16,
+      marginBottom: 12,
+    }}
+  >
+    <Text style={{ color: "#E9B949", fontSize: 20 }}>
+      ★★★★★
+    </Text>
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontSize: 13,
+        lineHeight: 21,
+        marginTop: 10,
+      }}
+    >
+      Customer reviews will appear here once they are approved.
+    </Text>
+    <Text
+      style={{
+        color: "#4ADE80",
+        fontSize: 12,
+        fontWeight: "900",
+        marginTop: 12,
+      }}
+    >
+      LEGIT HUB CUSTOMER
+    </Text>
+  </View>
+
+  <Text
+    style={{
+      color: "#B7C9BA",
+      fontSize: 10,
+      textAlign: "center",
+    }}
+  >
+    Only genuine customer feedback will be displayed.
+  </Text>
+</View>
+
 {/* LEGIT HUB COMMUNITY SECTION */}
 <View
   style={{
