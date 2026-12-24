@@ -1518,30 +1518,32 @@ const editPlan = async (plan) => {
       marginTop: 15,
     }}
   >
-    Discover exciting football predictions, explore our available
-    plans and unlock your next picks.
-  </Text>
-
-  <View
+    
+<View
+  style={{
+    backgroundColor: "#0B1C12",
+    borderWidth: 1,
+    borderColor: "#245235",
+    borderRadius: 12,
+    paddingVertical: 18,
+    paddingHorizontal: 15,
+    marginTop: 12,
+    marginBottom: 15,
+    alignItems: "center",
+    justifyContent: "center",
+  }}
+>
+  <Text
     style={{
-      backgroundColor: "#16A34A",
-      paddingVertical: 13,
-      paddingHorizontal: 15,
-      borderRadius: 9,
-      marginTop: 20,
-      alignItems: "center",
+      color: "#FFFFFF",
+      fontSize: 25,
+      fontWeight: "900",
+      textAlign: "center",
+      letterSpacing: 2,
     }}
   >
-    <Text
-      style={{
-        color: "#FFFFFF",
-        fontWeight: "900",
-        fontSize: 13,
-      }}
-    >
-      ⚽ PREDICT SMART. PLAY RESPONSIBLY.
-    </Text>
-  </View>
+    LEGIT HUB
+  </Text>
 </View>
 
 {/* PLAN SECTION */}
