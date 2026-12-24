@@ -3999,6 +3999,11 @@ borderColor: "#245235",
   ))}
 </View>
 </ScrollView>
+ )}
+   </View>
+    </View>
+    </ScrollView>
+   )}
 
      {/* FOOTER */}
 <View style={styles.footer}>
