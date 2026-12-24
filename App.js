@@ -604,7 +604,12 @@ const loadLeagueStandings = async (competition = selectedCompetition) => {
     setStandingsLoading(false);
   }
 };
-
+// AUTOMATIC LEAGUE TABLE LOADING
+useEffect(() => {
+  if (screen === "leagueTables") {
+    loadLeagueStandings(selectedCompetition);
+  }
+}, [screen, selectedCompetition]);
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
   const query = teamSearchQuery.trim();
