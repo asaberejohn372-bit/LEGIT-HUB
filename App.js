@@ -1459,75 +1459,15 @@ const editPlan = async (plan) => {
           contentContainerStyle={styles.homeContainer}
           showsVerticalScrollIndicator={false}
         >
-          
-{/* WELCOME BANNER */}
-<View
-  style={{
-    backgroundColor: "#102719",
-    borderWidth: 1,
-    borderColor: "#245235",
-    borderRadius: 18,
-    padding: 22,
-    marginBottom: 22,
-    overflow: "hidden",
-  }}
->
-  <Text
-    style={{
-      color: "#FFFFFF",
-      fontSize: 29,
-      fontWeight: "900",
-      letterSpacing: 1,
-    }}
-    numberOfLines={1}
-  >
-    LEGIT <Text style={{ color: "#4ADE80" }}>HUB</Text>
-  </Text>
-
-  <View
-    style={{
-      height: 4,
-      width: 65,
-      backgroundColor: "#4ADE80",
-      borderRadius: 5,
-      marginTop: 12,
-      marginBottom: 20,
-    }}
-  />
-
-  <Text
-    style={{
-      color: "#FFFFFF",
-      fontSize: 27,
-      fontWeight: "900",
-      lineHeight: 35,
-    }}
-  >
-    NO GUESSWORK.
-    {"\n"}
-    <Text style={{ color: "#4ADE80" }}>
-      JUST SMART PICKS.
-    </Text>
-  </Text>
-
-  <Text
-    style={{
-      color: "#C5D7C9",
-      fontSize: 14,
-      lineHeight: 22,
-      marginTop: 15,
-    }}
-  >
-    
+           {/* SHORT LEGIT HUB CARD */}
 <View
   style={{
     backgroundColor: "#0B1C12",
     borderWidth: 1,
     borderColor: "#245235",
     borderRadius: 12,
-    paddingVertical: 18,
+    paddingVertical: 15,
     paddingHorizontal: 15,
-    marginTop: 12,
     marginBottom: 15,
     alignItems: "center",
     justifyContent: "center",
