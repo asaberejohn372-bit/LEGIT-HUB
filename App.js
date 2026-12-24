@@ -874,6 +874,106 @@ const loadTestimonials = async () => {
   }
 };
 
+// LOAD ALL TESTIMONIALS FOR ADMIN
+const loadAdminTestimonials = async () => {
+  try {
+    const { data, error } = await supabase
+      .from("testimonials")
+      .select("id, customer_name, review_text, rating, approved, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    setAdminTestimonials(data || []);
+  } catch (error) {
+    setTestimonialMessage(
+      error.message || "Unable to load admin reviews."
+    );
+  }
+};
+
+// ADD CUSTOMER TESTIMONIAL
+const addTestimonial = async () => {
+  if (!testimonialName.trim() || !testimonialReview.trim()) {
+    setTestimonialMessage("Enter the customer name and review.");
+    return;
+  }
+
+  try {
+    setTestimonialMessage("Saving review...");
+
+    const { error } = await supabase
+      .from("testimonials")
+      .insert({
+        customer_name: testimonialName.trim(),
+        review_text: testimonialReview.trim(),
+        rating: Number(testimonialRating),
+        approved: false,
+      });
+
+    if (error) throw error;
+
+    setTestimonialName("");
+    setTestimonialReview("");
+    setTestimonialRating("5");
+    setTestimonialMessage("Review added successfully. Awaiting approval.");
+
+    await loadAdminTestimonials();
+  } catch (error) {
+    setTestimonialMessage(
+      error.message || "Unable to save review."
+    );
+  }
+};
+
+// APPROVE CUSTOMER TESTIMONIAL
+const approveTestimonial = async (id) => {
+  try {
+    const { error } = await supabase
+      .from("testimonials")
+      .update({ approved: true })
+      .eq("id", id);
+
+    if (error) throw error;
+
+    await loadAdminTestimonials();
+    await loadTestimonials();
+
+    setTestimonialMessage("Customer review approved successfully.");
+  } catch (error) {
+    setTestimonialMessage(
+      error.message || "Unable to approve review."
+    );
+  }
+};
+
+ // DELETE CUSTOMER TESTIMONIAL
+const deleteTestimonial = async (id) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this review?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { error } = await supabase
+      .from("testimonials")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    await loadAdminTestimonials();
+    await loadTestimonials();
+
+    setTestimonialMessage("Review deleted successfully.");
+  } catch (error) {
+    setTestimonialMessage(
+      error.message || "Unable to delete review."
+    );
+  }
+};
+
 // AUTOMATICALLY LOAD PLANS AND TESTIMONIALS
 useEffect(() => {
   loadPublicPlans();
@@ -2409,7 +2509,157 @@ borderColor: "#245235",
           </View>
         </ScrollView>
       )}
+{/* MANAGE CUSTOMER TESTIMONIALS */}
+{screen === "manageTestimonials" && isAdmin && (
+  <ScrollView contentContainerStyle={styles.sectionPage}>
+    <TouchableOpacity
+      style={styles.backButton}
+      onPress={() => setScreen("adminDashboard")}
+    >
+      <Text style={styles.backText}>← Back to Admin Dashboard</Text>
+    </TouchableOpacity>
 
+    <Text style={{
+      color: "#E9B949",
+      fontSize: 20,
+      fontWeight: "900",
+      marginBottom: 18,
+    }}>
+      CUSTOMER TESTIMONIALS
+    </Text>
+
+    <TextInput
+      placeholder="Customer name"
+      placeholderTextColor="#8FA394"
+      value={testimonialName}
+      onChangeText={setTestimonialName}
+      style={styles.input}
+    />
+
+    <TextInput
+      placeholder="Customer review"
+      placeholderTextColor="#8FA394"
+      value={testimonialReview}
+      onChangeText={setTestimonialReview}
+      multiline
+      style={[styles.input, { minHeight: 100, textAlignVertical: "top" }]}
+    />
+
+    <Text style={{ color: "#FFFFFF", marginBottom: 10 }}>
+      Customer rating
+    </Text>
+
+    <View style={{ flexDirection: "row", marginBottom: 18 }}>
+      {[1, 2, 3, 4, 5].map((rating) => (
+        <TouchableOpacity
+          key={rating}
+          onPress={() => setTestimonialRating(String(rating))}
+          style={{ padding: 7 }}
+        >
+          <Text style={{
+            color: rating <= Number(testimonialRating) ? "#E9B949" : "#607565",
+            fontSize: 25,
+          }}>
+            ★
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+
+    <TouchableOpacity
+      style={styles.primaryButton}
+      onPress={addTestimonial}
+    >
+      <Text style={styles.primaryButtonText}>ADD CUSTOMER REVIEW</Text>
+    </TouchableOpacity>
+
+    {!!testimonialMessage && (
+      <Text style={{ color: "#E9B949", marginVertical: 12 }}>
+        {testimonialMessage}
+      </Text>
+    )}
+
+    <Text style={{
+      color: "#FFFFFF",
+      fontSize: 17,
+      fontWeight: "900",
+      marginTop: 25,
+      marginBottom: 15,
+    }}>
+      ALL CUSTOMER REVIEWS
+    </Text>
+
+    {adminTestimonials.map((item) => (
+      <View
+        key={item.id}
+        style={{
+          backgroundColor: "#14251A",
+          borderWidth: 1,
+          borderColor: "#245235",
+          borderRadius: 12,
+          padding: 15,
+          marginBottom: 12,
+        }}
+      >
+        <Text style={{ color: "#E9B949", fontSize: 17 }}>
+          {"★".repeat(item.rating)}
+          {"☆".repeat(5 - item.rating)}
+        </Text>
+
+        <Text style={{
+          color: "#FFFFFF",
+          fontWeight: "900",
+          marginTop: 8,
+        }}>
+          {item.customer_name}
+        </Text>
+
+        <Text style={{ color: "#B7C9BA", marginTop: 6 }}>
+          {item.review_text}
+        </Text>
+
+        <Text style={{
+          color: item.approved ? "#4ADE80" : "#E9B949",
+          fontWeight: "900",
+          marginTop: 10,
+        }}>
+          {item.approved ? "APPROVED" : "PENDING APPROVAL"}
+        </Text>
+
+        <View style={{ flexDirection: "row", marginTop: 12 }}>
+          {!item.approved && (
+            <TouchableOpacity
+              onPress={() => approveTestimonial(item.id)}
+              style={{
+                backgroundColor: "#16A34A",
+                padding: 10,
+                borderRadius: 8,
+                marginRight: 10,
+              }}
+            >
+              <Text style={{ color: "#FFFFFF", fontWeight: "900" }}>
+                APPROVE
+              </Text>
+            </TouchableOpacity>
+          )}
+
+          <TouchableOpacity
+            onPress={() => deleteTestimonial(item.id)}
+            style={{
+              backgroundColor: "#991B1B",
+              padding: 10,
+              borderRadius: 8,
+            }}
+          >
+            <Text style={{ color: "#FFFFFF", fontWeight: "900" }}>
+              DELETE
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    ))}
+  </ScrollView>
+)}
       {/* ADMIN DASHBOARD */}
      {screen === "adminDashboard" && isAdmin && (
         <ScrollView contentContainerStyle={styles.dashboardContainer}>
@@ -2454,7 +2704,9 @@ borderColor: "#245235",
         setReviewSelections([]);
         setAiSelections([]);
       }
-
+if (item.screen === "manageTestimonials") {
+  loadAdminTestimonials();
+}
       setScreen(item.screen);
     }}
   >
