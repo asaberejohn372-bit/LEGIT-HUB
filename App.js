@@ -3866,26 +3866,86 @@ borderColor: "#245235",
               <Text style={styles.supportContactLabel}>
                 LEAGUE STANDINGS
               </Text>
-
+                
+<View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 12 }}>
+  {[
+    { code: "PL", name: "Premier League" },
+    { code: "PD", name: "La Liga" },
+    { code: "BL1", name: "Bundesliga" },
+    { code: "SA", name: "Serie A" },
+    { code: "FL1", name: "Ligue 1" },
+    { code: "PPL", name: "Primeira Liga" },
+    { code: "CL", name: "Champions League" },
+  ].map((league) => (
+    <TouchableOpacity
+      key={league.code}
+      onPress={() => setSelectedCompetition(league.code)}
+      style={{
+        backgroundColor:
+          selectedCompetition === league.code ? "#16A34A" : "#102719",
+        padding: 10,
+        borderRadius: 8,
+        marginRight: 8,
+        marginBottom: 8,
+      }}
+    >
+      <Text style={{ color: "#FFFFFF", fontWeight: "bold", fontSize: 12 }}>
+        {league.name}
+      </Text>
+    </TouchableOpacity>
+  ))}
+</View>
              
-{standingsLoading ? (
-  <Text style={styles.supportNote}>
-    Loading league standings...
-  </Text>
-) : standingsError ? (
-  <Text style={{ color: "#F87171", marginTop: 12 }}>
-    {standingsError}
-  </Text>
-) : (
-  <Text style={styles.supportNote}>
-    {leagueStandings.length} teams loaded successfully.
-  </Text>
-)}
-    </View>
-    </View>
- </ScrollView>
- )}
+{!standingsLoading && !standingsError && (
+  <ScrollView horizontal showsHorizontalScrollIndicator={true}>
+    <View style={{ marginTop: 15, minWidth: 520 }}>
+      <View style={{
+        flexDirection: "row",
+        backgroundColor: "#102719",
+        padding: 10,
+        borderRadius: 8,
+      }}>
+        {["POS", "TEAM", "MP", "W", "D", "L", "GD", "PTS"].map((heading) => (
+          <Text key={heading} style={{
+            color: "#4ADE80",
+            fontWeight: "bold",
+            width: heading === "TEAM" ? 160 : 45,
+            fontSize: 11,
+          }}>
+            {heading}
+          </Text>
+        ))}
+      </View>
 
+      {leagueStandings.map((team) => (
+        <View
+          key={team.team.id}
+          style={{
+            flexDirection: "row",
+            padding: 11,
+            borderBottomWidth: 1,
+            borderBottomColor: "#245235",
+            alignItems: "center",
+          }}
+        >
+          {[team.position, team.team.shortName || team.team.name,
+            team.playedGames, team.won, team.draw, team.lost,
+            team.goalDifference, team.points
+          ].map((value, index) => (
+            <Text key={index} style={{
+              color: "#FFFFFF",
+              width: index === 1 ? 160 : 45,
+              fontSize: 12,
+              fontWeight: index === 7 ? "bold" : "normal",
+            }}>
+              {value}
+            </Text>
+          ))}
+        </View>
+      ))}
+    </View>
+  </ScrollView>
+)}
 
      {/* FOOTER */}
 <View style={styles.footer}>
