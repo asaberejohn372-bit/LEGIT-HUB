@@ -3829,10 +3829,9 @@ borderColor: "#245235",
         </ScrollView>
       )}
 
-      {/* FOOTER */}
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>LEGIT HUB © 2026</Text>
-      </View>
+     {/* FOOTER */}
+<View style={styles.footer}>
+</View>
     </SafeAreaView>
   );
 }
