@@ -148,6 +148,9 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
   const [plans, setPlans] = useState([]);
     // PUBLIC PLANS
   const [publicPlans, setPublicPlans] = useState([]);
+  // CUSTOMER TESTIMONIALS
+const [testimonials, setTestimonials] = useState([]);
+const [testimonialsLoading, setTestimonialsLoading] = useState(false);
   const [expandedPlanId, setExpandedPlanId] = useState(null);
   const [publicPlanDetails, setPublicPlanDetails] = useState(null);
   const [publicPlanDetailsById, setPublicPlanDetailsById] = useState({});
