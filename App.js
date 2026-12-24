@@ -989,7 +989,7 @@ useEffect(() => {
   const slider = setInterval(() => {
     Animated.timing(testimonialSlide, {
       toValue: -420,
-      duration: 450,
+      duration: 1500,
       useNativeDriver: true,
     }).start(({ finished }) => {
       if (!finished) return;
@@ -1002,7 +1002,7 @@ useEffect(() => {
 
       Animated.timing(testimonialSlide, {
         toValue: 0,
-        duration: 450,
+        duration: 1500,
         useNativeDriver: true,
       }).start();
     });
