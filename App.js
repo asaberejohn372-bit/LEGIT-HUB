@@ -604,11 +604,18 @@ const loadLeagueStandings = async (competition = selectedCompetition) => {
     setStandingsLoading(false);
   }
 };
-// AUTOMATIC LEAGUE TABLE LOADING
+// AUTOMATIC LEAGUE TABLE REFRESH
 useEffect(() => {
-  if (screen === "leagueTables") {
+  if (screen !== "leagueTables") return;
+
+  loadLeagueStandings(selectedCompetition);
+
+  const refreshInterval = setInterval(() => {
     loadLeagueStandings(selectedCompetition);
-  }
+  }, 5 * 60 * 1000);
+
+  return () => clearInterval(refreshInterval);
+}, [screen, selectedCompetition]);
 }, [screen, selectedCompetition]);
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
