@@ -616,7 +616,7 @@ useEffect(() => {
 
   return () => clearInterval(refreshInterval);
 }, [screen, selectedCompetition]);
-}, [screen, selectedCompetition]);
+
   // SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
   const query = teamSearchQuery.trim();
