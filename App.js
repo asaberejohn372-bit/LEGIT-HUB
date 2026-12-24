@@ -1933,7 +1933,7 @@ borderColor: "#245235",
         {testimonial.customer_name}
         </Text>
       </View>
-      ))
+      ))}
  </Animated.View>
  </View>
   )}
