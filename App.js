@@ -3793,6 +3793,42 @@ borderColor: "#245235",
         </ScrollView>
       )}
 
+      {/* LEAGUE TABLES */}
+      {screen === "leagueTables" && (
+        <ScrollView contentContainerStyle={styles.sectionPage}>
+          <TouchableOpacity style={styles.backButton} onPress={goHome}>
+            <Text style={styles.backText}>← Back to LEGIT HUB</Text>
+          </TouchableOpacity>
+
+          <View style={styles.sectionPageCard}>
+            <View style={styles.adminIcon}>
+              <Text style={styles.adminIconText}>🏆</Text>
+            </View>
+
+            <Text style={styles.sectionPageTitle}>
+              FOOTBALL LEAGUE TABLES
+            </Text>
+
+            <Text style={styles.sectionPageDescription}>
+              Follow your favourite competitions and check
+              team positions throughout the season.
+            </Text>
+
+            <View style={styles.supportContactBox}>
+              <Text style={styles.supportContactLabel}>
+                LEAGUE STANDINGS
+              </Text>
+
+              <Text style={styles.supportNote}>
+                Competition tables will appear here.
+                Select a competition to view team positions,
+                points, goals and other statistics.
+              </Text>
+            </View>
+          </View>
+        </ScrollView>
+      )}
+
       {/* FOOTER */}
       <View style={styles.footer}>
         <Text style={styles.footerText}>LEGIT HUB © 2026</Text>
