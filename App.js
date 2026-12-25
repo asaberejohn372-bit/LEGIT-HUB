@@ -884,7 +884,38 @@ const loadTestimonials = async () => {
     setTestimonialsLoading(false);
   }
 };
+// SEND CUSTOMER NOTIFICATION
+const sendNotification = async () => {
+  if (!notificationTitle.trim() || !notificationMessage.trim()) {
+    alert("Please enter a title and message.");
+    return;
+  }
 
+  try {
+    const { data: userData } = await supabase.auth.getUser();
+
+    if (!userData?.user) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const { error } = await supabase
+      .from("notifications")
+      .insert({
+        title: notificationTitle.trim(),
+        message: notificationMessage.trim(),
+        target_user_id: null,
+      });
+
+    if (error) throw error;
+
+    alert("Notification sent successfully!");
+    setNotificationTitle("");
+    setNotificationMessage("");
+  } catch (error) {
+    alert(error.message || "Could not send notification.");
+  }
+};
 // LOAD ALL TESTIMONIALS FOR ADMIN
 const loadAdminTestimonials = async () => {
   try {
