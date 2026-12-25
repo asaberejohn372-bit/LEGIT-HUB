@@ -2812,6 +2812,47 @@ if (item.screen === "manageTestimonials") {
         </ScrollView>
       )}
 
+{/* MANAGE NOTIFICATIONS */}
+{screen === "manageNotifications" && (
+  <ScrollView contentContainerStyle={{ padding: 20 }}>
+    <TouchableOpacity onPress={goHome}>
+      <Text style={{ color: "#E9B949", marginBottom: 20 }}>
+        ← Back
+      </Text>
+    </TouchableOpacity>
+
+    <Text style={{ color: "#FFFFFF", fontSize: 23, fontWeight: "900", marginBottom: 20 }}>
+      SEND NOTIFICATIONS 🔔
+    </Text>
+
+    <TextInput
+      placeholder="Notification title"
+      placeholderTextColor="#8A9A8D"
+      value={notificationTitle}
+      onChangeText={setNotificationTitle}
+      style={{ backgroundColor: "#101A2C", color: "#FFFFFF", padding: 14, borderRadius: 10, marginBottom: 12 }}
+    />
+
+    <TextInput
+      placeholder="Write your announcement"
+      placeholderTextColor="#8A9A8D"
+      value={notificationMessage}
+      onChangeText={setNotificationMessage}
+      multiline
+      style={{ backgroundColor: "#101A2C", color: "#FFFFFF", padding: 14, borderRadius: 10, minHeight: 110, marginBottom: 15, textAlignVertical: "top" }}
+    />
+
+    <TouchableOpacity
+      onPress={sendNotification}
+      style={{ backgroundColor: "#E9B949", padding: 15, borderRadius: 10, alignItems: "center" }}
+    >
+      <Text style={{ color: "#070B14", fontWeight: "900" }}>
+        SEND TO CUSTOMERS
+      </Text>
+    </TouchableOpacity>
+  </ScrollView>
+)}
+
 {/* FIXTURE & PREDICTION MANAGER */}
 {screen === "aiGenerator" && (
   <ScrollView
