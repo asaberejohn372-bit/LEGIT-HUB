@@ -1584,10 +1584,8 @@ const editPlan = async (plan) => {
     loadNotifications();
   }}
   style={{ padding: 10, marginRight: 8 }}
->
-  style={{ padding: 10, marginRight: 8 }}
->
-  <View>
+> 
+   <View>
     <Text style={{ fontSize: 23, color: "#E9B949" }}>
       🔔
     </Text>
