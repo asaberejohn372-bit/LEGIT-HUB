@@ -1602,6 +1602,8 @@ const editPlan = async (plan) => {
     )}
   </View>
 </TouchableOpacity>
+</View>
+
 {/* SIDE MENU */}
 {menuOpen && (
  <ScrollView
