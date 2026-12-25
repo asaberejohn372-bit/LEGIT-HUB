@@ -91,7 +91,9 @@ const [paymentReference, setPaymentReference] = useState("");
 
       await loadUserSession(data.session);
     };
-
+if (data.session) {
+  await loadNotifications(false);
+}
     restoreSession();
 
     const {
@@ -867,7 +869,7 @@ const loadPublicPlans = async () => {
   }
 };
   // LOAD CUSTOMER NOTIFICATIONS
-const loadNotifications = async () => {
+const loadNotifications = async (markAsRead = true) => {
   setNotificationsLoading(true);
 
   try {
@@ -881,7 +883,7 @@ const loadNotifications = async () => {
 );
 
 setUnreadNotifications(unreadItems.length);
-if (unreadItems.length > 0) {
+if (markAsRead && unreadItems.length > 0) {
   const { error: markReadError } = await supabase
     .from("notification_reads")
     .insert(
@@ -894,7 +896,6 @@ if (unreadItems.length > 0) {
   if (markReadError) throw markReadError;
 }
 
-setUnreadNotifications(0);
     const { data, error } = await supabase
       .from("notifications")
       .select("id, title, message, created_at")
