@@ -90,10 +90,11 @@ const [paymentReference, setPaymentReference] = useState("");
       }
 
       await loadUserSession(data.session);
-    };
-if (data.session) {
+      if (data.session) {
   await loadNotifications(false);
 }
+    };
+
     restoreSession();
 
     const {
