@@ -871,15 +871,62 @@ const loadNotifications = async () => {
   setNotificationsLoading(true);
 
   try {
+    const { data: userData } = await supabase.auth.getUser();
+    const userId = userData?.user?.id;
+
+    if (!userId) {
+      setNotifications([]);
+     const unreadItems = notificationList.filter(
+  item => !readIds.has(item.id)
+);
+
+setUnreadNotifications(unreadItems.length);
+if (unreadItems.length > 0) {
+  const { error: markReadError } = await supabase
+    .from("notification_reads")
+    .insert(
+      unreadItems.map(item => ({
+        notification_id: item.id,
+        user_id: userId,
+      }))
+    );
+
+  if (markReadError) throw markReadError;
+}
+
+setUnreadNotifications(0);
     const { data, error } = await supabase
       .from("notifications")
-      .select("id, title, message, is_read, created_at")
-   .gte("created_at", new Date(Date.now() - 30 * 60 * 1000).toISOString())
-.order("created_at", { ascending: false });
+      .select("id, title, message, created_at")
+      .gte("created_at", new Date(Date.now() - 30 * 60 * 1000).toISOString())
+      .order("created_at", { ascending: false });
 
     if (error) throw error;
 
-    setNotifications(data || []);
+    const notificationList = data || [];
+    setNotifications(notificationList);
+
+    if (notificationList.length === 0) {
+      setUnreadNotifications(0);
+      return;
+    }
+
+    const { data: readData, error: readError } = await supabase
+      .from("notification_reads")
+      .select("notification_id")
+      .eq("user_id", userId)
+      .in("notification_id", notificationList.map(item => item.id));
+
+    if (readError) throw readError;
+
+    const readIds = new Set(
+      (readData || []).map(item => item.notification_id)
+    );
+
+    setUnreadNotifications(
+      notificationList.filter(item => !readIds.has(item.id)).length
+    );
+
   } catch (error) {
     console.log("Notification loading error:", error.message);
   } finally {
@@ -1511,25 +1558,42 @@ const editPlan = async (plan) => {
             LEGIT <Text style={styles.gold}>HUB</Text>
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity
+    <TouchableOpacity
   onPress={() => {
-  setScreen("notifications");
-  loadNotifications();
-}}
+    setScreen("notifications");
+    loadNotifications();
+  }}
   style={{ padding: 10, marginRight: 8 }}
 >
-  <Text style={{ fontSize: 23, color: "#E9B949" }}>
-    🔔
-  </Text>
-</TouchableOpacity>
+  <View>
+    <Text style={{ fontSize: 23, color: "#E9B949" }}>
+      🔔
+    </Text>
 
-        <TouchableOpacity
-          style={styles.menuButton}
-          onPress={() => setMenuOpen(!menuOpen)}
-        >
-          <Text style={styles.menuIcon}>{menuOpen ? "✕" : "☰"}</Text>
-        </TouchableOpacity>
+    {unreadNotifications > 0 && (
+      <View style={{
+        position: "absolute",
+        top: -5,
+        right: -7,
+        backgroundColor: "#FF3030",
+        minWidth: 18,
+        height: 18,
+        borderRadius: 9,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 4,
+      }}>
+        <Text style={{
+          color: "#FFFFFF",
+          fontSize: 10,
+          fontWeight: "900",
+        }}>
+          {unreadNotifications}
+        </Text>
       </View>
+    )}
+  </View>
+</TouchableOpacity>
 {/* SIDE MENU */}
 {menuOpen && (
  <ScrollView
