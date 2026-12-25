@@ -1576,7 +1576,8 @@ const editPlan = async (plan) => {
     </TouchableOpacity>
   </ScrollView>
 )}
-   {/* NOTIFICATIONS */}
+
+{/* NOTIFICATIONS */}
 {screen === "notifications" && (
   <ScrollView contentContainerStyle={{ padding: 20 }}>
     <TouchableOpacity onPress={goHome}>
@@ -1589,24 +1590,66 @@ const editPlan = async (plan) => {
       color: "#FFFFFF",
       fontSize: 23,
       fontWeight: "900",
-      marginBottom: 10,
+      marginBottom: 20,
     }}>
       NOTIFICATIONS 🔔
     </Text>
 
-    <View style={{
-      backgroundColor: "#14251A",
-      borderRadius: 12,
-      padding: 20,
-      borderWidth: 1,
-      borderColor: "#245235",
-    }}>
+    {notificationsLoading ? (
       <Text style={{ color: "#B7C9BA", textAlign: "center" }}>
-        No notifications yet. Updates from LEGIT HUB will appear here.
+        Loading notifications...
       </Text>
-    </View>
+    ) : notifications.length === 0 ? (
+      <View style={{
+        backgroundColor: "#14251A",
+        borderRadius: 12,
+        padding: 20,
+        borderWidth: 1,
+        borderColor: "#245235",
+      }}>
+        <Text style={{ color: "#B7C9BA", textAlign: "center" }}>
+          No notifications yet. Updates from LEGIT HUB will appear here.
+        </Text>
+      </View>
+    ) : (
+      notifications.map((item) => (
+        <View
+          key={item.id}
+          style={{
+            backgroundColor: "#14251A",
+            borderRadius: 12,
+            padding: 16,
+            borderWidth: 1,
+            borderColor: "#245235",
+            marginBottom: 12,
+          }}
+        >
+          <Text style={{
+            color: "#E9B949",
+            fontSize: 17,
+            fontWeight: "900",
+            marginBottom: 8,
+          }}>
+            {item.title}
+          </Text>
+
+          <Text style={{ color: "#FFFFFF", fontSize: 15, lineHeight: 22 }}>
+            {item.message}
+          </Text>
+
+          <Text style={{
+            color: "#8FA99A",
+            fontSize: 11,
+            marginTop: 10,
+          }}>
+            {new Date(item.created_at).toLocaleString()}
+          </Text>
+        </View>
+      ))
+    )}
   </ScrollView>
 )}
+
       {/* HOME */}
       {screen === "home" && (
         <ScrollView
