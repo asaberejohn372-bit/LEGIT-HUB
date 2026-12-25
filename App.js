@@ -873,7 +873,8 @@ const loadNotifications = async () => {
     const { data, error } = await supabase
       .from("notifications")
       .select("id, title, message, is_read, created_at")
-      .order("created_at", { ascending: false });
+   .gte("created_at", new Date(Date.now() - 30 * 60 * 1000).toISOString())
+.order("created_at", { ascending: false });
 
     if (error) throw error;
 
