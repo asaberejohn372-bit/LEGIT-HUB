@@ -1565,12 +1565,26 @@ const editPlan = async (plan) => {
           <Text style={styles.logo} numberOfLines={1}>
             LEGIT <Text style={styles.gold}>HUB</Text>
           </Text>
-        </TouchableOpacity>
-    <TouchableOpacity
+     </TouchableOpacity>
+
+{/* MENU BUTTON */}
+<TouchableOpacity
+  onPress={() => setMenuOpen(!menuOpen)}
+  style={{ padding: 10 }}
+>
+  <Text style={{ fontSize: 27, color: "#E9B949", fontWeight: "900" }}>
+    ☰
+  </Text>
+</TouchableOpacity>
+
+{/* NOTIFICATION BUTTON */}
+<TouchableOpacity
   onPress={() => {
     setScreen("notifications");
     loadNotifications();
   }}
+  style={{ padding: 10, marginRight: 8 }}
+>
   style={{ padding: 10, marginRight: 8 }}
 >
   <View>
