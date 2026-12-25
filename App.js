@@ -1510,7 +1510,10 @@ const editPlan = async (plan) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
-  onPress={() => setScreen("notifications")}
+  onPress={() => {
+  setScreen("notifications");
+  loadNotifications();
+}}
   style={{ padding: 10, marginRight: 8 }}
 >
   <Text style={{ fontSize: 23, color: "#E9B949" }}>
