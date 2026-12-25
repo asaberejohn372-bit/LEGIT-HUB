@@ -253,8 +253,14 @@ const dashboardItems = [
     icon: "★",
     screen: "manageTestimonials",
   },
+  {
+    title: "SEND NOTIFICATIONS",
+    description: "Send announcements and updates to customers.",
+    icon: "🔔",
+    screen: "manageNotifications",
+  },
 ];
-
+  
   const clearAuthForm = () => {
     setFullName("");
     setEmail("");
