@@ -865,7 +865,25 @@ const loadPublicPlans = async () => {
     setPublicPlanLoading(false);
   }
 };
-  
+  // LOAD CUSTOMER NOTIFICATIONS
+const loadNotifications = async () => {
+  setNotificationsLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from("notifications")
+      .select("id, title, message, is_read, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    setNotifications(data || []);
+  } catch (error) {
+    console.log("Notification loading error:", error.message);
+  } finally {
+    setNotificationsLoading(false);
+  }
+};
 // LOAD APPROVED CUSTOMER TESTIMONIALS
 const loadTestimonials = async () => {
   setTestimonialsLoading(true);
