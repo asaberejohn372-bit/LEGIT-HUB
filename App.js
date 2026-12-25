@@ -26,6 +26,7 @@ export default function App() {
   const [username, setUsername] = useState("");
   const [notifications, setNotifications] = useState([]);
 const [notificationsLoading, setNotificationsLoading] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
   const [copiedBookingCodePlanId, setCopiedBookingCodePlanId] = useState(null);
   // LEAGUE TABLES
