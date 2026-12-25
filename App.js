@@ -869,7 +869,7 @@ const loadPublicPlans = async () => {
     setPublicPlanLoading(false);
   }
 };
-  // LOAD CUSTOMER NOTIFICATIONS
+ // LOAD CUSTOMER NOTIFICATIONS
 const loadNotifications = async (markAsRead = true) => {
   setNotificationsLoading(true);
 
@@ -879,28 +879,17 @@ const loadNotifications = async (markAsRead = true) => {
 
     if (!userId) {
       setNotifications([]);
-     const unreadItems = notificationList.filter(
-  item => !readIds.has(item.id)
-);
-
-setUnreadNotifications(unreadItems.length);
-if (markAsRead && unreadItems.length > 0) {
-  const { error: markReadError } = await supabase
-    .from("notification_reads")
-    .insert(
-      unreadItems.map(item => ({
-        notification_id: item.id,
-        user_id: userId,
-      }))
-    );
-
-  if (markReadError) throw markReadError;
-}
+      setUnreadNotifications(0);
+      return;
+    }
 
     const { data, error } = await supabase
       .from("notifications")
       .select("id, title, message, created_at")
-      .gte("created_at", new Date(Date.now() - 30 * 60 * 1000).toISOString())
+      .gte(
+        "created_at",
+        new Date(Date.now() - 30 * 60 * 1000).toISOString()
+      )
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -925,9 +914,26 @@ if (markAsRead && unreadItems.length > 0) {
       (readData || []).map(item => item.notification_id)
     );
 
-    setUnreadNotifications(
-      notificationList.filter(item => !readIds.has(item.id)).length
+    const unreadItems = notificationList.filter(
+      item => !readIds.has(item.id)
     );
+
+    setUnreadNotifications(unreadItems.length);
+
+    if (markAsRead && unreadItems.length > 0) {
+      const { error: markReadError } = await supabase
+        .from("notification_reads")
+        .insert(
+          unreadItems.map(item => ({
+            notification_id: item.id,
+            user_id: userId,
+          }))
+        );
+
+      if (markReadError) throw markReadError;
+
+      setUnreadNotifications(0);
+    }
 
   } catch (error) {
     console.log("Notification loading error:", error.message);
