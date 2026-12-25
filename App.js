@@ -1450,6 +1450,14 @@ const editPlan = async (plan) => {
             LEGIT <Text style={styles.gold}>HUB</Text>
           </Text>
         </TouchableOpacity>
+        <TouchableOpacity
+  onPress={() => setScreen("notifications")}
+  style={{ padding: 10, marginRight: 8 }}
+>
+  <Text style={{ fontSize: 23, color: "#E9B949" }}>
+    🔔
+  </Text>
+</TouchableOpacity>
 
         <TouchableOpacity
           style={styles.menuButton}
@@ -1506,7 +1514,37 @@ const editPlan = async (plan) => {
     </TouchableOpacity>
   </ScrollView>
 )}
-   
+   {/* NOTIFICATIONS */}
+{screen === "notifications" && (
+  <ScrollView contentContainerStyle={{ padding: 20 }}>
+    <TouchableOpacity onPress={goHome}>
+      <Text style={{ color: "#E9B949", fontSize: 16, marginBottom: 20 }}>
+        ← Back to Home
+      </Text>
+    </TouchableOpacity>
+
+    <Text style={{
+      color: "#FFFFFF",
+      fontSize: 23,
+      fontWeight: "900",
+      marginBottom: 10,
+    }}>
+      NOTIFICATIONS 🔔
+    </Text>
+
+    <View style={{
+      backgroundColor: "#14251A",
+      borderRadius: 12,
+      padding: 20,
+      borderWidth: 1,
+      borderColor: "#245235",
+    }}>
+      <Text style={{ color: "#B7C9BA", textAlign: "center" }}>
+        No notifications yet. Updates from LEGIT HUB will appear here.
+      </Text>
+    </View>
+  </ScrollView>
+)}
       {/* HOME */}
       {screen === "home" && (
         <ScrollView
