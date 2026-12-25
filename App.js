@@ -24,6 +24,8 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [screen, setScreen] = useState("home");
   const [username, setUsername] = useState("");
+  const [notifications, setNotifications] = useState([]);
+const [notificationsLoading, setNotificationsLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [copiedBookingCodePlanId, setCopiedBookingCodePlanId] = useState(null);
   // LEAGUE TABLES
