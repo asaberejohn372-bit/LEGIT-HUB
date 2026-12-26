@@ -2226,9 +2226,9 @@ const statusLabel =
       {/* BOOKING CODE BUTTON */}
       {isFree || details?.locked === false ? (
         <TouchableOpacity
-          onPress={() =>
-            copyPlanBookingCode(bookingCode, plan.id)
-          }
+         onPress={() =>
+  copyPlanBookingCode(bookingCode, plan.id, isFree)
+}
           disabled={!bookingCode}
           style={{
             backgroundColor: isFree ? "#FFFF3F" : "#48CAE4",
