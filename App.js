@@ -154,7 +154,8 @@ const [manualAwayTeam, setManualAwayTeam] = useState(null);
   // DATABASE PLAN MANAGEMENT STATE
   const [plans, setPlans] = useState([]);
     // PUBLIC PLANS
-  const [publicPlans, setPublicPlans] = useState([]);
+const [publicPlans, setPublicPlans] = useState([]);
+const [planSubscriberCounts, setPlanSubscriberCounts] = useState({});
   // CUSTOMER TESTIMONIALS
 const [testimonials, setTestimonials] = useState([]);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
