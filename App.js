@@ -2145,7 +2145,7 @@ const statusLabel =
           }
           disabled={!bookingCode}
           style={{
-            backgroundColor: "#FFFF3F",
+            backgroundColor: isFree ? "#FFFF3F" : "#48CAE4",
             paddingVertical: 18,
             paddingHorizontal: 12,
             borderRadius: 12,
@@ -2160,7 +2160,7 @@ const statusLabel =
         >
           <Text
             style={{
-              color: "#172033",
+              color: "#06304A",
               fontWeight: "900",
               fontSize: 16,
               textAlign: "center",
