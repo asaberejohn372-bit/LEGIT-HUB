@@ -1959,178 +1959,144 @@ const editPlan = async (plan) => {
         </Text>
       </View>
 
-      {/* MATCHES */}
-      {selections.map((selection, index) => {
-        const hasScore =
-          selection.home_score !== null &&
-          selection.home_score !== undefined &&
-          selection.away_score !== null &&
-          selection.away_score !== undefined;
+{/* MATCHES */}
+{selections.map((selection, index) => {
+  const hasScore =
+    selection.home_score !== null &&
+    selection.home_score !== undefined &&
+    selection.away_score !== null &&
+    selection.away_score !== undefined;
 
-        return (
-          <View
-            key={selection.id || index}
-            style={{
-              paddingHorizontal: 13,
-              paddingVertical: 14,
-              borderBottomWidth:
-                index === selections.length - 1 ? 0 : 1,
-              borderBottomColor: "#29466B",
-            }}
-          >
-            {/* HORIZONTAL MATCH LINE */}
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                width: "100%",
-              }}
-            >
-              {/* HOME TEAM */}
-              <View
-                style={{
-                  flex: 1,
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "flex-end",
-                }}
-              >
-                <Text
-                  style={{
-                    color: "#FFFFFF",
-                    fontSize: 14,
-                    fontWeight: "800",
-                    flexShrink: 1,
-                    textAlign: "right",
-                  }}
-                  numberOfLines={2}
-                >
-                  {selection.home_team || "Home Team"}
-                </Text>
+  const matchStatus = String(
+    selection.match_status || "SCHEDULED"
+  ).toUpperCase();
 
-                {selection.home_team_crest ? (
-                  <Image
-                    source={{ uri: selection.home_team_crest }}
-                    style={{
-                      width: 29,
-                      height: 29,
-                      marginLeft: 7,
-                    }}
-                    resizeMode="contain"
-                  />
-                ) : null}
-              </View>
+  const statusLabel =
+    matchStatus === "LIVE"
+      ? "LIVE"
+      : matchStatus === "HALF-TIME"
+      ? "HALF-TIME"
+      : matchStatus === "FULL-TIME"
+      ? "FULL-TIME"
+      : matchStatus;
 
-              {/* SCORE OR VS */}
-              <View
-                style={{
-                  backgroundColor: "#243B5B",
-                  borderRadius: 9,
-                  paddingHorizontal: 10,
-                  paddingVertical: 6,
-                  marginHorizontal: 9,
-                  minWidth: 55,
-                  alignItems: "center",
-                }}
-              >
-                <Text
-                  style={{
-                    color: "#FFFFFF",
-                    fontSize: 16,
-                    fontWeight: "900",
-                  }}
-                >
-                  {hasScore
-                    ? `${selection.home_score} - ${selection.away_score}`
-                    : "VS"}
-                </Text>
-              </View>
+  const statusColor =
+    matchStatus === "LIVE"
+      ? "#22C55E"
+      : matchStatus === "FULL-TIME"
+      ? "#48CAE4"
+      : matchStatus === "HALF-TIME"
+      ? "#FACC15"
+      : "#B8CBE3";
 
-              {/* AWAY TEAM */}
-              <View
-                style={{
-                  flex: 1,
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "flex-start",
-                }}
-              >
-                {selection.away_team_crest ? (
-                  <Image
-                    source={{ uri: selection.away_team_crest }}
-                    style={{
-                      width: 29,
-                      height: 29,
-                      marginRight: 7,
-                    }}
-                    resizeMode="contain"
-                  />
-                ) : null}
+  return (
+    <View
+      key={selection.id || index}
+      style={{
+        paddingHorizontal: 13,
+        paddingVertical: 14,
+        borderBottomWidth:
+          index === selections.length - 1 ? 0 : 1,
+        borderBottomColor: "#29466B",
+      }}
+    >
+      {/* MATCH STATUS ABOVE SCORE */}
+      <Text
+        style={{
+          color: statusColor,
+          fontSize: 12,
+          fontWeight: "900",
+          textAlign: "center",
+          marginBottom: 9,
+        }}
+      >
+        {statusLabel}
+      </Text>
 
-                <Text
-                  style={{
-                    color: "#FFFFFF",
-                    fontSize: 14,
-                    fontWeight: "800",
-                    flexShrink: 1,
-                  }}
-                  numberOfLines={2}
-                >
-                  {selection.away_team || "Away Team"}
-                </Text>
-              </View>
-            </View>
-       {/* PREDICTION AND RESULT */}
-  <View
-  style={{
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 13,
-    gap: 8,
-  }}
->
-  <Text
-    style={{
-      color: "#B8CBE3",
-      fontSize: 14,
-      fontWeight: "700",
-      textAlign: "center",
-    }}
-  >
-    {selection.prediction}
-  </Text>
+      {/* TEAMS AND SCORE */}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontSize: 13,
+            fontWeight: "800",
+            flex: 1,
+            textAlign: "center",
+          }}
+        >
+          {selection.home_team}
+        </Text>
 
-  {String(selection.settlement_status || "").toLowerCase() === "won" ? (
-    <Text style={{
-      color: "#22C55E",
-      fontSize: 20,
-      fontWeight: "900",
-    }}>
-      ✓
-    </Text>
-  ) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
-    <Text style={{
-      color: "#EF4444",
-      fontSize: 20,
-      fontWeight: "900",
-    }}>
-      ✕
-    </Text>
-  ) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
-    <Text style={{
-      color: "#94A3B8",
-      fontSize: 13,
-      fontWeight: "900",
-    }}>
-      VOID
-    </Text>
-  ) : null}
-</View>
-          </View>
-        );
-      })}
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontSize: 20,
+            fontWeight: "900",
+            marginHorizontal: 12,
+          }}
+        >
+          {hasScore
+            ? `${selection.home_score} : ${selection.away_score}`
+            : "VS"}
+        </Text>
+
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontSize: 13,
+            fontWeight: "800",
+            flex: 1,
+            textAlign: "center",
+          }}
+        >
+          {selection.away_team}
+        </Text>
+      </View>
+
+      {/* PREDICTION AND RESULT */}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          marginTop: 13,
+          gap: 8,
+        }}
+      >
+        <Text
+          style={{
+            color: "#B8CBE3",
+            fontSize: 14,
+            fontWeight: "700",
+            textAlign: "center",
+          }}
+        >
+          {selection.prediction}
+        </Text>
+
+        {String(selection.settlement_status || "").toLowerCase() === "won" ? (
+          <Text style={{ color: "#22C55E", fontSize: 20, fontWeight: "900" }}>
+            ✓
+          </Text>
+        ) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
+          <Text style={{ color: "#EF4444", fontSize: 20, fontWeight: "900" }}>
+            ✕
+          </Text>
+        ) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
+          <Text style={{ color: "#94A3B8", fontSize: 13, fontWeight: "900" }}>
+            VOID
+          </Text>
+        ) : null}
+      </View>
+    </View>
+  );
+})}
 
       {/* BOOKING CODE BUTTON */}
       {isFree || details?.locked === false ? (
