@@ -4322,28 +4322,7 @@ if (item.screen === "manageTestimonials") {
                   }}
                 />
 
-                <Text style={styles.fieldLabel}>ODDS</Text>
-                <TextInput
-                  style={styles.reviewInput}
-                  placeholder="Enter odds"
-                  placeholderTextColor={theme.muted}
-                  keyboardType="decimal-pad"
-                  value={String(item.odds ?? "")}
-                  onChangeText={(value) => {
-                    const base = reviewSelections.length > 0
-                      ? reviewSelections
-                      : aiSelections;
-
-                    setReviewSelections(
-                      base.map((selection, i) =>
-                        i === index
-                          ? { ...selection, odds: value }
-                          : selection
-                      )
-                    );
-                  }}
-                />
-
+              
                 <Text style={styles.fieldLabel}>CONFIDENCE</Text>
                 <TextInput
                   style={styles.reviewInput}
