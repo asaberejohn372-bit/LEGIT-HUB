@@ -924,7 +924,7 @@ const deletePlan = async (plan) => {
     setPlansLoading(false);
   }
 };
-  // LOAD PUBLISHED PLANS AND THEIR MATCHES
+// LOAD PUBLISHED PLANS, MATCHES AND SUBSCRIBER COUNTS
 const loadPublicPlans = async () => {
   setPublicPlanLoading(true);
   setPublicPlanMessage("");
@@ -941,6 +941,26 @@ const loadPublicPlans = async () => {
     const plansList = data || [];
     setPublicPlans(plansList);
 
+    // LOAD SUBSCRIBER COUNTS
+    const {
+      data: countsData,
+      error: countsError,
+    } = await supabase.rpc("get_plan_subscriber_counts");
+
+    if (countsError) throw countsError;
+
+    const counts = {};
+
+    (countsData || []).forEach((item) => {
+      counts[item.plan_id] = {
+        paid: Number(item.paid_count || 0),
+        free: Number(item.free_count || 0),
+      };
+    });
+
+    setPlanSubscriberCounts(counts);
+
+    // LOAD PLAN MATCHES
     const details = {};
 
     await Promise.all(
@@ -957,6 +977,7 @@ const loadPublicPlans = async () => {
     );
 
     setPublicPlanDetailsById(details);
+
   } catch (error) {
     setPublicPlanMessage(
       error.message || "Unable to load available plans."
@@ -2224,6 +2245,27 @@ const statusLabel =
   );
 })}
 
+{/* PLAN SUBSCRIBER COUNT */}
+<View
+  style={{
+    alignItems: "center",
+    marginTop: 10,
+    marginBottom: 0,
+  }}
+>
+  <Text
+    style={{
+      color: "#48CAE4",
+      fontSize: 13,
+      fontWeight: "900",
+    }}
+  >
+    👥 {isFree
+      ? planSubscriberCounts[plan.id]?.free || 0
+      : planSubscriberCounts[plan.id]?.paid || 0
+    } SUBSCRIBERS
+  </Text>
+</View>
       {/* BOOKING CODE BUTTON */}
       {isFree || details?.locked === false ? (
         <TouchableOpacity
