@@ -1307,7 +1307,6 @@ const startPaystackPayment = async (plan) => {
   }
 };
 
-
   // OPEN A PLAN AND LOAD ITS DETAILS
   const openPublicPlan = async (plan) => {
     setExpandedPlanId(plan.id);
