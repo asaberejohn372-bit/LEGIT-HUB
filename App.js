@@ -1972,7 +1972,19 @@ const editPlan = async (plan) => {
     selection.match_status || "SCHEDULED"
   ).toUpperCase();
 
-  const statusLabel = matchStatus;
+const elapsedMinute = selection.elapsed_minute;
+const injuryTime = selection.injury_time;
+
+const statusLabel =
+  matchStatus === "LIVE" &&
+  elapsedMinute !== null &&
+  elapsedMinute !== undefined
+    ? `LIVE ${elapsedMinute}${injuryTime ? ` + ${injuryTime}` : ""}′`
+    : matchStatus === "HALF-TIME"
+    ? "HALF-TIME (HT)"
+    : matchStatus === "FULL-TIME"
+    ? "FULL-TIME (FT)"
+    : matchStatus;
 
   const statusColor =
     matchStatus === "LIVE"
