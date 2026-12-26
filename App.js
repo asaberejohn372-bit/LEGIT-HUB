@@ -195,28 +195,35 @@ const [testimonialMessage, setTestimonialMessage] = useState("");
 
   
 
+
 const theme = darkMode
   ? {
-      background: "#07130D",
-      header: "#0B1C12",
-      menu: "#102719",
-      card: "#14251A",
+      background: "#06152B",
+      header: "#023E8A",
+      menu: "#0B2D5C",
+      card: "#0B2447",
       text: "#FFFFFF",
-      muted: "#B7C9BA",
-      border: "#245235",
-      accent: "#4ADE80",
-      input: "#142B1C",
+      muted: "#B8CBE3",
+      border: "#1D4E89",
+      accent: "#023E8A",
+      input: "#102D52",
+      freePlan: "#FFFF3F",
+      paidPlan: "#48CAE4",
+      recovery: "#FF2C2C",
     }
   : {
-      background: "#F0F7F1",
-      header: "#FFFFFF",
-      menu: "#E5F2E7",
+      background: "#F1F6FD",
+      header: "#023E8A",
+      menu: "#E3EEFC",
       card: "#FFFFFF",
-      text: "#172D1D",
-      muted: "#607565",
-      border: "#C9DEC9",
-      accent: "#15803D",
-      input: "#E8F2E9",
+      text: "#102A43",
+      muted: "#607D9B",
+      border: "#B8D0ED",
+      accent: "#023E8A",
+      input: "#EDF4FD",
+      freePlan: "#FFFF3F",
+      paidPlan: "#48CAE4",
+      recovery: "#FF2C2C",
     };
 
 
