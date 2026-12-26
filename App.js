@@ -1816,285 +1816,320 @@ const editPlan = async (plan) => {
   </View>
 )}
 
+
 {publicPlans.map((plan) => {
   const details = publicPlanDetailsById[plan.id];
-  console.log("PLAN ACCESS CHECK:", {
-  title: plan.title,
-  planType: plan.plan_type,
-  locked: details?.locked,
-  bookingCode: details?.booking_code,
-});
   const selections = details?.selections || [];
   const isFree = plan.plan_type === "free";
   const bookingCode = details?.booking_code;
+
+  const planColour = isFree
+    ? "#FFFF3F"
+    : "#48CAE4";
+
+  const textColour = isFree
+    ? "#172033"
+    : "#06304A";
 
   return (
     <View
       key={plan.id}
       style={{
-       backgroundColor: "#14251A",
-borderWidth: 1,
-borderColor: "#245235", 
-        borderRadius: 12,
-        padding: 15,
-        marginBottom: 16,
+        backgroundColor: "#0B2447",
+        borderWidth: 1,
+        borderColor: "#1D4E89",
+        borderRadius: 18,
+        marginBottom: 22,
+        width: "100%",
+        alignSelf: "stretch",
+        overflow: "hidden",
       }}
     >
-      {/* PLAN TITLE */}
+      {/* COLOURED PLAN HEADER */}
       <View
         style={{
-         backgroundColor: "#166534",
-          padding: 12,
-          borderRadius: 8,
-          marginBottom: 14,
+          backgroundColor: planColour,
+          paddingVertical: 15,
+          paddingHorizontal: 12,
+          alignItems: "center",
+          borderBottomWidth: 3,
+          borderBottomColor: isFree ? "#D6D600" : "#00A6C7",
         }}
       >
         <Text
           style={{
-            color: "#FFFFFF",
-            fontSize: 17,
-            fontWeight: "bold",
+            color: textColour,
+            fontSize: 19,
+            fontWeight: "900",
             textAlign: "center",
+            letterSpacing: 1.5,
           }}
         >
           {plan.title}
         </Text>
       </View>
 
-      {/* PLAN TYPE */}
-      <Text
+      {/* PLAN TYPE AND PRICE */}
+      <View
         style={{
-          color: isFree ? "#4ADE80" : "#86EFAC",
-          fontWeight: "bold",
-          marginBottom: 12,
+          paddingHorizontal: 16,
+          paddingTop: 12,
+          paddingBottom: 5,
         }}
       >
-        {isFree
-          ? "FREE PLAN"
-          : `PAID PLAN · GH₵${Number(plan.price).toFixed(2)}`}
-      </Text>
-
-      {/* ALL MATCHES */}
-      {selections.map((selection, index) => (
-        <View
-          key={selection.id || index}
-          style={{
-           backgroundColor: darkMode ? "#193322" : "#FFFFFF",
-            padding: 12,
-            borderRadius: 8,
-            marginBottom: 9,
-          }}
-        >
-    {/* HORIZONTAL TEAM MATCH CARD */}
-<View
-  style={{
-   backgroundColor: darkMode ? "#0B1C12" : "#E8F2E9",
-    borderRadius: 9,
-    padding: 12,
-    width: "100%",
-    minHeight: 65,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  }}
->
-  {/* HOME TEAM */}
-  <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
-    {selection.home_team_crest ? (
-      <Image
-        source={{ uri: selection.home_team_crest }}
-        style={{ width: 27, height: 27, marginRight: 7 }}
-        resizeMode="contain"
-      />
-    ) : null}
-
-    <Text
-      style={{
-        color: darkMode ? "#FFFFFF" : "#172033",
-        fontSize: 12,
-        fontWeight: "bold",
-        flexShrink: 1,
-      }}
-    >
-      {selection.home_team || "Home Team"}
-    </Text>
-  </View>
-
-  {/* VS */}
-  <Text
-    style={{
-      color: darkMode ? "#4ADE80" : "#15803D",
-      fontWeight: "bold",
-      fontSize: 12,
-      marginHorizontal: 8,
-    }}
-  >
-    VS
-  </Text>
-
-  {/* AWAY TEAM */}
-  <View
-    style={{
-      flex: 1,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "flex-end",
-    }}
-  >
-    <Text
-      style={{
-        color: darkMode ? "#FFFFFF" : "#172033",
-        fontSize: 12,
-        fontWeight: "bold",
-        textAlign: "right",
-        flexShrink: 1,
-      }}
-    >
-      {selection.away_team || "Away Team"}
-    </Text>
-
-    {selection.away_team_crest ? (
-      <Image
-        source={{ uri: selection.away_team_crest }}
-        style={{ width: 27, height: 27, marginLeft: 7 }}
-        resizeMode="contain"
-      />
-    ) : null}
-  </View>
-</View>
-
-{/* SELECTED PICK */}
-<Text
-  style={{
-    color: darkMode ? "#4ADE80" : "#15803D",
-    marginTop: 7,
-    fontWeight: "600",
-  }}
->
-  {selection.prediction}
-</Text>
-
-</View>
-))}
-
-{/* BOOKING CODE BUTTON */}
-{isFree || details?.locked === false ? (
-  <TouchableOpacity
-    onPress={() => copyPlanBookingCode(bookingCode, plan.id)}
-    disabled={!bookingCode}
-    style={{
-      backgroundColor: "#4CBB17",
-      paddingVertical: 18,
-      paddingHorizontal: 16,
-      borderRadius: 10,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 12,
-      minHeight: 68,
-      width: "100%",
-      opacity: bookingCode ? 1 : 0.6,
-    }}
-  >
-    {copiedBookingCodePlanId === plan.id ? (
-      <View style={{ alignItems: "center" }}>
         <Text
           style={{
-            color: "#FFFFFF",
-            fontWeight: "900",
-            fontSize: 16,
-          }}
-        >
-          ✓ Booking code copied!
-        </Text>
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontSize: 12,
-            marginTop: 5,
-          }}
-        >
-          Ready to paste
-        </Text>
-      </View>
-    ) : (
-      <View style={{ alignItems: "center" }}>
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontWeight: "900",
-            fontSize: 16,
-          }}
-        >
-          copy booking code
-        </Text>
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontWeight: "700",
+            color: planColour,
             fontSize: 13,
-            marginTop: 5,
+            fontWeight: "900",
           }}
         >
-          {bookingCode}
+          {isFree
+            ? "FREE PLAN"
+            : `PAID PLAN · GH₵${Number(plan.price).toFixed(2)}`}
         </Text>
       </View>
-    )}
-  </TouchableOpacity>
-) : (
-  <TouchableOpacity
-    onPress={() => startPaystackPayment(plan)}
-    disabled={paymentLoading}
-    style={{
-      backgroundColor: "#4CBB17",
-      paddingVertical: 18,
-      paddingHorizontal: 16,
-      borderRadius: 10,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 12,
-      minHeight: 68,
-      width: "100%",
-      opacity: paymentLoading ? 0.6 : 1,
-    }}
-  >
-    <View style={{ alignItems: "center" }}>
-      <Text
+
+      {/* MATCHES */}
+      {selections.map((selection, index) => {
+        const hasScore =
+          selection.home_score !== null &&
+          selection.home_score !== undefined &&
+          selection.away_score !== null &&
+          selection.away_score !== undefined;
+
+        return (
+          <View
+            key={selection.id || index}
+            style={{
+              paddingHorizontal: 13,
+              paddingVertical: 14,
+              borderBottomWidth:
+                index === selections.length - 1 ? 0 : 1,
+              borderBottomColor: "#29466B",
+            }}
+          >
+            {/* HORIZONTAL MATCH LINE */}
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                width: "100%",
+              }}
+            >
+              {/* HOME TEAM */}
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "flex-end",
+                }}
+              >
+                <Text
+                  style={{
+                    color: "#FFFFFF",
+                    fontSize: 14,
+                    fontWeight: "800",
+                    flexShrink: 1,
+                    textAlign: "right",
+                  }}
+                  numberOfLines={2}
+                >
+                  {selection.home_team || "Home Team"}
+                </Text>
+
+                {selection.home_team_crest ? (
+                  <Image
+                    source={{ uri: selection.home_team_crest }}
+                    style={{
+                      width: 29,
+                      height: 29,
+                      marginLeft: 7,
+                    }}
+                    resizeMode="contain"
+                  />
+                ) : null}
+              </View>
+
+              {/* SCORE OR VS */}
+              <View
+                style={{
+                  backgroundColor: "#243B5B",
+                  borderRadius: 9,
+                  paddingHorizontal: 10,
+                  paddingVertical: 6,
+                  marginHorizontal: 9,
+                  minWidth: 55,
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={{
+                    color: "#FFFFFF",
+                    fontSize: 16,
+                    fontWeight: "900",
+                  }}
+                >
+                  {hasScore
+                    ? `${selection.home_score} - ${selection.away_score}`
+                    : "VS"}
+                </Text>
+              </View>
+
+              {/* AWAY TEAM */}
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "flex-start",
+                }}
+              >
+                {selection.away_team_crest ? (
+                  <Image
+                    source={{ uri: selection.away_team_crest }}
+                    style={{
+                      width: 29,
+                      height: 29,
+                      marginRight: 7,
+                    }}
+                    resizeMode="contain"
+                  />
+                ) : null}
+
+                <Text
+                  style={{
+                    color: "#FFFFFF",
+                    fontSize: 14,
+                    fontWeight: "800",
+                    flexShrink: 1,
+                  }}
+                  numberOfLines={2}
+                >
+                  {selection.away_team || "Away Team"}
+                </Text>
+              </View>
+            </View>
+
+            {/* PREDICTION */}
+            <Text
+              style={{
+                color: "#B8CBE3",
+                fontSize: 14,
+                fontWeight: "700",
+                textAlign: "center",
+                marginTop: 13,
+              }}
+            >
+              {selection.prediction}
+            </Text>
+          </View>
+        );
+      })}
+
+      {/* BOOKING CODE BUTTON */}
+      {isFree || details?.locked === false ? (
+        <TouchableOpacity
+          onPress={() =>
+            copyPlanBookingCode(bookingCode, plan.id)
+          }
+          disabled={!bookingCode}
+          style={{
+            backgroundColor: "#FFFF3F",
+            paddingVertical: 18,
+            paddingHorizontal: 12,
+            borderRadius: 12,
+            alignItems: "center",
+            justifyContent: "center",
+            marginHorizontal: 12,
+            marginTop: 14,
+            marginBottom: 12,
+            minHeight: 68,
+            opacity: bookingCode ? 1 : 0.6,
+          }}
+        >
+          <Text
+            style={{
+              color: "#172033",
+              fontWeight: "900",
+              fontSize: 16,
+              textAlign: "center",
+            }}
+          >
+            {copiedBookingCodePlanId === plan.id
+              ? "✓ BOOKING CODE COPIED!"
+              : "TAP TO COPY BOOKING CODE"}
+          </Text>
+
+          {copiedBookingCodePlanId !== plan.id ? (
+            <Text
+              style={{
+                color: "#172033",
+                fontWeight: "800",
+                fontSize: 13,
+                marginTop: 5,
+              }}
+            >
+              {bookingCode || ""}
+            </Text>
+          ) : null}
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity
+          onPress={() => startPaystackPayment(plan)}
+          disabled={paymentLoading}
+          style={{
+            backgroundColor: "#48CAE4",
+            paddingVertical: 18,
+            paddingHorizontal: 12,
+            borderRadius: 12,
+            alignItems: "center",
+            justifyContent: "center",
+            marginHorizontal: 12,
+            marginTop: 14,
+            marginBottom: 12,
+            minHeight: 68,
+            opacity: paymentLoading ? 0.6 : 1,
+          }}
+        >
+          <Text
+            style={{
+              color: "#06304A",
+              fontWeight: "900",
+              fontSize: 16,
+              textAlign: "center",
+            }}
+          >
+            {paymentLoading
+              ? "PLEASE WAIT..."
+              : "TAP HERE TO SUBSCRIBE"}
+          </Text>
+
+          <Text
+            style={{
+              color: "#06304A",
+              fontWeight: "900",
+              fontSize: 14,
+              marginTop: 5,
+            }}
+          >
+            GH₵{Number(plan.price || 0).toFixed(2)}
+          </Text>
+        </TouchableOpacity>
+      )}
+
+      {/* COLOURED BOTTOM EDGE */}
+      <View
         style={{
-          color: "#FFFFFF",
-          fontWeight: "900",
-          fontSize: 16,
+          height: 6,
+          backgroundColor: planColour,
         }}
-      >
-        {paymentLoading ? "Please wait..." : "tap to subscribe bookings"}
-      </Text>
-      <Text
-        style={{
-          color: "#FFFFFF",
-          fontWeight: "700",
-          fontSize: 13,
-          marginTop: 5,
-        }}
-      >
-        {plan.currency || "GHS"} {Number(plan.price || 0).toFixed(2)}
-      </Text>
+      />
     </View>
-  </TouchableOpacity>
-)}
-
-{/* RESPONSIBLE PLAY */}
-<View style={styles.homeBottomNote}>
-  <Text style={styles.homeBottomTitle}>
-    PLAY RESPONSIBLY
-  </Text>
-  <Text style={styles.homeBottomDescription}>
-    Predictions are for informational purposes. Football results
-    are uncertain. Only participate responsibly.
-  </Text>
-</View>
-</View>
-);
+  );
 })}
-
 
 {/* CUSTOMER TESTIMONIALS */}
 <View
