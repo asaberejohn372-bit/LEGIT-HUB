@@ -1871,7 +1871,7 @@ const editPlan = async (plan) => {
 >
   <Text
     style={{
-      color: "#FFFFFF",
+      color: "#48CAE4",
       fontSize: 25,
       fontWeight: "900",
       textAlign: "center",
