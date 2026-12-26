@@ -4422,17 +4422,15 @@ if (item.screen === "manageTestimonials") {
                   }
 
                   const updated = [
-                    ...base,
-                    {
-                      id: `${Date.now()}`,
-                      match: "",
-                      market: "",
-                      prediction: "",
-                      odds: "",
-                      confidence: "",
-                      analysis: "",
-                    },
-                  ];
+  ...base,
+  {
+    id: `${Date.now()}`,
+    match: "",
+    prediction: "",
+    confidence: "",
+    analysis: "",
+  },
+];
 
                   setReviewSelections(updated);
                   setAiSelections(updated);
