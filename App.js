@@ -526,11 +526,7 @@ const prepareAiSelections = () => {
       home_team_crest: fixture?.homeTeamCrest || "",
       away_team_crest: fixture?.awayTeamCrest || "",
 
-      market: details.market || "",
       prediction: details.prediction || "",
-      odds: details.odds || "",
-      confidence: "",
-      analysis: "",
     };
   });
 
