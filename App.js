@@ -1633,10 +1633,15 @@ const editPlan = async (plan) => {
 {/* HEADER */}
 <View
   style={{
-    ...styles.header,
-    paddingVertical: 5,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "transparent",
+    borderWidth: 0,
     paddingHorizontal: 12,
-    minHeight: 48,
+    paddingVertical: 2,
+    minHeight: 35,
+    elevation: 0,
   }}
 >
   <TouchableOpacity onPress={goHome}>
