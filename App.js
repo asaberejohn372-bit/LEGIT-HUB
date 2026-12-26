@@ -4280,26 +4280,6 @@ if (item.screen === "manageTestimonials") {
                   }}
                 />
 
-                <Text style={styles.fieldLabel}>MARKET</Text>
-                <TextInput
-                  style={styles.reviewInput}
-                  placeholder="Enter market"
-                  placeholderTextColor={theme.muted}
-                  value={item.market || ""}
-                  onChangeText={(value) => {
-                    const base = reviewSelections.length > 0
-                      ? reviewSelections
-                      : aiSelections;
-
-                    setReviewSelections(
-                      base.map((selection, i) =>
-                        i === index
-                          ? { ...selection, market: value }
-                          : selection
-                      )
-                    );
-                  }}
-                />
 
                 <Text style={styles.fieldLabel}>PREDICTION</Text>
                 <TextInput
