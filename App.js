@@ -1678,15 +1678,24 @@ const editPlan = async (plan) => {
     </Text>
   </TouchableOpacity>
 
-  {/* MENU BUTTON */}
-  <TouchableOpacity
-    onPress={() => setMenuOpen(!menuOpen)}
-    style={{ padding: 6 }}
-  >
-    <Text style={{ fontSize: 22, color: "#E9B949", fontWeight: "900" }}>
-      ☰
-    </Text>
-  </TouchableOpacity>
+{/* MENU BUTTON */}
+<TouchableOpacity
+  onPress={() => setMenuOpen(!menuOpen)}
+  style={{
+    backgroundColor: "#023E8A",
+    borderWidth: 1,
+    borderColor: "#48CAE4",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+  }}
+>
+  <Text style={{ fontSize: 24, color: "#FFFFFF", fontWeight: "900" }}>
+    ☰
+  </Text>
+</TouchableOpacity>
 
   {/* NOTIFICATION BUTTON */}
   <TouchableOpacity
@@ -2282,9 +2291,9 @@ const statusLabel =
 {/* CUSTOMER TESTIMONIALS */}
 <View
   style={{
-    backgroundColor: "#0B1C12",
+    backgroundColor: "#023E8A",
     borderWidth: 1,
-    borderColor: "#245235",
+    borderColor: "#48CAE4",
     borderRadius: 16,
     padding: 18,
     marginTop: 12,
@@ -2292,7 +2301,7 @@ const statusLabel =
   }}
 >
   <Text style={{
-    color: "#E9B949",
+    color: "#48CAE4",
     fontSize: 12,
     fontWeight: "900",
     letterSpacing: 2,
@@ -2312,7 +2321,7 @@ const statusLabel =
   </Text>
 
   <Text style={{
-    color: "#B7C9BA",
+    color: "#DCEBFF",
     fontSize: 12,
     textAlign: "center",
     marginTop: 8,
@@ -2347,7 +2356,7 @@ const statusLabel =
       <View
         key={testimonial.id}
         style={{
-          backgroundColor: "#14251A",
+          backgroundColor: "#071A33",
           borderWidth: 1,
           borderColor: "#E9B949",
           borderRadius: 12,
@@ -2374,7 +2383,7 @@ const statusLabel =
         </Text>
 
         <Text style={{
-          color: "#4ADE80",
+          color: "#48CAE4",
           fontSize: 12,
           fontWeight: "900",
           marginTop: 12,
