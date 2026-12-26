@@ -3969,6 +3969,66 @@ if (item.screen === "manageTestimonials") {
           STATUS: {plan.status.toUpperCase()}
         </Text>
 
+{/* MANUAL PREDICTION RESULTS */}
+{adminSelections
+  .filter((selection) => selection.plan_id === plan.id)
+  .map((selection, index) => (
+    <View
+      key={selection.id || index}
+      style={{
+        backgroundColor: "#102D52",
+        padding: 12,
+        borderRadius: 10,
+        marginTop: 12,
+      }}
+    >
+      <Text style={{
+        color: "#FFFFFF",
+        fontWeight: "bold",
+        fontSize: 14,
+        marginBottom: 8,
+      }}>
+        {selection.home_team || "Home Team"} vs {selection.away_team || "Away Team"}
+      </Text>
+
+      <Text style={{ color: "#B8CBE3", marginBottom: 10 }}>
+        Prediction: {selection.prediction || "Not specified"}
+      </Text>
+
+      <Text style={{
+        color: "#FFFFFF",
+        fontWeight: "bold",
+        marginBottom: 10,
+      }}>
+        RESULT: {(selection.settlement_status || "pending").toUpperCase()}
+      </Text>
+
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7 }}>
+        {[
+          { value: "won", color: "#16A34A" },
+          { value: "lost", color: "#DC2626" },
+          { value: "void", color: "#64748B" },
+          { value: "pending", color: "#2563EB" },
+        ].map((item) => (
+          <TouchableOpacity
+            key={item.value}
+            onPress={() => markPredictionResult(selection.id, item.value)}
+            style={{
+              backgroundColor: item.color,
+              paddingVertical: 10,
+              paddingHorizontal: 13,
+              borderRadius: 7,
+            }}
+          >
+            <Text style={{ color: "#FFFFFF", fontWeight: "bold", fontSize: 12 }}>
+              {item.value.toUpperCase()}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  ))}
+
         <TouchableOpacity
           style={styles.generatorButton}
           onPress={() => editPlan(plan)}
