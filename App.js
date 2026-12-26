@@ -652,7 +652,7 @@ useEffect(() => {
   return () => clearInterval(refreshInterval);
 }, [screen, selectedCompetition]);
 
-  // SEARCH FOOTBALL TEAMS
+// SEARCH FOOTBALL TEAMS
 const searchFootballTeams = async () => {
   const query = teamSearchQuery.trim();
 
@@ -666,33 +666,54 @@ const searchFootballTeams = async () => {
     setTeamSearchLoading(true);
     setTeamSearchResults([]);
 
-    const { data, error } = await supabase.functions.invoke(
-      "search-teams",
-      {
-        body: {
-          query,
-          offset: 0,
-        },
-      }
+    const offsets = [0, 500, 1000];
+
+    const responses = await Promise.all(
+      offsets.map((offset) =>
+        supabase.functions.invoke("search-teams", {
+          body: {
+            query,
+            offset,
+          },
+        })
+      )
     );
 
-    if (error) throw error;
-    if (data?.error) throw new Error(data.error);
+    let allTeams = [];
 
-    const teams = Array.isArray(data?.teams)
-      ? data.teams
-      : [];
+    for (const response of responses) {
+      if (response.error) throw response.error;
+      if (response.data?.error) {
+        throw new Error(response.data.error);
+      }
 
-    setTeamSearchResults(teams);
+      const teams = Array.isArray(response.data?.teams)
+        ? response.data.teams
+        : [];
+
+      allTeams = [...allTeams, ...teams];
+    }
+
+    // REMOVE DUPLICATE TEAMS
+    const uniqueTeams = Array.from(
+      new Map(
+        allTeams.map((team) => [
+          team.id || team.team_id || team.name,
+          team,
+        ])
+      ).values()
+    );
+
+    setTeamSearchResults(uniqueTeams);
 
     setAiMessage(
-      teams.length > 0
-        ? `${teams.length} teams found. Choose your teams below.`
+      uniqueTeams.length > 0
+        ? `${uniqueTeams.length} teams found. Choose your teams below.`
         : "No matching teams found. Try another name."
     );
 
     setAiMessageType(
-      teams.length > 0 ? "success" : "info"
+      uniqueTeams.length > 0 ? "success" : "info"
     );
   } catch (error) {
     setAiMessage(
@@ -703,6 +724,7 @@ const searchFootballTeams = async () => {
     setTeamSearchLoading(false);
   }
 };
+
   // ADD MANUAL FIXTURE
 const addManualFixture = () => {
   if (!manualHomeTeam || !manualAwayTeam) {
