@@ -2571,17 +2571,16 @@ const statusLabel =
     </Text>
   </TouchableOpacity>
 
-  <Text
-    style={{
-      color: "#4ADE80",
-      fontSize: 12,
-      fontWeight: "bold",
-      marginTop: 12,
-    }}
-  >
-    @BIGBLAKK25
-  </Text>
-
+<Text
+  style={{
+    color: "#48CAE4",
+    fontSize: 12,
+    fontWeight: "bold",
+    marginTop: 12,
+  }}
+>
+  LEGIT ODDS HUB
+</Text>
   <View
     style={{
       height: 1,
