@@ -2097,6 +2097,8 @@ const editPlan = async (plan) => {
     </Text>
   </View>
 </View>
+);
+})}
       {/* BOOKING CODE BUTTON */}
       {isFree || details?.locked === false ? (
         <TouchableOpacity
