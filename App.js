@@ -184,7 +184,7 @@ const [testimonialMessage, setTestimonialMessage] = useState("");
 
   const [planSelections, setPlanSelections] = useState([]);
   const [reviewSelections, setReviewSelections] = useState([]);
-
+const [adminSelections, setAdminSelections] = useState([]);
   const [planAccess, setPlanAccess] = useState(null);
   const [statistics, setStatistics] = useState({
     totalPlans: 0,
@@ -763,9 +763,10 @@ const requestAiGeneration = async () => {
   useEffect(() => {
     if (!isAdmin) return;
 
-    if (screen === "managePlans" || screen === "reviewPlans") {
-      loadPlans();
-    }
+   if (screen === "managePlans" || screen === "reviewPlans") {
+  loadPlans();
+  loadAdminSelections();
+} 
 
     if (screen === "statistics") {
       loadStatistics();
@@ -794,6 +795,49 @@ const requestAiGeneration = async () => {
       setPlansLoading(false);
     }
   };
+  
+// LOAD MATCH PREDICTIONS FOR ADMIN
+const loadAdminSelections = async () => {
+  try {
+    const { data, error } = await supabase
+      .from("plan_selections")
+      .select("*")
+      .order("sort_order", { ascending: true });
+
+    if (error) throw error;
+
+    setAdminSelections(data || []);
+  } catch (error) {
+    console.log("ADMIN SELECTIONS ERROR:", error.message);
+  }
+};
+
+// ADMIN MANUALLY MARKS A PREDICTION
+const markPredictionResult = async (selectionId, result) => {
+  try {
+    const { error } = await supabase.rpc("admin_mark_prediction", {
+      p_selection_id: selectionId,
+      p_result: result,
+    });
+
+    if (error) throw error;
+
+    setAdminSelections((previous) =>
+      previous.map((selection) =>
+        selection.id === selectionId
+          ? { ...selection, settlement_status: result }
+          : selection
+      )
+    );
+
+    setPlansMessage(`Prediction successfully marked ${result.toUpperCase()}.`);
+    setPlansMessageType("success");
+  } catch (error) {
+    setPlansMessage(error.message || "Unable to update prediction.");
+    setPlansMessageType("error");
+  }
+};
+
  // DELETE OR ARCHIVE PLAN
 const deletePlan = async (plan) => {
   const confirmed = window.confirm(
