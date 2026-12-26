@@ -3616,16 +3616,14 @@ if (item.screen === "manageTestimonials") {
     </View>
   )}
 </View>
-
        
 <View style={styles.aiSectionCard}>
-  <Text style={styles.aiSectionHeading}>
+  <Text style={styles.aiSectionTitle}>
     03. ENTER YOUR PREDICTIONS
   </Text>
 
   <Text style={styles.aiBodyText}>
-    Your selected fixtures will appear here. Enter a market
-    and prediction for each match.
+    Your selected fixtures will appear here. Type any prediction you want for each match.
   </Text>
 
   {selectedFixtureIds.length === 0 ? (
@@ -3686,48 +3684,6 @@ if (item.screen === "manageTestimonials") {
           </View>
 
           <Text style={[styles.fieldLabel, { marginTop: 14 }]}>
-            MARKET
-          </Text>
-
-          <TextInput
-            style={styles.aiFieldInput}
-            value={
-              selectedFixturePredictions[fixtureId]?.market || ""
-            }
-            onChangeText={(value) =>
-              setSelectedFixturePredictions((previous) => ({
-                ...previous,
-                [fixtureId]: {
-                  ...previous[fixtureId],
-                  market: value,
-                },
-              }))
-            }
-            placeholder="e.g. 1X2, Over/Under"
-            placeholderTextColor={theme.muted}
-          />
-    <Text style={[styles.fieldLabel, { marginTop: 12 }]}>
-  ODDS
-</Text>
-
-<TextInput
-  style={styles.aiFieldInput}
-  value={selectedFixturePredictions[fixtureId]?.odds || ""}
-  onChangeText={(value) =>
-    setSelectedFixturePredictions((previous) => ({
-      ...previous,
-      [fixtureId]: {
-        ...previous[fixtureId],
-        odds: value,
-      },
-    }))
-  }
-  placeholder="Enter odds e.g. 1.85"
-  placeholderTextColor={theme.muted}
-  keyboardType="decimal-pad"
-/>
-
-        <Text style={[styles.fieldLabel, { marginTop: 12 }]}>
             PREDICTION
           </Text>
 
@@ -3745,7 +3701,7 @@ if (item.screen === "manageTestimonials") {
                 },
               }))
             }
-            placeholder="Enter your prediction"
+            placeholder="Type any prediction you want"
             placeholderTextColor={theme.muted}
           />
         </View>
