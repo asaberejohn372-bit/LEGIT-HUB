@@ -2055,9 +2055,8 @@ const editPlan = async (plan) => {
                 </Text>
               </View>
             </View>
-
-           {/* PREDICTION AND RESULT */}
-<View
+       {/* PREDICTION AND RESULT */}
+  <View
   style={{
     flexDirection: "row",
     alignItems: "center",
@@ -2103,6 +2102,9 @@ const editPlan = async (plan) => {
     </Text>
   ) : null}
 </View>
+          </View>
+        );
+      })}
 
       {/* BOOKING CODE BUTTON */}
       {isFree || details?.locked === false ? (
