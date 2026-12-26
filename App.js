@@ -811,6 +811,32 @@ const loadAdminSelections = async () => {
     console.log("ADMIN SELECTIONS ERROR:", error.message);
   }
 };
+  
+// REFRESH AUTOMATIC FOOTBALL MATCH STATUSES
+const refreshFootballLiveStatus = async () => {
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "football-live-status",
+      {
+        body: {},
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    console.log("LIVE STATUS UPDATE:", data);
+
+    await loadAdminSelections();
+
+    setPlansMessage("Football match statuses updated successfully.");
+    setPlansMessageType("success");
+  } catch (error) {
+    console.log("LIVE STATUS ERROR:", error.message);
+    setPlansMessage(error.message || "Unable to update match statuses.");
+    setPlansMessageType("error");
+  }
+};
 
 // ADMIN MANUALLY MARKS A PREDICTION
 const markPredictionResult = async (selectionId, result) => {
