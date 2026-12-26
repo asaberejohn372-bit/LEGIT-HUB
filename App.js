@@ -1380,7 +1380,7 @@ const startPaystackPayment = async (plan) => {
   
        
 // COPY PLAN BOOKING CODE
-const copyPlanBookingCode = async (code, planId) => {
+const copyPlanBookingCode = async (code, planId, isFree = false) => {
   if (!code || !code.trim()) {
     setPublicPlanMessage("No booking code is available.");
     return;
@@ -1388,15 +1388,52 @@ const copyPlanBookingCode = async (code, planId) => {
 
   try {
     await Clipboard.setStringAsync(code.trim());
-
     setCopiedBookingCodePlanId(planId);
 
     setTimeout(() => {
       setCopiedBookingCodePlanId(null);
     }, 2500);
-
   } catch (error) {
     setPublicPlanMessage("Unable to copy booking code.");
+    return;
+  }
+
+  // REGISTER FREE PLAN SUBSCRIBER
+  if (isFree) {
+    try {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError) throw userError;
+
+      if (!user) {
+        setPublicPlanMessage(
+          "Please log in to register your free subscription."
+        );
+        return;
+      }
+
+      const { error } = await supabase
+        .from("free_plan_subscribers")
+        .upsert(
+          {
+            plan_id: planId,
+            user_id: user.id,
+          },
+          {
+            onConflict: "plan_id,user_id",
+            ignoreDuplicates: true,
+          }
+        );
+
+      if (error) throw error;
+    } catch (error) {
+      setPublicPlanMessage(
+        "Booking code copied, but subscriber count could not update."
+      );
+    }
   }
 };
 
