@@ -1629,62 +1629,75 @@ const editPlan = async (plan) => {
         backgroundColor={theme.header}
       />
 
-      {/* HEADER */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={goHome}>
-          <Text style={styles.logo} numberOfLines={1}>
-            LEGIT <Text style={styles.gold}>HUB</Text>
-          </Text>
-     </TouchableOpacity>
 
-{/* MENU BUTTON */}
-<TouchableOpacity
-  onPress={() => setMenuOpen(!menuOpen)}
-  style={{ padding: 10 }}
->
-  <Text style={{ fontSize: 27, color: "#E9B949", fontWeight: "900" }}>
-    ☰
-  </Text>
-</TouchableOpacity>
-
-{/* NOTIFICATION BUTTON */}
-<TouchableOpacity
-  onPress={() => {
-    setScreen("notifications");
-    loadNotifications();
+{/* HEADER */}
+<View
+  style={{
+    ...styles.header,
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+    minHeight: 48,
   }}
-  style={{ padding: 10, marginRight: 8 }}
-> 
-   <View>
-    <Text style={{ fontSize: 23, color: "#E9B949" }}>
-      🔔
+>
+  <TouchableOpacity onPress={goHome}>
+    <Text
+      style={{
+        ...styles.logo,
+        fontSize: 21,
+      }}
+      numberOfLines={1}
+    >
+      LEGIT <Text style={styles.gold}>HUB</Text>
     </Text>
+  </TouchableOpacity>
 
-    {unreadNotifications > 0 && (
-      <View style={{
-        position: "absolute",
-        top: -5,
-        right: -7,
-        backgroundColor: "#FF3030",
-        minWidth: 18,
-        height: 18,
-        borderRadius: 9,
-        alignItems: "center",
-        justifyContent: "center",
-        paddingHorizontal: 4,
-      }}>
-        <Text style={{
-          color: "#FFFFFF",
-          fontSize: 10,
-          fontWeight: "900",
-        }}>
-          {unreadNotifications}
-        </Text>
-      </View>
-    )}
-  </View>
-</TouchableOpacity>
+  {/* MENU BUTTON */}
+  <TouchableOpacity
+    onPress={() => setMenuOpen(!menuOpen)}
+    style={{ padding: 6 }}
+  >
+    <Text style={{ fontSize: 22, color: "#E9B949", fontWeight: "900" }}>
+      ☰
+    </Text>
+  </TouchableOpacity>
+
+  {/* NOTIFICATION BUTTON */}
+  <TouchableOpacity
+    onPress={() => {
+      setScreen("notifications");
+      loadNotifications();
+    }}
+    style={{ padding: 6, marginRight: 3 }}
+  >
+    <View>
+      <Text style={{ fontSize: 19, color: "#E9B949" }}>
+        🔔
+      </Text>
+
+      {unreadNotifications > 0 && (
+        <View
+          style={{
+            position: "absolute",
+            top: -5,
+            right: -7,
+            backgroundColor: "#FF3030",
+            minWidth: 16,
+            height: 16,
+            borderRadius: 8,
+            alignItems: "center",
+            justifyContent: "center",
+            paddingHorizontal: 3,
+          }}
+        >
+          <Text style={{ color: "#FFFFFF", fontSize: 9, fontWeight: "900" }}>
+            {unreadNotifications}
+          </Text>
+        </View>
+      )}
+    </View>
+  </TouchableOpacity>
 </View>
+
 
 {/* SIDE MENU */}
 {menuOpen && (
