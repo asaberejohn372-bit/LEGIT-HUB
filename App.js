@@ -3814,6 +3814,27 @@ if (item.screen === "manageTestimonials") {
             </View>
           </View>
 
+{/* REFRESH LIVE MATCH STATUSES */}
+<TouchableOpacity
+  onPress={refreshFootballLiveStatus}
+  style={{
+    backgroundColor: "#48CAE4",
+    padding: 15,
+    borderRadius: 10,
+    alignItems: "center",
+    marginTop: 18,
+    marginBottom: 15,
+  }}
+>
+  <Text style={{
+    color: "#06152B",
+    fontWeight: "900",
+    fontSize: 14,
+  }}>
+    REFRESH LIVE MATCHES
+  </Text>
+</TouchableOpacity>
+
           {/* PLAN FORM */}
           <View style={styles.automationCard}>
             <Text style={styles.automationTitle}>
