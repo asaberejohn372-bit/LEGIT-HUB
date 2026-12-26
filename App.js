@@ -1858,9 +1858,9 @@ const editPlan = async (plan) => {
            {/* SHORT LEGIT HUB CARD */}
 <View
   style={{
-    backgroundColor: "#0B1C12",
+    backgroundColor: "#023E8A",
     borderWidth: 1,
-    borderColor: "#245235",
+    borderColor: "#48CAE4",
     borderRadius: 12,
     paddingVertical: 15,
     paddingHorizontal: 15,
