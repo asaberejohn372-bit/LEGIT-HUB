@@ -1528,19 +1528,17 @@ const editPlan = async (plan) => {
     setPlanAccess(data);
 
     const loadedSelections = (data?.selections || []).map(
-      (selection) => ({
-        ...selection,
-        id: selection.id,
-        match:
-          selection.match_name ||
-          `${selection.home_team || ""} vs ${selection.away_team || ""}`,
-        market: selection.market || "",
-        prediction: selection.prediction || "",
-        odds: String(selection.selection_odds ?? ""),
-        confidence: selection.confidence || "",
-        analysis: selection.analysis || "",
-      })
-    );
+  (selection) => ({
+    ...selection,
+    id: selection.id,
+    match:
+      selection.match_name ||
+      `${selection.home_team || ""} vs ${selection.away_team || ""}`,
+    prediction: selection.prediction || "",
+    confidence: selection.confidence || "",
+    analysis: selection.analysis || "",
+  })
+);
 
     setReviewSelections(loadedSelections);
     setAiSelections([]);
