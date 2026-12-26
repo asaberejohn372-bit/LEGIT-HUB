@@ -2056,21 +2056,53 @@ const editPlan = async (plan) => {
               </View>
             </View>
 
-            {/* PREDICTION */}
-            <Text
-              style={{
-                color: "#B8CBE3",
-                fontSize: 14,
-                fontWeight: "700",
-                textAlign: "center",
-                marginTop: 13,
-              }}
-            >
-              {selection.prediction}
-            </Text>
-          </View>
-        );
-      })}
+           {/* PREDICTION AND RESULT */}
+<View
+  style={{
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 13,
+    gap: 8,
+  }}
+>
+  <Text
+    style={{
+      color: "#B8CBE3",
+      fontSize: 14,
+      fontWeight: "700",
+      textAlign: "center",
+    }}
+  >
+    {selection.prediction}
+  </Text>
+
+  {String(selection.settlement_status || "").toLowerCase() === "won" ? (
+    <Text style={{
+      color: "#22C55E",
+      fontSize: 20,
+      fontWeight: "900",
+    }}>
+      ✓
+    </Text>
+  ) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
+    <Text style={{
+      color: "#EF4444",
+      fontSize: 20,
+      fontWeight: "900",
+    }}>
+      ✕
+    </Text>
+  ) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
+    <Text style={{
+      color: "#94A3B8",
+      fontSize: 13,
+      fontWeight: "900",
+    }}>
+      VOID
+    </Text>
+  ) : null}
+</View>
 
       {/* BOOKING CODE BUTTON */}
       {isFree || details?.locked === false ? (
