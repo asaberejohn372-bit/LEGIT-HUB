@@ -1,0 +1,19 @@
+{
+  "name": "LEGIT HUB",
+  "short_name": "LEGIT HUB",
+  "description": "Football predictions and smart picks.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06152B",
+  "theme_color": "#023E8A",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
