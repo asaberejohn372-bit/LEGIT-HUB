@@ -3193,7 +3193,10 @@ const statusLabel =
 )}
       {/* ADMIN DASHBOARD */}
      {screen === "adminDashboard" && isAdmin && (
-        <ScrollView contentContainerStyle={styles.dashboardContainer}>
+       <ScrollView
+  style={{ flex: 1, backgroundColor: theme.background }}
+  contentContainerStyle={styles.dashboardContainer}
+>
           <View style={styles.dashboardTop}>
             <View>
               <Text style={styles.dashboardEyebrow}>
