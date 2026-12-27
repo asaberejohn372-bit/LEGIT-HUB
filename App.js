@@ -1460,11 +1460,11 @@ const copyPlanBookingCode = async (code, planId, isFree = false) => {
       setCopiedBookingCodePlanId(null);
     }, 2500);
 
-  } catch (error) {
-    setPublicPlanMessage(
-      "Unable to access booking code. Please try again."
-    );
-  }
+ catch (error) {
+  setPublicPlanMessage(
+    error?.message || "Unable to access booking code."
+  );
+}
 };
  
   // SAVE OR UPDATE A PLAN
