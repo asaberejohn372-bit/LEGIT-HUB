@@ -1937,17 +1937,17 @@ const editPlan = async (plan) => {
     justifyContent: "center",
   }}
 >
-  <Text
-    style={{
-      color: "#48CAE4",
-      fontSize: 25,
-      fontWeight: "900",
-      textAlign: "center",
-      letterSpacing: 2,
-    }}
-  >
-    LEGIT HUB
-  </Text>
+<Text
+  style={{
+    fontSize: 25,
+    fontWeight: "900",
+    textAlign: "center",
+    letterSpacing: 2,
+  }}
+>
+  <Text style={{ color: "#FFFFFF" }}>LEGIT </Text>
+  <Text style={{ color: "#48CAE4" }}>HUB</Text>
+</Text>
 </View>
 
 {/* PLAN SECTION */}
