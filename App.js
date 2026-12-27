@@ -1431,23 +1431,20 @@ const copyPlanBookingCode = async (code, planId, isFree = false) => {
       return;
     }
 
-    // REGISTER FREE PLAN SUBSCRIBER
-    if (isFree) {
-      const { error } = await supabase
-        .from("free_plan_subscribers")
-        .upsert(
-          {
-            plan_id: planId,
-            user_id: user.id,
-          },
-          {
-            onConflict: "plan_id,user_id",
-            ignoreDuplicates: true,
-          }
-        );
+  // REGISTER FREE PLAN SUBSCRIBER
+if (isFree) {
+  const { error } = await supabase
+    .from("free_plan_subscribers")
+    .insert({
+      plan_id: planId,
+      user_id: user.id,
+    });
 
-      if (error) throw error;
-    }
+  // Ignore duplicate subscriptions
+  if (error && error.code !== "23505") {
+    throw error;
+  }
+}
 
     // COPY BOOKING CODE
     await Clipboard.setStringAsync(code.trim());
