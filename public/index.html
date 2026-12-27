@@ -3,14 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="LEGIT HUB" />
     <meta name="theme-color" content="#070B14" />
 
     <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+    <link rel="manifest" href="/manifest.json" />
 
     <title>LEGIT HUB</title>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/service-worker.js")
+            .then((registration) => {
+              console.log("LEGIT HUB service worker registered");
+            })
+            .catch((error) => {
+              console.error("Service worker registration failed:", error);
+            });
+        });
+      }
+    </script>
   </head>
+
   <body>
     <div id="root"></div>
   </body>
