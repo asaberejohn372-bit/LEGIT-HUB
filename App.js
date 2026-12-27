@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "./lib/supabase";
 import * as Clipboard from "expo-clipboard";
+import { Platform } from "react-native";
 
 import {
   View,
@@ -24,6 +25,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [screen, setScreen] = useState("home");
   const [username, setUsername] = useState("");
+  const [authUserId, setAuthUserId] = useState(null);
   const [notifications, setNotifications] = useState([]);
 const [notificationsLoading, setNotificationsLoading] = useState(false);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
@@ -44,13 +46,15 @@ const [paymentReference, setPaymentReference] = useState("");
     const loadUserSession = async (session) => {
       if (!mounted) return;
 
-      if (!session) {
-        setUsername("");
-        setIsAdmin(false);
-        return;
-      }
+     if (!session) {
+  setUsername("");
+  setAuthUserId(null);
+  setIsAdmin(false);
+  return;
+}
 
       const user = session.user;
+      setAuthUserId(user.id);
 
       setUsername(
         user.user_metadata?.username ||
@@ -1410,48 +1414,49 @@ const startPaystackPayment = async (plan) => {
       
 // COPY PLAN BOOKING CODE
 const copyPlanBookingCode = async (code, planId, isFree = false) => {
-  try {
-    // CHECK LOGIN FIRST
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError) throw userError;
-
-    if (!user) {
-      setPublicPlanMessage(
-        "Please create an account or log in to access booking codes."
-      );
-      return;
-    }
-
-    if (!code || !code.trim()) {
-      setPublicPlanMessage("No booking code is available.");
-      return;
-    }
-
-  // REGISTER FREE PLAN SUBSCRIBER
-if (isFree) {
-  const { error } = await supabase
-    .from("free_plan_subscribers")
-    .insert({
-      plan_id: planId,
-      user_id: user.id,
-    });
-
-  // Ignore duplicate subscriptions
-  if (error && error.code !== "23505") {
-    throw error;
+  if (!authUserId) {
+    setPublicPlanMessage(
+      "Please create an account or log in to access booking codes."
+    );
+    return;
   }
-}
 
-    // COPY BOOKING CODE
-    await Clipboard.setStringAsync(code.trim());
+  if (!code || !code.trim()) {
+    setPublicPlanMessage("No booking code is available.");
+    return;
+  }
+
+  try {
+    // COPY IMMEDIATELY AFTER BUTTON TAP
+    const copyPromise =
+      Platform.OS === "web" &&
+      typeof navigator !== "undefined" &&
+      navigator.clipboard?.writeText
+        ? navigator.clipboard.writeText(code.trim())
+        : Clipboard.setStringAsync(code.trim());
+
+    await copyPromise;
 
     setCopiedBookingCodePlanId(planId);
 
     setPublicPlanMessage("Booking code copied successfully!");
+
+    // REGISTER FREE PLAN SUBSCRIBER
+    if (isFree) {
+      const { error } = await supabase
+        .from("free_plan_subscribers")
+        .insert({
+          plan_id: planId,
+          user_id: authUserId,
+        });
+
+      if (error && error.code !== "23505") {
+        console.log("SUBSCRIBER REGISTRATION ERROR:", error);
+        setPublicPlanMessage(
+          "Booking code copied, but subscription registration failed."
+        );
+      }
+    }
 
     setTimeout(() => {
       setCopiedBookingCodePlanId(null);
@@ -1461,7 +1466,7 @@ if (isFree) {
     console.log("BOOKING CODE ERROR:", error);
 
     setPublicPlanMessage(
-      error?.message || "Unable to access booking code."
+      error?.message || "Unable to copy booking code."
     );
   }
 };
