@@ -1449,7 +1449,7 @@ const copyPlanBookingCode = async (code, planId, isFree = false) => {
       if (error) throw error;
     }
 
-    // COPY ONLY AFTER LOGIN CHECK
+    // COPY BOOKING CODE
     await Clipboard.setStringAsync(code.trim());
 
     setCopiedBookingCodePlanId(planId);
@@ -1460,13 +1460,14 @@ const copyPlanBookingCode = async (code, planId, isFree = false) => {
       setCopiedBookingCodePlanId(null);
     }, 2500);
 
- catch (error) {
-  setPublicPlanMessage(
-    error?.message || "Unable to access booking code."
-  );
-}
+  } catch (error) {
+    console.log("BOOKING CODE ERROR:", error);
+
+    setPublicPlanMessage(
+      error?.message || "Unable to access booking code."
+    );
+  }
 };
- 
   // SAVE OR UPDATE A PLAN
   const savePlan = async () => {
     if (!planTitle.trim()) {
