@@ -4772,7 +4772,10 @@ if (item.screen === "manageTestimonials") {
 
       {/* TELEGRAM SUPPORT */}
       {screen === "support" && (
-        <ScrollView contentContainerStyle={styles.sectionPage}>
+     <ScrollView
+  style={{ flex: 1, backgroundColor: theme.background }}
+  contentContainerStyle={styles.sectionPage}
+>
           <TouchableOpacity style={styles.backButton} onPress={goHome}>
             <Text style={styles.backText}>← Back to LEGIT HUB</Text>
           </TouchableOpacity>
