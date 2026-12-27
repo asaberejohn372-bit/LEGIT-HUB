@@ -5078,9 +5078,10 @@ if (item.screen === "manageTestimonials") {
 const createStyles = (theme) =>
   StyleSheet.create({
     container: {
-      flex: 1,
-      backgroundColor: theme.background,
-    },
+  flex: 1,
+  backgroundColor: theme.background,
+  minHeight: "100%",
+},
     header: {
       height: 70,
       paddingHorizontal: 20,
