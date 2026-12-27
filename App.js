@@ -1243,6 +1243,14 @@ useEffect(() => {
   loadPublicPlans();
   loadTestimonials();
 }, []);
+  // AUTOMATIC BACKGROUND PLAN REFRESH
+useEffect(() => {
+  const refreshPlans = setInterval(() => {
+    loadPublicPlans();
+  }, 60000);
+
+  return () => clearInterval(refreshPlans);
+}, []);
   // AUTOMATIC TESTIMONIAL SLIDER
 useEffect(() => {
   if (testimonials.length <= 1) return;
