@@ -1399,44 +1399,32 @@ const startPaystackPayment = async (plan) => {
       setPublicPlanLoading(false);
     }
   };
-  
-       
+      
 // COPY PLAN BOOKING CODE
 const copyPlanBookingCode = async (code, planId, isFree = false) => {
-  if (!code || !code.trim()) {
-    setPublicPlanMessage("No booking code is available.");
-    return;
-  }
-
   try {
-    await Clipboard.setStringAsync(code.trim());
-    setCopiedBookingCodePlanId(planId);
+    // CHECK LOGIN FIRST
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
 
-    setTimeout(() => {
-      setCopiedBookingCodePlanId(null);
-    }, 2500);
-  } catch (error) {
-    setPublicPlanMessage("Unable to copy booking code.");
-    return;
-  }
+    if (userError) throw userError;
 
-  // REGISTER FREE PLAN SUBSCRIBER
-  if (isFree) {
-    try {
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
+    if (!user) {
+      setPublicPlanMessage(
+        "Please create an account or log in to access booking codes."
+      );
+      return;
+    }
 
-      if (userError) throw userError;
+    if (!code || !code.trim()) {
+      setPublicPlanMessage("No booking code is available.");
+      return;
+    }
 
-      if (!user) {
-        setPublicPlanMessage(
-          "Please log in to register your free subscription."
-        );
-        return;
-      }
-
+    // REGISTER FREE PLAN SUBSCRIBER
+    if (isFree) {
       const { error } = await supabase
         .from("free_plan_subscribers")
         .upsert(
@@ -1451,14 +1439,25 @@ const copyPlanBookingCode = async (code, planId, isFree = false) => {
         );
 
       if (error) throw error;
-    } catch (error) {
-      setPublicPlanMessage(
-        "Booking code copied, but subscriber count could not update."
-      );
     }
+
+    // COPY ONLY AFTER LOGIN CHECK
+    await Clipboard.setStringAsync(code.trim());
+
+    setCopiedBookingCodePlanId(planId);
+
+    setPublicPlanMessage("Booking code copied successfully!");
+
+    setTimeout(() => {
+      setCopiedBookingCodePlanId(null);
+    }, 2500);
+
+  } catch (error) {
+    setPublicPlanMessage(
+      "Unable to access booking code. Please try again."
+    );
   }
 };
-
  
   // SAVE OR UPDATE A PLAN
   const savePlan = async () => {
