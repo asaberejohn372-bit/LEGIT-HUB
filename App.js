@@ -2307,18 +2307,18 @@ const statusLabel =
               : "TAP TO COPY BOOKING CODE"}
           </Text>
 
-          {copiedBookingCodePlanId !== plan.id ? (
-            <Text
-              style={{
-                color: "#172033",
-                fontWeight: "800",
-                fontSize: 13,
-                marginTop: 5,
-              }}
-            >
-              {bookingCode || ""}
-            </Text>
-          ) : null}
+       {!isFree && copiedBookingCodePlanId !== plan.id ? (
+  <Text
+    style={{
+      color: "#172033",
+      fontWeight: "800",
+      fontSize: 13,
+      marginTop: 5,
+    }}
+  >
+    {bookingCode || ""}
+  </Text>
+) : null}
         </TouchableOpacity>
       ) : (
         <TouchableOpacity
