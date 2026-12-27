@@ -5057,9 +5057,7 @@ if (item.screen === "manageTestimonials") {
     </ScrollView>
    )}
 
-     {/* FOOTER */}
-<View style={styles.footer}>
-</View>
+    
     </SafeAreaView>
   );
 }
@@ -5094,7 +5092,7 @@ const createStyles = (theme) =>
       position: "absolute",
       top: 70,
       left: 0,
-      bottom: 50,
+      bottom: 0,
       width: 270,
       maxWidth: "85%",
       backgroundColor: theme.menu,
