@@ -3682,6 +3682,131 @@ if (item.screen === "manageTestimonials") {
     </Text>
   </View>
 
+      {/* SAVE ANY TEAM */}
+<View style={{
+  marginTop: 15,
+  padding: 12,
+  backgroundColor: theme.input,
+  borderRadius: 9,
+}}>
+  <Text style={styles.fieldLabel}>ADD ANY TEAM TO YOUR LIBRARY</Text>
+
+  <TextInput
+    style={styles.aiFieldInput}
+    value={newTeamName}
+    onChangeText={setNewTeamName}
+    placeholder="Type any team name..."
+    placeholderTextColor={theme.muted}
+    autoCapitalize="words"
+  />
+
+  <TouchableOpacity
+    style={styles.aiGenerateButton}
+    onPress={saveTeam}
+  >
+    <Text style={styles.aiGenerateButtonText}>
+      {editingTeamId ? "UPDATE SAVED TEAM" : "SAVE TEAM"}
+    </Text>
+  </TouchableOpacity>
+
+  {editingTeamId && (
+    <TouchableOpacity
+      onPress={() => {
+        setNewTeamName("");
+        setEditingTeamId(null);
+      }}
+    >
+      <Text style={{ color: "#FF4444", textAlign: "center", marginTop: 10 }}>
+        CANCEL EDIT
+      </Text>
+    </TouchableOpacity>
+  )}
+</View>
+
+{/* SAVED TEAMS LIBRARY */}
+<View style={{
+  marginTop: 15,
+  padding: 12,
+  backgroundColor: theme.input,
+  borderRadius: 9,
+}}>
+  <Text style={styles.fieldLabel}>MY SAVED TEAMS</Text>
+
+  <TextInput
+    style={styles.aiFieldInput}
+    value={savedTeamSearch}
+    onChangeText={setSavedTeamSearch}
+    placeholder="Search my saved teams..."
+    placeholderTextColor={theme.muted}
+    autoCapitalize="words"
+  />
+
+  {savedTeamsLoading ? (
+    <Text style={styles.aiEmptyText}>Loading saved teams...</Text>
+  ) : (
+    savedTeams
+      .filter((team) =>
+        team.name.toLowerCase().includes(savedTeamSearch.trim().toLowerCase())
+      )
+      .map((team) => (
+        <View
+          key={team.id}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            paddingVertical: 10,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.border,
+          }}
+        >
+          <Text style={{ fontSize: 22, marginRight: 10 }}>⚽</Text>
+
+          <Text style={{ color: theme.text, flex: 1, fontWeight: "800" }}>
+            {team.name}
+          </Text>
+
+          <TouchableOpacity
+            onPress={() => {
+              if (!manualHomeTeam) {
+                setManualHomeTeam(team);
+              } else if (!manualAwayTeam) {
+                setManualAwayTeam(team);
+              } else {
+                setManualHomeTeam(team);
+                setManualAwayTeam(null);
+              }
+            }}
+            style={{ backgroundColor: "#087CFF", padding: 8, borderRadius: 6 }}
+          >
+            <Text style={{ color: "#FFFFFF", fontSize: 9, fontWeight: "900" }}>
+              SELECT
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => editSavedTeam(team)}
+            style={{ padding: 8 }}
+          >
+            <Text style={{ color: "#E9B949", fontWeight: "900" }}>EDIT</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => deleteSavedTeam(team.id)}
+            style={{ padding: 8 }}
+          >
+            <Text style={{ color: "#FF4444", fontWeight: "900" }}>✕</Text>
+          </TouchableOpacity>
+        </View>
+      ))
+  )}
+
+  {!savedTeamsLoading && savedTeams.length === 0 && (
+    <Text style={styles.aiEmptyText}>
+      No saved teams yet. Add your first team above.
+    </Text>
+  )}
+</View>
+
   <Text style={styles.fieldLabel}>MANUAL TEAM SEARCH</Text>
 
   <TextInput
