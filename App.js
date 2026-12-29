@@ -736,7 +736,122 @@ const searchFootballTeams = async () => {
     setTeamSearchLoading(false);
   }
 };
+  // LOAD SAVED TEAMS
+const loadSavedTeams = async () => {
+  try {
+    setSavedTeamsLoading(true);
 
+    const { data, error } = await supabase
+      .from("teams")
+      .select("*")
+      .order("name", { ascending: true });
+
+    if (error) throw error;
+
+    const formattedTeams = (data || []).map((team) => ({
+      id: team.id,
+      teamId: team.team_id || `saved-${team.id}`,
+      name: team.name,
+      crest: team.crest || null,
+    }));
+
+    setSavedTeams(formattedTeams);
+  } catch (error) {
+    setAiMessage(error.message || "Unable to load saved teams.");
+    setAiMessageType("error");
+  } finally {
+    setSavedTeamsLoading(false);
+  }
+};
+
+// SAVE OR UPDATE TEAM
+const saveTeam = async () => {
+  const name = newTeamName.trim();
+
+  if (!name) {
+    setAiMessage("Please enter a team name.");
+    setAiMessageType("error");
+    return;
+  }
+
+  try {
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!userData?.user) {
+      throw new Error("Please log in first.");
+    }
+
+    if (editingTeamId) {
+      const { error } = await supabase
+        .from("teams")
+        .update({ name })
+        .eq("id", editingTeamId);
+
+      if (error) throw error;
+    } else {
+      const { error } = await supabase
+        .from("teams")
+        .insert({
+          name,
+          crest: null,
+          team_id: null,
+          created_by: userData.user.id,
+        });
+
+      if (error) throw error;
+    }
+
+    setNewTeamName("");
+    setEditingTeamId(null);
+
+    await loadSavedTeams();
+
+    setAiMessage(
+      editingTeamId
+        ? "Team updated successfully."
+        : "Team saved successfully."
+    );
+    setAiMessageType("success");
+  } catch (error) {
+    setAiMessage(error.message || "Unable to save team.");
+    setAiMessageType("error");
+  }
+};
+
+// EDIT SAVED TEAM
+const editSavedTeam = (team) => {
+  setNewTeamName(team.name);
+  setEditingTeamId(team.id);
+};
+
+// DELETE SAVED TEAM
+const deleteSavedTeam = async (teamId) => {
+  try {
+    const { error } = await supabase
+      .from("teams")
+      .delete()
+      .eq("id", teamId);
+
+    if (error) throw error;
+
+    await loadSavedTeams();
+
+    setAiMessage("Team deleted successfully.");
+    setAiMessageType("success");
+  } catch (error) {
+    setAiMessage(error.message || "Unable to delete team.");
+    setAiMessageType("error");
+  }
+};
+// LOAD SAVED TEAMS WHEN MANAGER OPENS
+useEffect(() => {
+  if (screen === "aiGenerator") {
+    loadSavedTeams();
+  }
+}, [screen]);
   // ADD MANUAL FIXTURE
 const addManualFixture = () => {
   if (!manualHomeTeam || !manualAwayTeam) {
