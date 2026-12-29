@@ -155,6 +155,13 @@ const [teamSearchResults, setTeamSearchResults] = useState([]);
 const [teamSearchLoading, setTeamSearchLoading] = useState(false);
 const [manualHomeTeam, setManualHomeTeam] = useState(null);
 const [manualAwayTeam, setManualAwayTeam] = useState(null);
+
+// SAVED TEAMS LIBRARY
+const [savedTeams, setSavedTeams] = useState([]);
+const [savedTeamSearch, setSavedTeamSearch] = useState("");
+const [savedTeamsLoading, setSavedTeamsLoading] = useState(false);
+const [newTeamName, setNewTeamName] = useState("");
+const [editingTeamId, setEditingTeamId] = useState(null);
   // DATABASE PLAN MANAGEMENT STATE
   const [plans, setPlans] = useState([]);
     // PUBLIC PLANS
