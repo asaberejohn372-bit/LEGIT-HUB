@@ -4567,6 +4567,43 @@ if (item.screen === "manageTestimonials") {
               value={planTitle}
               onChangeText={setPlanTitle}
             />
+                <Text style={styles.fieldLabel}>PLAN COLOUR</Text>
+
+<View style={{ flexDirection: "row", gap: 12, marginBottom: 15 }}>
+  <TouchableOpacity
+    onPress={() => setPlanColor("#1FD655")}
+    style={{
+      flex: 1,
+      padding: 12,
+      borderRadius: 8,
+      backgroundColor: "#1FD655",
+      borderWidth: planColor === "#1FD655" ? 3 : 1,
+      borderColor: "#FFFFFF",
+      alignItems: "center",
+    }}
+  >
+    <Text style={{ color: "#06152B", fontWeight: "900" }}>
+      {planColor === "#1FD655" ? "✓ GREEN" : "GREEN"}
+    </Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity
+    onPress={() => setPlanColor("#BE2ED6")}
+    style={{
+      flex: 1,
+      padding: 12,
+      borderRadius: 8,
+      backgroundColor: "#BE2ED6",
+      borderWidth: planColor === "#BE2ED6" ? 3 : 1,
+      borderColor: "#FFFFFF",
+      alignItems: "center",
+    }}
+  >
+    <Text style={{ color: "#FFFFFF", fontWeight: "900" }}>
+      {planColor === "#BE2ED6" ? "✓ PURPLE" : "PURPLE"}
+    </Text>
+  </TouchableOpacity>
+</View>
 
             <Text style={styles.fieldLabel}>PLAN TYPE</Text>
             <View style={styles.planTypeRow}>
