@@ -193,7 +193,7 @@ const [testimonialMessage, setTestimonialMessage] = useState("");
   const [planPrice, setPlanPrice] = useState("0");
   const [planCurrency, setPlanCurrency] = useState("GHS");
   const [planStatus, setPlanStatus] = useState("pending");
-
+const [planColor, setPlanColor] = useState("#1FD655");
   const [planSelections, setPlanSelections] = useState([]);
   const [reviewSelections, setReviewSelections] = useState([]);
 const [adminSelections, setAdminSelections] = useState([]);
