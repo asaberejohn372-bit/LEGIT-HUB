@@ -2879,9 +2879,9 @@ borderColor: "#D5A928",
   </Text>
 
   <TouchableOpacity
-    onPress={() =>
-      Linking.openURL("https://t.me/BIGBLAKK25")
-    }
+  onPress={() =>
+  Linking.openURL("https://t.me/+zOJelBLrMMkyYTRk")
+}
     style={{
       backgroundColor: "#166534",
       paddingVertical: 15,
