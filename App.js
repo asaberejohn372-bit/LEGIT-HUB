@@ -1592,51 +1592,58 @@ const copyPlanBookingCode = async (code, planId, isFree = false) => {
     );
   }
 };
-  // SAVE OR UPDATE A PLAN
-  const savePlan = async () => {
-    if (!planTitle.trim()) {
-      setPlansMessage("Enter a plan title.");
-      setPlansMessageType("error");
-      return;
-    }
+// SAVE OR UPDATE A PLAN
+const savePlan = async () => {
+  if (!planTitle.trim()) {
+    setPlansMessage("Enter a plan title.");
+    setPlansMessageType("error");
+    return;
+  }
 
-    const type = reviewPlanType.toLowerCase();
-    const price = type === "free" ? 0 : Number(planPrice);
+  const type = reviewPlanType.toLowerCase();
+  const price = type === "free" ? 0 : Number(planPrice);
 
-    if (type === "paid" && (!Number.isFinite(price) || price <= 0)) {
-      setPlansMessage("Enter a valid paid plan price.");
-      setPlansMessageType("error");
-      return;
-    }
+  if (type === "paid" && (!Number.isFinite(price) || price <= 0)) {
+    setPlansMessage("Enter a valid paid plan price.");
+    setPlansMessageType("error");
+    return;
+  }
 
-    setPlansLoading(true);
-    setPlansMessage("");
+  setPlansLoading(true);
+  setPlansMessage("");
 
-    try {
-      const { data, error } = await supabase.rpc("admin_save_plan", {
-        p_plan_id: selectedPlanId,
-        p_title: planTitle.trim(),
-        p_plan_type: type,
-        p_price: price,
-        p_currency: "GHS",
-        p_booking_code: bookingCode.trim() || null,
-        p_status: planStatus,
-      });
+  try {
+    const { data, error } = await supabase.rpc("admin_save_plan", {
+      p_plan_id: selectedPlanId,
+      p_title: planTitle.trim(),
+      p_plan_type: type,
+      p_price: price,
+      p_currency: "GHS",
+      p_booking_code: bookingCode.trim() || null,
+      p_status: planStatus,
+    });
 
-      if (error) throw error;
+    if (error) throw error;
 
-      setSelectedPlanId(data);
-      setPlansMessage("Plan saved successfully.");
-      setPlansMessageType("success");
+    const { error: colorError } = await supabase
+      .from("plans")
+      .update({ plan_color: planColor })
+      .eq("id", data);
 
-      await loadPlans();
-    } catch (error) {
-      setPlansMessage(error.message || "Unable to save plan.");
-      setPlansMessageType("error");
-    } finally {
-      setPlansLoading(false);
-    }
-  };
+    if (colorError) throw colorError;
+
+    setSelectedPlanId(data);
+    setPlansMessage("Plan saved successfully.");
+    setPlansMessageType("success");
+
+    await loadPlans();
+  } catch (error) {
+    setPlansMessage(error.message || "Unable to save plan.");
+    setPlansMessageType("error");
+  } finally {
+    setPlansLoading(false);
+  }
+};
  
   // SAVE AND PUBLISH COMPLETE PLAN SECURELY
   const saveAndPublishPlan = async () => {
