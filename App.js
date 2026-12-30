@@ -1334,7 +1334,8 @@ const loadTestimonials = async () => {
     setTestimonialsLoading(false);
   }
 };
-// SEND CUSTOMER NOTIFICATION
+  
+// SEND CUSTOMER NOTIFICATION + REAL PUSH
 const sendNotification = async () => {
   if (!notificationTitle.trim() || !notificationMessage.trim()) {
     alert("Please enter a title and message.");
@@ -1342,30 +1343,60 @@ const sendNotification = async () => {
   }
 
   try {
-    const { data: userData } = await supabase.auth.getUser();
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
 
-    if (!userData?.user) {
+    if (userError || !userData?.user) {
       alert("Please log in first.");
       return;
     }
 
-    const { error } = await supabase
+    const title = notificationTitle.trim();
+    const message = notificationMessage.trim();
+
+    // SAVE IN-APP NOTIFICATION
+    const { error: notificationError } = await supabase
       .from("notifications")
       .insert({
-        title: notificationTitle.trim(),
-        message: notificationMessage.trim(),
+        title,
+        message,
         target_user_id: null,
       });
 
-    if (error) throw error;
+    if (notificationError) throw notificationError;
 
-    alert("Notification sent successfully!");
+    // SEND REAL PUSH NOTIFICATION
+    const { data: pushData, error: pushError } =
+      await supabase.functions.invoke("send-push", {
+        body: {
+          title,
+          message,
+          url: "/",
+        },
+      });
+
     setNotificationTitle("");
     setNotificationMessage("");
+
+    if (pushError) {
+      console.error("Push notification failed:", pushError);
+      alert(
+        "In-app notification saved, but push notification failed: " +
+        (pushError.message || "Unknown error")
+      );
+      return;
+    }
+
+    console.log("Push notification response:", pushData);
+
+    alert("Notification sent successfully!");
+
   } catch (error) {
+    console.error("Notification error:", error);
     alert(error.message || "Could not send notification.");
   }
 };
+
 // LOAD ALL TESTIMONIALS FOR ADMIN
 const loadAdminTestimonials = async () => {
   try {
