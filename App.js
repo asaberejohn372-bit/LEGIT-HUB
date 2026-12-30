@@ -1625,12 +1625,15 @@ const savePlan = async () => {
 
     if (error) throw error;
 
-    const { error: colorError } = await supabase
-      .from("plans")
-      .update({ plan_color: planColor })
-      .eq("id", data);
+    const { error: colorError } = await supabase.rpc(
+  "admin_set_plan_color",
+  {
+    p_plan_id: data,
+    p_plan_color: planColor,
+  }
+);
 
-    if (colorError) throw colorError;
+if (colorError) throw colorError;
 
     setSelectedPlanId(data);
     setPlansMessage("Plan saved successfully.");
