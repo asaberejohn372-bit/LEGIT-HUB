@@ -1058,7 +1058,7 @@ const loadPublicPlans = async () => {
   try {
     const { data, error } = await supabase
       .from("plans")
-      .select("id, title, plan_type, price, currency, status, created_at")
+ .select("id, title, plan_type, price, currency, status, created_at, plan_color")
       .eq("status", "published")
       .order("created_at", { ascending: false });
 
