@@ -1,5 +1,4 @@
 
-import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "./lib/supabase";
 import * as Clipboard from "expo-clipboard";
 import { Platform } from "react-native";
@@ -2154,9 +2153,9 @@ const textColour = "#FFFFFF";
     <View
       key={plan.id}
       style={{
-        backgroundColor: "#0B2447",
-        borderWidth: 1,
-        borderColor: "#1D4E89",
+        backgroundColor: "#0B1830",
+borderWidth: 2,
+borderColor: "#D5A928",
         borderRadius: 18,
         marginBottom: 22,
         width: "100%",
@@ -2171,8 +2170,8 @@ const textColour = "#FFFFFF";
           paddingVertical: 15,
           paddingHorizontal: 12,
           alignItems: "center",
-          borderBottomWidth: 3,
-          borderBottomColor: isFree ? "#D6D600" : "#00A6C7",
+      borderBottomWidth: 3,
+borderBottomColor: "#D5A928",
         }}
       >
         <Text
@@ -2426,7 +2425,9 @@ const statusLabel =
             paddingVertical: 18,
             paddingHorizontal: 12,
             borderRadius: 12,
-            alignItems: "center",
+borderWidth: 2,
+borderColor: "#D5A928",
+alignItems: "center",
             justifyContent: "center",
             marginHorizontal: 12,
             marginTop: 14,
@@ -2470,6 +2471,8 @@ const statusLabel =
             paddingVertical: 18,
             paddingHorizontal: 12,
             borderRadius: 12,
+            borderWidth: 2,
+borderColor: "#D5A928",
             alignItems: "center",
             justifyContent: "center",
             marginHorizontal: 12,
