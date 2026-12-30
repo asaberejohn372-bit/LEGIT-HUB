@@ -45,51 +45,60 @@ const [paymentReference, setPaymentReference] = useState("");
 const enablePushNotifications = async () => {
   try {
     if (Platform.OS !== "web") {
-      Alert.alert("Unavailable", "Push notifications require the website.");
-      return;
-    }
-
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-      Alert.alert("Not supported", "Your browser does not support push notifications.");
+      window.alert("Push notifications require the website.");
       return;
     }
 
     if (!("Notification" in window)) {
-      Alert.alert("Not supported", "Notifications are unavailable in this browser.");
+      window.alert("Notifications are not supported by this browser.");
       return;
     }
 
-    const { data: userData, error: userError } =
-      await supabase.auth.getUser();
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+      window.alert("Your browser does not support push notifications.");
+      return;
+    }
 
-    if (userError || !userData?.user) {
-      Alert.alert("Login required", "Please log in before enabling notifications.");
+    if (Notification.permission === "denied") {
+      window.alert(
+        "Notifications are blocked. Please allow them in your iPhone settings."
+      );
       return;
     }
 
     const permission = await Notification.requestPermission();
 
     if (permission !== "granted") {
-      Alert.alert("Permission needed", "Please allow notifications for LEGIT HUB.");
+      window.alert("Please allow notifications for LEGIT HUB.");
       return;
     }
 
-    const registration = await navigator.serviceWorker.register("/sw.js");
+    const registration =
+      await navigator.serviceWorker.register("/sw.js");
 
     await navigator.serviceWorker.ready;
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData?.user) {
+      window.alert("Please log in before enabling notifications.");
+      return;
+    }
 
     const publicKey =
       "BDycWLbo76v785YfMwBWfBDnKefIQZvSshtanrw2vnMXBzuRUrBwnedwpMZ0fISsiddrM7Y5Ty9DEErokxPIQ5c";
 
-    const urlBase64ToUint8Array = (base64String) => {
-      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-      const base64 = (base64String + padding)
-        .replace(/-/g, "+")
-        .replace(/_/g, "/");
+    const padding = "=".repeat((4 - (publicKey.length % 4)) % 4);
+    const base64 = (publicKey + padding)
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
 
-      const rawData = window.atob(base64);
-      return Uint8Array.from(rawData, (char) => char.charCodeAt(0));
-    };
+    const rawData = window.atob(base64);
+    const applicationServerKey = Uint8Array.from(
+      rawData,
+      (char) => char.charCodeAt(0)
+    );
 
     let pushSubscription =
       await registration.pushManager.getSubscription();
@@ -97,7 +106,7 @@ const enablePushNotifications = async () => {
     if (!pushSubscription) {
       pushSubscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(publicKey),
+        applicationServerKey,
       });
     }
 
@@ -113,16 +122,14 @@ const enablePushNotifications = async () => {
 
     if (saveError) throw saveError;
 
-    Alert.alert(
-      "Success",
-      "Push notifications are now enabled on this device!"
-    );
+    window.alert("LEGIT HUB notifications enabled successfully!");
 
   } catch (error) {
     console.error("Push notification error:", error);
-    Alert.alert(
-      "Notification error",
-      error.message || "Could not enable push notifications."
+
+    window.alert(
+      "Notification error: " +
+      (error.message || "Could not enable notifications.")
     );
   }
 };
