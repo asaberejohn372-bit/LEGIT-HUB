@@ -1730,6 +1730,7 @@ const editPlan = async (plan) => {
   setPlanPrice(String(plan.price ?? 0));
   setPlanCurrency(plan.currency || "GHS");
   setPlanStatus(plan.status || "pending");
+  setPlanColor(plan.plan_color || "#1FD655");
 
   setReviewPlanType(
     plan.plan_type === "free" ? "Free" : "Paid"
