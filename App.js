@@ -31,6 +31,7 @@ const [notificationsLoading, setNotificationsLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [copiedBookingCodePlanId, setCopiedBookingCodePlanId] = useState(null);
   const planShine = useRef(new Animated.Value(0)).current;
+  const homeFade = useRef(new Animated.Value(0)).current;
   // LEAGUE TABLES
 const [selectedCompetition, setSelectedCompetition] = useState("PL");
 const [leagueStandings, setLeagueStandings] = useState([]);
