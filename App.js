@@ -1898,25 +1898,25 @@ const editPlan = async (plan) => {
       />
 
 
+
 {/* HEADER */}
 <View
   style={{
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: "transparent",
-    borderWidth: 0,
-    paddingHorizontal: 12,
-    paddingVertical: 2,
-    minHeight: 35,
-    elevation: 0,
+    backgroundColor: "#070B14",
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    minHeight: 48,
+    gap: 8,
   }}
 >
+  {/* LOGO */}
   <TouchableOpacity onPress={goHome}>
     <Text
       style={{
         ...styles.logo,
-        fontSize: 21,
+        fontSize: 19,
       }}
       numberOfLines={1}
     >
@@ -1924,24 +1924,52 @@ const editPlan = async (plan) => {
     </Text>
   </TouchableOpacity>
 
-{/* MENU BUTTON */}
-<TouchableOpacity
-  onPress={() => setMenuOpen(!menuOpen)}
-  style={{
-    backgroundColor: "#023E8A",
-    borderWidth: 1,
-    borderColor: "#48CAE4",
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 9,
-    alignItems: "center",
-    justifyContent: "center",
-  }}
->
-  <Text style={{ fontSize: 24, color: "#FFFFFF", fontWeight: "900" }}>
-    ☰
-  </Text>
-</TouchableOpacity>
+  {/* MENU BUTTON */}
+  <TouchableOpacity
+    onPress={() => setMenuOpen(!menuOpen)}
+    style={{
+      backgroundColor: "#070B14",
+      borderWidth: 1,
+      borderColor: "#E9B949",
+      paddingHorizontal: 9,
+      paddingVertical: 5,
+      borderRadius: 9,
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <Text style={{ fontSize: 23, color: "#E9B949", fontWeight: "900" }}>
+      ☰
+    </Text>
+  </TouchableOpacity>
+
+  {/* CUSTOMER NAMEPLATE */}
+  {username ? (
+    <View
+      style={{
+        flex: 1,
+        borderWidth: 1,
+        borderColor: "#E9B949",
+        borderRadius: 8,
+        paddingHorizontal: 7,
+        paddingVertical: 7,
+        minWidth: 0,
+        justifyContent: "center",
+      }}
+    >
+      <Text
+        style={{
+          color: "#E9B949",
+          fontSize: 11,
+          fontWeight: "900",
+          textAlign: "center",
+          flexWrap: "wrap",
+        }}
+      >
+        {username.toUpperCase()}
+      </Text>
+    </View>
+  ) : null}
 
   {/* NOTIFICATION BUTTON */}
   <TouchableOpacity
@@ -1949,7 +1977,7 @@ const editPlan = async (plan) => {
       setScreen("notifications");
       loadNotifications();
     }}
-    style={{ padding: 6, marginRight: 3 }}
+    style={{ padding: 5 }}
   >
     <View>
       <Text style={{ fontSize: 19, color: "#E9B949" }}>
