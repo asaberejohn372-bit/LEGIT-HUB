@@ -2413,7 +2413,7 @@ const statusLabel =
 }
           disabled={!bookingCode}
           style={{
-            backgroundColor: isFree ? "#FFFF3F" : "#48CAE4",
+          backgroundColor: planColour,
             paddingVertical: 18,
             paddingHorizontal: 12,
             borderRadius: 12,
@@ -2428,7 +2428,7 @@ const statusLabel =
         >
           <Text
             style={{
-              color: "#06304A",
+              color: "#FFFFFF",
               fontWeight: "900",
               fontSize: 16,
               textAlign: "center",
@@ -2457,7 +2457,7 @@ const statusLabel =
           onPress={() => startPaystackPayment(plan)}
           disabled={paymentLoading}
           style={{
-            backgroundColor: "#48CAE4",
+            backgroundColor: planColour,
             paddingVertical: 18,
             paddingHorizontal: 12,
             borderRadius: 12,
@@ -2472,7 +2472,7 @@ const statusLabel =
         >
           <Text
             style={{
-              color: "#06304A",
+              color: "#FFFFFF",
               fontWeight: "900",
               fontSize: 16,
               textAlign: "center",
