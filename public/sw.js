@@ -1,15 +1,23 @@
+
 self.addEventListener("push", function (event) {
-  const data = event.data ? event.data.json() : {};
+  let data = {};
+
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (error) {
+    data = {};
+  }
 
   const title = data.title || "LEGIT HUB";
 
   const options = {
-    body: data.message || "You have a new update!",
+    body: data.message || data.body || "You have a new update!",
     icon: "/apple-touch-icon.jpg",
     badge: "/apple-touch-icon.jpg",
     data: {
-      url: "/"
-    }
+      url: data.url || "/"
+    },
+    vibrate: [200, 100, 200]
   };
 
   event.waitUntil(
@@ -20,7 +28,21 @@ self.addEventListener("push", function (event) {
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
 
+  const url = event.notification.data?.url || "/";
+
   event.waitUntil(
-    clients.openWindow("/")
+    clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then(function (windowClients) {
+      for (const client of windowClients) {
+        if ("focus" in client) {
+          client.navigate(url);
+          return client.focus();
+        }
+      }
+
+      return clients.openWindow(url);
+    })
   );
 });
