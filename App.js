@@ -241,35 +241,37 @@ const [adminSelections, setAdminSelections] = useState([]);
   });
 
   
+
 const theme = darkMode
   ? {
-      background: "#06152B",
-      header: "#023E8A",
-      menu: "#0B2D5C",
-      card: "#0B2447",
+      background: "#070B14",
+      header: "#070B14",
+      menu: "#0B1220",
+      card: "#0B1220",
       text: "#FFFFFF",
       muted: "#B8CBE3",
-      border: "#1D4E89",
-      accent: "#023E8A",
-      input: "#102D52",
-      freePlan: "#FFFF3F",
-      paidPlan: "#48CAE4",
+      border: "#263449",
+      accent: "#E9B949",
+      input: "#101A2C",
+      freePlan: "#1FD655",
+      paidPlan: "#8B5CF6",
       recovery: "#FF2C2C",
     }
   : {
       background: "#F1F6FD",
-      header: "#023E8A",
+      header: "#070B14",
       menu: "#E3EEFC",
       card: "#FFFFFF",
       text: "#102A43",
       muted: "#607D9B",
       border: "#B8D0ED",
-      accent: "#023E8A",
+      accent: "#E9B949",
       input: "#EDF4FD",
-      freePlan: "#FFFF3F",
-      paidPlan: "#48CAE4",
+      freePlan: "#1FD655",
+      paidPlan: "#8B5CF6",
       recovery: "#FF2C2C",
     };
+
 
 
   const styles = createStyles(theme);
