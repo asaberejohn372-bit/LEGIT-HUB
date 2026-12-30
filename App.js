@@ -40,7 +40,94 @@ const [standingsError, setStandingsError] = useState("");
   
 const [paymentLoading, setPaymentLoading] = useState(false);
 const [paymentReference, setPaymentReference] = useState("");
- // PLAN GOLD SHINE ANIMATION
+
+// ENABLE REAL PUSH NOTIFICATIONS
+const enablePushNotifications = async () => {
+  try {
+    if (Platform.OS !== "web") {
+      Alert.alert("Unavailable", "Push notifications require the website.");
+      return;
+    }
+
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+      Alert.alert("Not supported", "Your browser does not support push notifications.");
+      return;
+    }
+
+    if (!("Notification" in window)) {
+      Alert.alert("Not supported", "Notifications are unavailable in this browser.");
+      return;
+    }
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData?.user) {
+      Alert.alert("Login required", "Please log in before enabling notifications.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      Alert.alert("Permission needed", "Please allow notifications for LEGIT HUB.");
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.register("/sw.js");
+
+    await navigator.serviceWorker.ready;
+
+    const publicKey =
+      "BDycWLbo76v785YfMwBWfBDnKefIQZvSshtanrw2vnMXBzuRUrBwnedwpMZ0fISsiddrM7Y5Ty9DEErokxPIQ5c";
+
+    const urlBase64ToUint8Array = (base64String) => {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+      const rawData = window.atob(base64);
+      return Uint8Array.from(rawData, (char) => char.charCodeAt(0));
+    };
+
+    let pushSubscription =
+      await registration.pushManager.getSubscription();
+
+    if (!pushSubscription) {
+      pushSubscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey),
+      });
+    }
+
+    const { error: saveError } = await supabase
+      .from("push_subscriptions")
+      .upsert(
+        {
+          id: userData.user.id,
+          subscription: pushSubscription.toJSON(),
+        },
+        { onConflict: "id" }
+      );
+
+    if (saveError) throw saveError;
+
+    Alert.alert(
+      "Success",
+      "Push notifications are now enabled on this device!"
+    );
+
+  } catch (error) {
+    console.error("Push notification error:", error);
+    Alert.alert(
+      "Notification error",
+      error.message || "Could not enable push notifications."
+    );
+  }
+};
+
+  // PLAN GOLD SHINE ANIMATION
 useEffect(() => {
   const animation = Animated.loop(
     Animated.sequence([
