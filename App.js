@@ -2131,6 +2131,18 @@ const editPlan = async (plan) => {
     </TouchableOpacity>
 
     <View style={styles.divider} />
+        
+<TouchableOpacity
+  style={styles.menuItem}
+  onPress={() => {
+    setMenuOpen(false);
+    enablePushNotifications();
+  }}
+>
+  <Text style={styles.menuLink}>Enable Push Notifications 🔔</Text>
+  <Text style={styles.arrow}>›</Text>
+</TouchableOpacity>
+
 
     <TouchableOpacity
       style={styles.menuItem}
