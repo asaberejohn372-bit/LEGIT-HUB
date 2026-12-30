@@ -39,6 +39,28 @@ const [standingsError, setStandingsError] = useState("");
   
 const [paymentLoading, setPaymentLoading] = useState(false);
 const [paymentReference, setPaymentReference] = useState("");
+ // PLAN GOLD SHINE ANIMATION
+useEffect(() => {
+  const animation = Animated.loop(
+    Animated.sequence([
+      Animated.timing(planShine, {
+        toValue: 1,
+        duration: 2200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(planShine, {
+        toValue: 0,
+        duration: 0,
+        useNativeDriver: true,
+      }),
+      Animated.delay(1200),
+    ])
+  );
+
+  animation.start();
+
+  return () => animation.stop();
+}, []);
   // RESTORE LOGIN SESSION AND ADMIN STATUS
   useEffect(() => {
     let mounted = true;
