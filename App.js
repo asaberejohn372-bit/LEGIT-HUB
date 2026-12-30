@@ -62,6 +62,18 @@ useEffect(() => {
 
   return () => animation.stop();
 }, []);
+  // HOME SCREEN TRANSITION
+useEffect(() => {
+  if (screen === "home") {
+    homeFade.setValue(0);
+
+    Animated.timing(homeFade, {
+      toValue: 1,
+      duration: 500,
+      useNativeDriver: true,
+    }).start();
+  }
+}, [screen]);
   // RESTORE LOGIN SESSION AND ADMIN STATUS
   useEffect(() => {
     let mounted = true;
@@ -2093,11 +2105,25 @@ const editPlan = async (plan) => {
 
       {/* HOME */}
       {screen === "home" && (
-        <ScrollView
-          style={styles.homeScroll}
-          contentContainerStyle={styles.homeContainer}
-          showsVerticalScrollIndicator={false}
-        >
+      <Animated.ScrollView
+  style={[
+    styles.homeScroll,
+    {
+      opacity: homeFade,
+      transform: [
+        {
+          translateY: homeFade.interpolate({
+            inputRange: [0, 1],
+            outputRange: [12, 0],
+          }),
+        },
+      ],
+    },
+  ]}
+  contentContainerStyle={styles.homeContainer}
+  showsVerticalScrollIndicator={false}
+>
+        
            {/* SHORT LEGIT HUB CARD */}
 <View
   style={{
@@ -2889,7 +2915,7 @@ borderColor: "#D5A928",
     18+ | PLAY RESPONSIBLY
   </Text>
 </View>
-</ScrollView>
+</Animated.ScrollView>
 )}
 
       {/* SIGN UP */}
