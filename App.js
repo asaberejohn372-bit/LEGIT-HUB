@@ -1705,6 +1705,15 @@ if (colorError) throw colorError;
       );
 
       if (error) throw error;
+      const { error: colorError } = await supabase.rpc(
+  "admin_set_plan_color",
+  {
+    p_plan_id: selectedPlanId || data,
+    p_plan_color: planColor,
+  }
+);
+
+if (colorError) throw colorError;
 
       setSelectedPlanId(null);
 setPlanStatus("published");
