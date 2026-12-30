@@ -2134,13 +2134,9 @@ const editPlan = async (plan) => {
   const isFree = plan.plan_type === "free";
   const bookingCode = details?.booking_code;
 
-  const planColour = isFree
-    ? "#FFFF3F"
-    : "#48CAE4";
+  const planColour = plan.plan_color || "#1FD655";
 
-  const textColour = isFree
-    ? "#172033"
-    : "#06304A";
+const textColour = "#FFFFFF";
 
   return (
     <View
