@@ -41,6 +41,7 @@ const [standingsError, setStandingsError] = useState("");
 const [paymentLoading, setPaymentLoading] = useState(false);
 const [paymentReference, setPaymentReference] = useState("");
 
+
 // ENABLE REAL PUSH NOTIFICATIONS
 const enablePushNotifications = async () => {
   try {
@@ -114,10 +115,10 @@ const enablePushNotifications = async () => {
       .from("push_subscriptions")
       .upsert(
         {
-          id: userData.user.id,
+          user_id: userData.user.id,
           subscription: pushSubscription.toJSON(),
         },
-        { onConflict: "id" }
+        { onConflict: "user_id" }
       );
 
     if (saveError) throw saveError;
