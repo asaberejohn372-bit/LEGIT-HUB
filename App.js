@@ -2186,30 +2186,52 @@ borderColor: "#D5A928",
         overflow: "hidden",
       }}
     >
-      {/* COLOURED PLAN HEADER */}
-      <View
-        style={{
-          backgroundColor: planColour,
-          paddingVertical: 15,
-          paddingHorizontal: 12,
-          alignItems: "center",
-      borderBottomWidth: 3,
-borderBottomColor: "#D5A928",
-        }}
-      >
-        <Text
-          style={{
-            color: textColour,
-            fontSize: 19,
-            fontWeight: "900",
-            textAlign: "center",
-            letterSpacing: 1.5,
-          }}
-        >
-          {plan.title}
-        </Text>
-      </View>
+ {/* COLOURED PLAN HEADER */}
+<View
+  style={{
+    backgroundColor: planColour,
+    position: "relative",
+    overflow: "hidden",
+    paddingVertical: 15,
+    paddingHorizontal: 12,
+    alignItems: "center",
+    borderBottomWidth: 3,
+    borderBottomColor: "#D5A928",
+  }}
+>
+  <Animated.View
+    pointerEvents="none"
+    style={{
+      position: "absolute",
+      top: -20,
+      bottom: -20,
+      width: 65,
+      backgroundColor: "rgba(255,255,255,0.35)",
+      opacity: 0.7,
+      transform: [
+        {
+          translateX: planShine.interpolate({
+            inputRange: [0, 1],
+            outputRange: [-100, 420],
+          }),
+        },
+        { rotate: "20deg" },
+      ],
+    }}
+  />
 
+  <Text
+    style={{
+      color: textColour,
+      fontSize: 19,
+      fontWeight: "900",
+      textAlign: "center",
+      letterSpacing: 1.5,
+    }}
+  >
+    {plan.title}
+  </Text>
+</View>
       {/* PLAN TYPE AND PRICE */}
       <View
         style={{
