@@ -2143,7 +2143,7 @@ const editPlan = async (plan) => {
   style={styles.menuItem}
   onPress={() => {
     setMenuOpen(false);
-    Alert.alert("Test", "Push button is responding!");
+    enablePushNotifications();
   }}
 >
   <Text style={styles.menuLink}>Enable Push Notifications 🔔</Text>
