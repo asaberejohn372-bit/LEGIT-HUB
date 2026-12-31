@@ -2345,7 +2345,7 @@ const editPlan = async (plan) => {
 {/* SHORT LEGIT HUB CARD */}
 <Animated.View
   style={{
-    backgroundColor: "#023E8A",
+    backgroundColor: "#000000",
     borderWidth: 1,
     borderColor: "#D5A928",
     borderRadius: 12,
