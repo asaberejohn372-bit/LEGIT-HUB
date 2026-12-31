@@ -5265,7 +5265,7 @@ if (item.screen === "manageTestimonials") {
     {planColor === "#9F0202" ? "✓ DEEP RED" : "DEEP RED"}
   </Text>
 </TouchableOpacity>
-
+</View>
             <Text style={styles.fieldLabel}>PLAN TYPE</Text>
             <View style={styles.planTypeRow}>
               {["Free", "Paid"].map((type) => (
