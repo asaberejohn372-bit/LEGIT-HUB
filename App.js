@@ -2156,10 +2156,21 @@ const editPlan = async (plan) => {
         <Text style={styles.menuLink}>{item}</Text>
         <Text style={styles.arrow}>›</Text>
       </TouchableOpacity>
-    ))}
+     ))}
+
+    {/* SCREENSHOT MODE */}
+    <TouchableOpacity
+      style={styles.menuItem}
+      onPress={() => {
+        setMenuOpen(false);
+        setScreen("screenshotMode");
+      }}
+    >
+      <Text style={styles.menuLink}>📸 Screenshot Mode</Text>
+      <Text style={styles.arrow}>›</Text>
+    </TouchableOpacity>
 
     <View style={styles.divider} />
-
     <TouchableOpacity
       style={styles.modeButton}
       onPress={() => setDarkMode(!darkMode)}
