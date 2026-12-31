@@ -312,6 +312,7 @@ const [testimonialMessage, setTestimonialMessage] = useState("");
   const [expandedPlanId, setExpandedPlanId] = useState(null);
   const [publicPlanDetails, setPublicPlanDetails] = useState(null);
   const [publicPlanDetailsById, setPublicPlanDetailsById] = useState({});
+  const [screenshotPlanMatchesById, setScreenshotPlanMatchesById] = useState({});
   const [publicPlanLoading, setPublicPlanLoading] = useState(false);
   const [publicPlanMessage, setPublicPlanMessage] = useState("");
   const [plansLoading, setPlansLoading] = useState(false);
@@ -1216,23 +1217,41 @@ const loadPublicPlans = async () => {
 
     setPlanSubscriberCounts(counts);
 
-    // LOAD PLAN MATCHES
-    const details = {};
+  // LOAD PLAN MATCHES
+const details = {};
+const screenshotMatches = {};
 
-    await Promise.all(
-      plansList.map(async (plan) => {
-        const { data: planData, error: planError } =
-          await supabase.rpc("get_plan_access", {
-            p_plan_id: plan.id,
-          });
+await Promise.all(
+  plansList.map(async (plan) => {
 
-        if (planError) throw planError;
+    // NORMAL HOME SCREEN ACCESS
+    const {
+      data: planData,
+      error: planError,
+    } = await supabase.rpc("get_plan_access", {
+      p_plan_id: plan.id,
+    });
 
-        details[plan.id] = planData;
-      })
-    );
+    if (planError) throw planError;
 
-    setPublicPlanDetailsById(details);
+    details[plan.id] = planData;
+
+    // PUBLIC MATCH INFORMATION FOR SCREENSHOT MODE
+    const {
+      data: matchesData,
+      error: matchesError,
+    } = await supabase.rpc("get_public_plan_matches", {
+      p_plan_id: plan.id,
+    });
+
+    if (matchesError) throw matchesError;
+
+    screenshotMatches[plan.id] = matchesData || [];
+  })
+);
+
+setPublicPlanDetailsById(details);
+setScreenshotPlanMatchesById(screenshotMatches);
 
   } catch (error) {
     setPublicPlanMessage(
@@ -3171,18 +3190,13 @@ borderColor: "#D5A928",
       </Text>
     ) : (
       publicPlans.map((plan) => {
-        const details = publicPlanDetailsById[plan.id];
-        const isFree = plan.plan_type === "free";
+ const isFree = plan.plan_type === "free";
 
-        // Only show predictions the visitor is allowed to see.
-       const canShowSelections = isFree || details?.locked === false;
-        
-        const selections = canShowSelections
-          ? details?.selections || []
-          : [];
+// Load public match information for both FREE and PAID plans.
+const selections = screenshotPlanMatchesById[plan.id] || [];
 
-        const planColour = plan.plan_color || "#1FD655";
-
+// Keep each plan's existing colour.
+const planColour = plan.plan_color || "#1FD655";
         return (
           <View
             key={plan.id}
@@ -3228,173 +3242,170 @@ borderColor: "#D5A928",
               </Text>
             </View>
 
-            {/* PREDICTIONS */}
-            {canShowSelections ? (
-              selections.length > 0 ? (
-                selections.map((selection, index) => {
-                  const hasScore =
-                    selection.home_score !== null &&
-                    selection.home_score !== undefined &&
-                    selection.away_score !== null &&
-                    selection.away_score !== undefined;
+      
+{/* PREDICTIONS */}
+{selections.length > 0 ? (
+  selections.map((selection, index) => {
+    const hasScore =
+      selection.home_score !== null &&
+      selection.home_score !== undefined &&
+      selection.away_score !== null &&
+      selection.away_score !== undefined;
 
-                  const matchStatus = String(
-                    selection.match_status || "SCHEDULED"
-                  ).toUpperCase();
+    const matchStatus = String(
+      selection.match_status || "SCHEDULED"
+    ).toUpperCase();
 
-                  return (
-                    <View
-                      key={selection.id || index}
-                      style={{
-                        padding: 13,
-                        borderBottomWidth:
-                          index === selections.length - 1 ? 0 : 1,
-                        borderBottomColor: "#29466B",
-                      }}
-                    >
-                      <Text style={{
-                        color:
-                          matchStatus === "LIVE"
-                            ? "#22C55E"
-                            : matchStatus === "FULL-TIME"
-                            ? "#48CAE4"
-                            : "#B8CBE3",
-                        fontSize: 11,
-                        fontWeight: "900",
-                        textAlign: "center",
-                        marginBottom: 8,
-                      }}>
-                        {matchStatus}
-                      </Text>
+    const settlement = String(
+      selection.settlement_status || ""
+    ).toLowerCase();
 
-                      <View style={{
-                        flexDirection: "row",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                      }}>
-                        <View style={{
-  flex: 1,
-  alignItems: "center",
-  justifyContent: "center",
-}}>
-  {selection.home_team_crest ? (
-    <Image
-      source={{ uri: selection.home_team_crest }}
-      style={{ width: 25, height: 25, marginBottom: 4 }}
-      resizeMode="contain"
-    />
-  ) : null}
+    return (
+      <View
+        key={selection.id || index}
+        style={{
+          padding: 13,
+          borderBottomWidth:
+            index === selections.length - 1 ? 0 : 1,
+          borderBottomColor: "#29466B",
+        }}
+      >
+        <Text style={{
+          color:
+            matchStatus === "LIVE"
+              ? "#22C55E"
+              : matchStatus === "FULL-TIME"
+              ? "#48CAE4"
+              : "#B8CBE3",
+          fontSize: 11,
+          fontWeight: "900",
+          textAlign: "center",
+          marginBottom: 8,
+        }}>
+          {matchStatus}
+        </Text>
 
-  <Text style={{
-    color: "#FFFFFF",
-    fontSize: 12,
-    fontWeight: "800",
-    textAlign: "center",
-  }}>
-    {selection.home_team}
-  </Text>
-</View>
+        <View style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}>
+          <View style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
+            {selection.home_team_crest ? (
+              <Image
+                source={{ uri: selection.home_team_crest }}
+                style={{ width: 25, height: 25, marginBottom: 4 }}
+                resizeMode="contain"
+              />
+            ) : null}
 
-                        <Text style={{
-                          color: "#FFFFFF",
-                          fontSize: 18,
-                          fontWeight: "900",
-                          marginHorizontal: 8,
-                        }}>
-                          {hasScore
-                            ? `${selection.home_score} : ${selection.away_score}`
-                            : "VS"}
-                        </Text>
+            <Text style={{
+              color: "#FFFFFF",
+              fontSize: 12,
+              fontWeight: "800",
+              textAlign: "center",
+            }}>
+              {selection.home_team}
+            </Text>
+          </View>
 
-                        <View style={{
-  flex: 1,
-  alignItems: "center",
-  justifyContent: "center",
-}}>
-  {selection.away_team_crest ? (
-    <Image
-      source={{ uri: selection.away_team_crest }}
-      style={{ width: 25, height: 25, marginBottom: 4 }}
-      resizeMode="contain"
-    />
-  ) : null}
+          <Text style={{
+            color: "#FFFFFF",
+            fontSize: 18,
+            fontWeight: "900",
+            marginHorizontal: 8,
+          }}>
+            {hasScore
+              ? `${selection.home_score} : ${selection.away_score}`
+              : "VS"}
+          </Text>
 
-  <Text style={{
-    color: "#FFFFFF",
-    fontSize: 12,
-    fontWeight: "800",
-    textAlign: "center",
-  }}>
-    {selection.away_team}
-  </Text>
-</View>
+          <View style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
+            {selection.away_team_crest ? (
+              <Image
+                source={{ uri: selection.away_team_crest }}
+                style={{ width: 25, height: 25, marginBottom: 4 }}
+                resizeMode="contain"
+              />
+            ) : null}
 
-</View>
+            <Text style={{
+              color: "#FFFFFF",
+              fontSize: 12,
+              fontWeight: "800",
+              textAlign: "center",
+            }}>
+              {selection.away_team}
+            </Text>
+          </View>
+        </View>
 
-<Text style={{
-  color: "#B8CBE3",
-                        fontSize: 13,
-                        fontWeight: "800",
-                        textAlign: "center",
-                        marginTop: 10,
-                      }}>
-                      {selection.prediction}
-</Text>
+        {/* FREE PLAN PREDICTIONS ONLY */}
+        {isFree ? (
+          <>
+            <Text style={{
+              color: "#B8CBE3",
+              fontSize: 13,
+              fontWeight: "800",
+              textAlign: "center",
+              marginTop: 10,
+            }}>
+              {selection.prediction}
+            </Text>
 
-{String(selection.settlement_status || "").toLowerCase() === "won" ? (
-  <Text style={{
-    color: "#22C55E",
-    fontSize: 19,
-    fontWeight: "900",
-    textAlign: "center",
-    marginTop: 5,
-  }}>
-    ✓ WON
-  </Text>
-) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
-  <Text style={{
-    color: "#EF4444",
-    fontSize: 19,
-    fontWeight: "900",
-    textAlign: "center",
-    marginTop: 5,
-  }}>
-    ✕ LOST
-  </Text>
-) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
-  <Text style={{
-    color: "#94A3B8",
-    fontSize: 15,
-    fontWeight: "900",
-    textAlign: "center",
-    marginTop: 5,
-  }}>
-    VOID
-  </Text>
-) : null}
-
-</View>
-                  );
-                })
-              ) : (
-                <Text style={{
-                  color: "#B8CBE3",
-                  textAlign: "center",
-                  padding: 15,
-                }}>
-                  No predictions available yet.
-                </Text>
-              )
-            ) : (
+            {settlement === "won" ? (
               <Text style={{
-                color: "#E9B949",
-                textAlign: "center",
+                color: "#22C55E",
+                fontSize: 19,
                 fontWeight: "900",
-                padding: 20,
+                textAlign: "center",
+                marginTop: 5,
               }}>
-                🔒 UNLOCK THIS PLAN TO VIEW PREDICTIONS
+                ✓ WON
               </Text>
-            )}
+            ) : settlement === "lost" ? (
+              <Text style={{
+                color: "#EF4444",
+                fontSize: 19,
+                fontWeight: "900",
+                textAlign: "center",
+                marginTop: 5,
+              }}>
+                ✕ LOST
+              </Text>
+            ) : settlement === "void" ? (
+              <Text style={{
+                color: "#94A3B8",
+                fontSize: 15,
+                fontWeight: "900",
+                textAlign: "center",
+                marginTop: 5,
+              }}>
+                VOID
+              </Text>
+            ) : null}
+          </>
+        ) : null}
+      </View>
+    );
+  })
+) : (
+  <Text style={{
+    color: "#B8CBE3",
+    textAlign: "center",
+    padding: 15,
+  }}>
+    No matches available yet.
+  </Text>
+)}
 
             {/* BOTTOM EDGE */}
             <View style={{
