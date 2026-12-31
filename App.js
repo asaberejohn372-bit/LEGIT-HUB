@@ -31,6 +31,7 @@ const [notificationsLoading, setNotificationsLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [copiedBookingCodePlanId, setCopiedBookingCodePlanId] = useState(null);
   const planShine = useRef(new Animated.Value(0)).current;
+  const logoGlow = useRef(new Animated.Value(0)).current;
   const homeFade = useRef(new Animated.Value(0)).current;
   // LEAGUE TABLES
 const [selectedCompetition, setSelectedCompetition] = useState("PL");
@@ -150,6 +151,27 @@ useEffect(() => {
         useNativeDriver: true,
       }),
       Animated.delay(1200),
+    ])
+  );
+
+  animation.start();
+
+  return () => animation.stop();
+}, []);
+  // LEGIT HUB SOFT GOLD GLOW
+useEffect(() => {
+  const animation = Animated.loop(
+    Animated.sequence([
+      Animated.timing(logoGlow, {
+        toValue: 1,
+        duration: 3000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(logoGlow, {
+        toValue: 0,
+        duration: 3000,
+        useNativeDriver: true,
+      }),
     ])
   );
 
@@ -2320,33 +2342,42 @@ const editPlan = async (plan) => {
   showsVerticalScrollIndicator={false}
 >
         
-           {/* SHORT LEGIT HUB CARD */}
-<View
+{/* SHORT LEGIT HUB CARD */}
+<Animated.View
   style={{
     backgroundColor: "#023E8A",
     borderWidth: 1,
-    borderColor: "#48CAE4",
+    borderColor: "#D5A928",
     borderRadius: 12,
     paddingVertical: 15,
     paddingHorizontal: 15,
     marginBottom: 15,
     alignItems: "center",
     justifyContent: "center",
+    opacity: logoGlow.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0.9, 1],
+    }),
+    transform: [{
+      scale: logoGlow.interpolate({
+        inputRange: [0, 1],
+        outputRange: [1, 1.015],
+      }),
+    }],
   }}
 >
-<Text
-  style={{
-    fontSize: 25,
-    fontWeight: "900",
-    textAlign: "center",
-    letterSpacing: 2,
-  }}
->
-  <Text style={{ color: "#FFFFFF" }}>LEGIT </Text>
-  <Text style={{ color: "#48CAE4" }}>HUB</Text>
-</Text>
-</View>
-
+  <Text
+    style={{
+      fontSize: 25,
+      fontWeight: "900",
+      textAlign: "center",
+      letterSpacing: 2,
+    }}
+  >
+    <Text style={{ color: "#FFFFFF" }}>LEGIT </Text>
+    <Text style={{ color: "#D5A928" }}>HUB</Text>
+  </Text>
+</Animated.View>
 {/* PLAN SECTION */}
 <View style={styles.homeDateSection}>
   <Text style={styles.homeSectionHeading}>
