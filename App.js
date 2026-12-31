@@ -3329,8 +3329,10 @@ borderColor: "#D5A928",
   </Text>
 </View>
 
-                      <Text style={{
-                        color: "#B8CBE3",
+</View>
+
+<Text style={{
+  color: "#B8CBE3",
                         fontSize: 13,
                         fontWeight: "800",
                         textAlign: "center",
