@@ -5248,7 +5248,23 @@ if (item.screen === "manageTestimonials") {
       {planColor === "#BE2ED6" ? "✓ PURPLE" : "PURPLE"}
     </Text>
   </TouchableOpacity>
-</View>
+      
+      <TouchableOpacity
+  onPress={() => setPlanColor("#9F0202")}
+  style={{
+    flex: 1,
+    padding: 12,
+    borderRadius: 8,
+    backgroundColor: "#9F0202",
+    borderWidth: planColor === "#9F0202" ? 3 : 1,
+    borderColor: "#FFFFFF",
+    alignItems: "center",
+  }}
+>
+  <Text style={{ color: "#FFFFFF", fontWeight: "900" }}>
+    {planColor === "#9F0202" ? "✓ DEEP RED" : "DEEP RED"}
+  </Text>
+</TouchableOpacity>
 
             <Text style={styles.fieldLabel}>PLAN TYPE</Text>
             <View style={styles.planTypeRow}>
