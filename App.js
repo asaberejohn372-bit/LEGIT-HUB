@@ -2847,9 +2847,9 @@ borderColor: "#D5A928",
 {/* CUSTOMER TESTIMONIALS */}
 <View
   style={{
-    backgroundColor: "#023E8A",
+    backgroundColor: "#000000",
     borderWidth: 1,
-    borderColor: "#48CAE4",
+    borderColor: "#D5A928",
     borderRadius: 16,
     padding: 18,
     marginTop: 12,
@@ -2857,7 +2857,7 @@ borderColor: "#D5A928",
   }}
 >
   <Text style={{
-    color: "#48CAE4",
+    color: "#D5A928",
     fontSize: 12,
     fontWeight: "900",
     letterSpacing: 2,
@@ -2953,7 +2953,7 @@ borderColor: "#D5A928",
   )}
 
   <Text style={{
-    color: "#B7C9BA",
+    color: "#DCE3EA",
     fontSize: 10,
     textAlign: "center",
     marginTop: 5,
@@ -2964,18 +2964,18 @@ borderColor: "#D5A928",
   style={[styles.primaryButton, { marginTop: 18 }]}
   onPress={() => setScreen("writeTestimonial")}
 >
-  <Text style={styles.primaryButtonText}>
-    ✍️ WRITE A TESTIMONIAL
-  </Text>
+  <Text style={[styles.primaryButtonText, { color: "#D5A928" }]}>
+  ✍️ WRITE A TESTIMONIAL
+</Text>
 </TouchableOpacity>
 </View>
 
 {/* LEGIT HUB COMMUNITY SECTION */}
 <View
   style={{
-    backgroundColor: "#0B1C12",
+    backgroundColor: "#000000",
     borderWidth: 1,
-    borderColor: "#245235",
+    borderColor: "#D5A928",
     borderRadius: 16,
     padding: 20,
     marginTop: 12,
@@ -2988,7 +2988,7 @@ borderColor: "#D5A928",
   style={{
     width: "100%",
     height: 155,
-    backgroundColor: "#16852D",
+    backgroundColor: "#111111",
     borderWidth: 2,
     borderColor: "#FFFFFF",
     borderRadius: 8,
