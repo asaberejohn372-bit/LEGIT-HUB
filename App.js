@@ -3175,9 +3175,8 @@ borderColor: "#D5A928",
         const isFree = plan.plan_type === "free";
 
         // Only show predictions the visitor is allowed to see.
-        const canShowSelections =
-          isFree || details?.locked === false;
-
+       const canShowSelections = isFree || details?.locked === false;
+        
         const selections = canShowSelections
           ? details?.selections || []
           : [];
@@ -3273,15 +3272,28 @@ borderColor: "#D5A928",
                         alignItems: "center",
                         justifyContent: "space-between",
                       }}>
-                        <Text style={{
-                          color: "#FFFFFF",
-                          fontSize: 12,
-                          fontWeight: "800",
-                          flex: 1,
-                          textAlign: "center",
-                        }}>
-                          {selection.home_team}
-                        </Text>
+                        <View style={{
+  flex: 1,
+  alignItems: "center",
+  justifyContent: "center",
+}}>
+  {selection.home_team_crest ? (
+    <Image
+      source={{ uri: selection.home_team_crest }}
+      style={{ width: 25, height: 25, marginBottom: 4 }}
+      resizeMode="contain"
+    />
+  ) : null}
+
+  <Text style={{
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "800",
+    textAlign: "center",
+  }}>
+    {selection.home_team}
+  </Text>
+</View>
 
                         <Text style={{
                           color: "#FFFFFF",
@@ -3294,16 +3306,28 @@ borderColor: "#D5A928",
                             : "VS"}
                         </Text>
 
-                        <Text style={{
-                          color: "#FFFFFF",
-                          fontSize: 12,
-                          fontWeight: "800",
-                          flex: 1,
-                          textAlign: "center",
-                        }}>
-                          {selection.away_team}
-                        </Text>
-                      </View>
+                        <View style={{
+  flex: 1,
+  alignItems: "center",
+  justifyContent: "center",
+}}>
+  {selection.away_team_crest ? (
+    <Image
+      source={{ uri: selection.away_team_crest }}
+      style={{ width: 25, height: 25, marginBottom: 4 }}
+      resizeMode="contain"
+    />
+  ) : null}
+
+  <Text style={{
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "800",
+    textAlign: "center",
+  }}>
+    {selection.away_team}
+  </Text>
+</View>
 
                       <Text style={{
                         color: "#B8CBE3",
@@ -3312,9 +3336,42 @@ borderColor: "#D5A928",
                         textAlign: "center",
                         marginTop: 10,
                       }}>
-                        {selection.prediction}
-                      </Text>
-                    </View>
+                      {selection.prediction}
+</Text>
+
+{String(selection.settlement_status || "").toLowerCase() === "won" ? (
+  <Text style={{
+    color: "#22C55E",
+    fontSize: 19,
+    fontWeight: "900",
+    textAlign: "center",
+    marginTop: 5,
+  }}>
+    ✓ WON
+  </Text>
+) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
+  <Text style={{
+    color: "#EF4444",
+    fontSize: 19,
+    fontWeight: "900",
+    textAlign: "center",
+    marginTop: 5,
+  }}>
+    ✕ LOST
+  </Text>
+) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
+  <Text style={{
+    color: "#94A3B8",
+    fontSize: 15,
+    fontWeight: "900",
+    textAlign: "center",
+    marginTop: 5,
+  }}>
+    VOID
+  </Text>
+) : null}
+
+</View>
                   );
                 })
               ) : (
