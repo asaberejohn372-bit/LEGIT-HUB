@@ -3095,6 +3095,269 @@ borderColor: "#D5A928",
 </Animated.ScrollView>
 )}
 
+{/* SCREENSHOT MODE */}
+{screen === "screenshotMode" && (
+  <ScrollView
+    style={{ flex: 1, backgroundColor: "#070B14" }}
+    contentContainerStyle={{ padding: 15 }}
+    showsVerticalScrollIndicator={false}
+  >
+    {/* EXIT BUTTON */}
+    <TouchableOpacity
+      onPress={goHome}
+      style={{
+        alignSelf: "flex-start",
+        backgroundColor: "#17243A",
+        paddingVertical: 10,
+        paddingHorizontal: 16,
+        borderRadius: 8,
+        marginBottom: 15,
+      }}
+    >
+      <Text style={{ color: "#FFFFFF", fontWeight: "900" }}>
+        ← EXIT SCREENSHOT MODE
+      </Text>
+    </TouchableOpacity>
+
+    {/* BRANDING */}
+    <View
+      style={{
+        backgroundColor: "#023E8A",
+        borderWidth: 1,
+        borderColor: "#48CAE4",
+        borderRadius: 12,
+        padding: 18,
+        alignItems: "center",
+        marginBottom: 20,
+      }}
+    >
+      <Text style={{
+        color: "#FFFFFF",
+        fontSize: 27,
+        fontWeight: "900",
+        letterSpacing: 2,
+      }}>
+        LEGIT <Text style={{ color: "#48CAE4" }}>HUB</Text>
+      </Text>
+
+      <Text style={{
+        color: "#FFFFFF",
+        fontSize: 11,
+        fontWeight: "900",
+        marginTop: 7,
+        letterSpacing: 2,
+      }}>
+        PREDICT SMART. PLAY RESPONSIBLY.
+      </Text>
+    </View>
+
+    <Text style={{
+      color: "#E9B949",
+      fontSize: 17,
+      fontWeight: "900",
+      textAlign: "center",
+      marginBottom: 18,
+    }}>
+      PUBLISHED MATCH PLANS
+    </Text>
+
+    {publicPlanLoading ? (
+      <Text style={{ color: "#FFFFFF", textAlign: "center" }}>
+        Loading plans...
+      </Text>
+    ) : publicPlans.length === 0 ? (
+      <Text style={{ color: "#FFFFFF", textAlign: "center" }}>
+        No published plans available.
+      </Text>
+    ) : (
+      publicPlans.map((plan) => {
+        const details = publicPlanDetailsById[plan.id];
+        const isFree = plan.plan_type === "free";
+
+        // Only show predictions the visitor is allowed to see.
+        const canShowSelections =
+          isFree || details?.locked === false;
+
+        const selections = canShowSelections
+          ? details?.selections || []
+          : [];
+
+        const planColour = plan.plan_color || "#1FD655";
+
+        return (
+          <View
+            key={plan.id}
+            style={{
+              backgroundColor: "#0B1830",
+              borderWidth: 2,
+              borderColor: "#D5A928",
+              borderRadius: 16,
+              marginBottom: 20,
+              overflow: "hidden",
+            }}
+          >
+            {/* PLAN TITLE */}
+            <View
+              style={{
+                backgroundColor: planColour,
+                padding: 15,
+                alignItems: "center",
+                borderBottomWidth: 3,
+                borderBottomColor: "#D5A928",
+              }}
+            >
+              <Text style={{
+                color: "#FFFFFF",
+                fontSize: 19,
+                fontWeight: "900",
+                textAlign: "center",
+              }}>
+                {plan.title}
+              </Text>
+            </View>
+
+            {/* PLAN TYPE */}
+            <View style={{ padding: 14 }}>
+              <Text style={{
+                color: planColour,
+                fontWeight: "900",
+                fontSize: 13,
+              }}>
+                {isFree
+                  ? "FREE PLAN"
+                  : `PAID PLAN · GH₵${Number(plan.price || 0).toFixed(2)}`}
+              </Text>
+            </View>
+
+            {/* PREDICTIONS */}
+            {canShowSelections ? (
+              selections.length > 0 ? (
+                selections.map((selection, index) => {
+                  const hasScore =
+                    selection.home_score !== null &&
+                    selection.home_score !== undefined &&
+                    selection.away_score !== null &&
+                    selection.away_score !== undefined;
+
+                  const matchStatus = String(
+                    selection.match_status || "SCHEDULED"
+                  ).toUpperCase();
+
+                  return (
+                    <View
+                      key={selection.id || index}
+                      style={{
+                        padding: 13,
+                        borderBottomWidth:
+                          index === selections.length - 1 ? 0 : 1,
+                        borderBottomColor: "#29466B",
+                      }}
+                    >
+                      <Text style={{
+                        color:
+                          matchStatus === "LIVE"
+                            ? "#22C55E"
+                            : matchStatus === "FULL-TIME"
+                            ? "#48CAE4"
+                            : "#B8CBE3",
+                        fontSize: 11,
+                        fontWeight: "900",
+                        textAlign: "center",
+                        marginBottom: 8,
+                      }}>
+                        {matchStatus}
+                      </Text>
+
+                      <View style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}>
+                        <Text style={{
+                          color: "#FFFFFF",
+                          fontSize: 12,
+                          fontWeight: "800",
+                          flex: 1,
+                          textAlign: "center",
+                        }}>
+                          {selection.home_team}
+                        </Text>
+
+                        <Text style={{
+                          color: "#FFFFFF",
+                          fontSize: 18,
+                          fontWeight: "900",
+                          marginHorizontal: 8,
+                        }}>
+                          {hasScore
+                            ? `${selection.home_score} : ${selection.away_score}`
+                            : "VS"}
+                        </Text>
+
+                        <Text style={{
+                          color: "#FFFFFF",
+                          fontSize: 12,
+                          fontWeight: "800",
+                          flex: 1,
+                          textAlign: "center",
+                        }}>
+                          {selection.away_team}
+                        </Text>
+                      </View>
+
+                      <Text style={{
+                        color: "#B8CBE3",
+                        fontSize: 13,
+                        fontWeight: "800",
+                        textAlign: "center",
+                        marginTop: 10,
+                      }}>
+                        {selection.prediction}
+                      </Text>
+                    </View>
+                  );
+                })
+              ) : (
+                <Text style={{
+                  color: "#B8CBE3",
+                  textAlign: "center",
+                  padding: 15,
+                }}>
+                  No predictions available yet.
+                </Text>
+              )
+            ) : (
+              <Text style={{
+                color: "#E9B949",
+                textAlign: "center",
+                fontWeight: "900",
+                padding: 20,
+              }}>
+                🔒 UNLOCK THIS PLAN TO VIEW PREDICTIONS
+              </Text>
+            )}
+
+            {/* BOTTOM EDGE */}
+            <View style={{
+              height: 6,
+              backgroundColor: planColour,
+            }} />
+          </View>
+        );
+      })
+    )}
+
+    <Text style={{
+      color: "#B8CBE3",
+      fontSize: 11,
+      textAlign: "center",
+      marginTop: 5,
+      marginBottom: 20,
+    }}>
+      LEGIT HUB © 2026 · 18+ PLAY RESPONSIBLY
+    </Text>
+  </ScrollView>
+)}
       {/* SIGN UP */}
       {screen === "signUp" && (
         <ScrollView
