@@ -2681,19 +2681,7 @@ const statusLabel =
       <Text style={{ color: "#94A3B8", fontSize: 13, fontWeight: "900" }}>VOID</Text>
     ) : null}
   </View>
-) : (
-  <Text
-    style={{
-      color: "#D5A928",
-      fontSize: 12,
-      fontWeight: "800",
-      textAlign: "center",
-      marginTop: 13,
-    }}
-  >
-    PREDICTION WILL BE REVEALED AT FULL-TIME
-  </Text>
-)}
+) : null}
     </View>
   );
 })}
