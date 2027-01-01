@@ -2651,68 +2651,49 @@ const statusLabel =
           </Text>
         </View>
       </View>
-
-      {/* PREDICTION AND RESULT */}
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          marginTop: 13,
-          gap: 8,
-        }}
-      >
-        <Text
-          style={{
-            color: "#B8CBE3",
-            fontSize: 14,
-            fontWeight: "700",
-            textAlign: "center",
-          }}
-        >
-          {selection.prediction}
-        </Text>
-
-       {String(selection.settlement_status || "").toLowerCase() === "won" ? (
-  <View style={{
-    width: 25,
-    height: 25,
-    borderRadius: 50,
-    backgroundColor: "#16A34A",
-    alignItems: "center",
-    justifyContent: "center",
-  }}>
-    <Text style={{
-      color: "#FFFFFF",
-      fontSize: 17,
-      fontWeight: "900",
-    }}>
-      ✓
+{/* PREDICTION AND RESULT */}
+{(isFree || matchStatus === "FULL-TIME") ? (
+  <View
+    style={{
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 13,
+      gap: 8,
+    }}
+  >
+    <Text
+      style={{
+        color: "#B8CBE3",
+        fontSize: 14,
+        fontWeight: "700",
+        textAlign: "center",
+      }}
+    >
+      {selection.prediction}
     </Text>
+
+    {String(selection.settlement_status || "").toLowerCase() === "won" ? (
+      <Text style={{ color: "#16A34A", fontSize: 20, fontWeight: "900" }}>✓</Text>
+    ) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
+      <Text style={{ color: "#DC2626", fontSize: 20, fontWeight: "900" }}>✕</Text>
+    ) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
+      <Text style={{ color: "#94A3B8", fontSize: 13, fontWeight: "900" }}>VOID</Text>
+    ) : null}
   </View>
-) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
-  <View style={{
-    width: 25,
-    height: 25,
-    borderRadius: 50,
-    backgroundColor: "#DC2626",
-    alignItems: "center",
-    justifyContent: "center",
-  }}>
-    <Text style={{
-      color: "#FFFFFF",
-      fontSize: 17,
-      fontWeight: "900",
-    }}>
-      ✕
-    </Text>
-  </View>
-) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
-  <Text style={{ color: "#94A3B8", fontSize: 13, fontWeight: "900" }}>
-    VOID
+) : (
+  <Text
+    style={{
+      color: "#D5A928",
+      fontSize: 12,
+      fontWeight: "800",
+      textAlign: "center",
+      marginTop: 13,
+    }}
+  >
+    PREDICTION WILL BE REVEALED AT FULL-TIME
   </Text>
-) : null}
-      </View>
+)}
     </View>
   );
 })}
