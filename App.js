@@ -2673,13 +2673,31 @@ const statusLabel =
       {selection.prediction}
     </Text>
 
-    {String(selection.settlement_status || "").toLowerCase() === "won" ? (
-      <Text style={{ color: "#16A34A", fontSize: 20, fontWeight: "900" }}>✓</Text>
-    ) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
-      <Text style={{ color: "#DC2626", fontSize: 20, fontWeight: "900" }}>✕</Text>
-    ) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
-      <Text style={{ color: "#94A3B8", fontSize: 13, fontWeight: "900" }}>VOID</Text>
-    ) : null}
+  {String(selection.settlement_status || "").toLowerCase() === "won" ? (
+  <View style={{
+    width: 25,
+    height: 25,
+    borderRadius: 50,
+    backgroundColor: "#16A34A",
+    alignItems: "center",
+    justifyContent: "center",
+  }}>
+    <Text style={{ color: "#FFFFFF", fontSize: 17, fontWeight: "900" }}>✓</Text>
+  </View>
+) : String(selection.settlement_status || "").toLowerCase() === "lost" ? (
+  <View style={{
+    width: 25,
+    height: 25,
+    borderRadius: 50,
+    backgroundColor: "#DC2626",
+    alignItems: "center",
+    justifyContent: "center",
+  }}>
+    <Text style={{ color: "#FFFFFF", fontSize: 17, fontWeight: "900" }}>✕</Text>
+  </View>
+) : String(selection.settlement_status || "").toLowerCase() === "void" ? (
+  <Text style={{ color: "#94A3B8", fontSize: 13, fontWeight: "900" }}>VOID</Text>
+) : null}
   </View>
 ) : null}
     </View>
