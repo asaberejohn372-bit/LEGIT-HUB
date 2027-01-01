@@ -15,7 +15,8 @@ import {
   Linking,
   Alert,
   Animated,
-  Image,
+    Image,
+  RefreshControl,
 } from "react-native";
 
 export default function App() {
