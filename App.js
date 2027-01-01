@@ -1357,6 +1357,36 @@ const loadNotifications = async (markAsRead = true) => {
     setNotificationsLoading(false);
   }
 };
+  // LEGIT HOME PULL-TO-REFRESH
+const handleHomeRefresh = async () => {
+  setRefreshing(true);
+
+  try {
+    // UPDATE FOOTBALL MATCH STATUSES
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "football-live-status",
+        { body: {} }
+      );
+
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+    } catch (error) {
+      console.log("Football refresh error:", error.message);
+    }
+
+    // RELOAD CUSTOMER DATA
+    await Promise.all([
+      loadPublicPlans(),
+      loadNotifications(false),
+    ]);
+
+  } catch (error) {
+    console.log("LEGIT refresh error:", error.message);
+  } finally {
+    setRefreshing(false);
+  }
+};
 // LOAD APPROVED CUSTOMER TESTIMONIALS
 const loadTestimonials = async () => {
   setTestimonialsLoading(true);
@@ -2340,9 +2370,18 @@ const editPlan = async (plan) => {
       ],
     },
   ]}
-  contentContainerStyle={styles.homeContainer}
-  showsVerticalScrollIndicator={false}
->
+contentContainerStyle={styles.homeContainer}
+showsVerticalScrollIndicator={false}
+refreshControl={
+  <RefreshControl
+    refreshing={refreshing}
+    onRefresh={handleHomeRefresh}
+    tintColor="#D5A928"
+    colors={["#D5A928"]}
+    title="LEGIT"
+    titleColor="#D5A928"
+  />
+}
         
 {/* SHORT LEGIT HUB CARD */}
 <Animated.View
