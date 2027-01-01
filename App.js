@@ -35,6 +35,9 @@ const [notificationsLoading, setNotificationsLoading] = useState(false);
   const logoGlow = useRef(new Animated.Value(0)).current;
   const homeFade = useRef(new Animated.Value(0)).current;
  const [refreshing, setRefreshing] = useState(false);
+const [pullDistance, setPullDistance] = useState(0);
+const pullStartY = useRef(0);
+const homeScrollPosition = useRef(0);
   // LEAGUE TABLES
 const [selectedCompetition, setSelectedCompetition] = useState("PL");
 const [leagueStandings, setLeagueStandings] = useState([]);
@@ -2372,18 +2375,51 @@ const editPlan = async (plan) => {
   ]}
 contentContainerStyle={styles.homeContainer}
 showsVerticalScrollIndicator={false}
-refreshControl={
-  <RefreshControl
-    refreshing={refreshing}
-    onRefresh={handleHomeRefresh}
-    tintColor="#D5A928"
-    colors={["#D5A928"]}
-        title="LEGIT"
-    titleColor="#D5A928"
-  />
-}
+onScroll={(event) => {
+  homeScrollPosition.current = event.nativeEvent.contentOffset.y;
+}}
+scrollEventThrottle={16}
+onTouchStart={(event) => {
+  pullStartY.current = event.nativeEvent.touches[0]?.pageY || 0;
+}}
+onTouchMove={(event) => {
+  const currentY = event.nativeEvent.touches[0]?.pageY || 0;
+  const distance = currentY - pullStartY.current;
+
+  if (homeScrollPosition.current <= 0 && distance > 0) {
+    setPullDistance(Math.min(distance * 0.5, 90));
+  }
+}}
+onTouchEnd={() => {
+  pullStartY.current = 0;
+
+  if (pullDistance >= 65 && !refreshing) {
+    setPullDistance(0);
+    handleHomeRefresh();
+  } else {
+    setPullDistance(0);
+  }
+}}
 >
-        
+    <View
+  style={{
+    height: pullDistance > 0 || refreshing ? 65 : 0,
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  }}
+>
+  <Text
+    style={{
+      color: "#D5A928",
+      fontSize: 18,
+      fontWeight: "900",
+      letterSpacing: 3,
+    }}
+  >
+    {refreshing ? "LEGIT • REFRESHING" : "LEGIT"}
+  </Text>
+</View>    
 {/* SHORT LEGIT HUB CARD */}
 <Animated.View
   style={{
