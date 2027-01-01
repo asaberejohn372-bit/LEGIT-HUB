@@ -2378,10 +2378,11 @@ refreshControl={
     onRefresh={handleHomeRefresh}
     tintColor="#D5A928"
     colors={["#D5A928"]}
-    title="LEGIT"
+        title="LEGIT"
     titleColor="#D5A928"
   />
 }
+>
         
 {/* SHORT LEGIT HUB CARD */}
 <Animated.View
