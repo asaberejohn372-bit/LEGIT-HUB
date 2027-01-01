@@ -33,6 +33,7 @@ const [notificationsLoading, setNotificationsLoading] = useState(false);
   const planShine = useRef(new Animated.Value(0)).current;
   const logoGlow = useRef(new Animated.Value(0)).current;
   const homeFade = useRef(new Animated.Value(0)).current;
+ const [refreshing, setRefreshing] = useState(false);
   // LEAGUE TABLES
 const [selectedCompetition, setSelectedCompetition] = useState("PL");
 const [leagueStandings, setLeagueStandings] = useState([]);
